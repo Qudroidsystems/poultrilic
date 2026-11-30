@@ -28,6 +28,7 @@ use App\Http\Controllers\CropSeasonController;
 use App\Http\Controllers\DiaryController;
 use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\ProduceController;
+use App\Http\Controllers\CropMoneyController;
 
 // The farm's public website (switch it off in Website › Settings and "/" opens the sign-in page).
 Route::get('/', [\App\Http\Controllers\Website\SiteController::class, 'home'])->name('site.home');
@@ -135,6 +136,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('crops/seasons/{season}/harvests/create', [HarvestController::class, 'create'])->name('harvests.create');
     Route::post('crops/seasons/{season}/harvests', [HarvestController::class, 'store'])->name('harvests.store');
     Route::delete('crops/seasons/{season}/harvests/{harvest}', [HarvestController::class, 'destroy'])->name('harvests.destroy');
+    Route::get('crops/seasons/{season}/scorecard', [CropMoneyController::class, 'scorecard'])->name('crops.scorecard');
+    Route::post('crops/seasons/{season}/costs', [CropMoneyController::class, 'storeCost'])->name('crops.costs.store');
+    Route::delete('crops/seasons/{season}/costs/{expense}', [CropMoneyController::class, 'destroyCost'])->name('crops.costs.destroy');
+    Route::put('crops/seasons/{season}/split', [CropMoneyController::class, 'updateSplit'])->name('crops.split');
+    Route::post('crops/seasons/{season}/counts', [CropMoneyController::class, 'storeCounts'])->name('crops.counts.store');
+    Route::post('crops/seasons/{season}/import', [CropMoneyController::class, 'importPreview'])->name('crops.import.preview');
+    Route::post('crops/seasons/{season}/import/{batch}', [CropMoneyController::class, 'importConfirm'])->name('crops.import.confirm');
     Route::get('produce', [ProduceController::class, 'index'])->name('produce.index');
     Route::post('produce/lots', [ProduceController::class, 'storeLot'])->name('produce.lots.store');
     Route::get('produce/labels', [ProduceController::class, 'labels'])->name('produce.labels');

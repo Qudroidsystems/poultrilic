@@ -12,10 +12,10 @@ class CropSeason extends Model
     use BelongsToFarm;
 
     protected $fillable = ['farm_id', 'crop_id', 'land_unit_id', 'name', 'type', 'sowing_date', 'transplant_date', 'actual_first_harvest',
-        'final_harvest', 'closed', 'crate_kg', 'cost_allocation', 'row_spacing_m', 'plant_spacing_m', 'blocks', 'manager_id', 'notes', 'created_by'];
+        'final_harvest', 'closed', 'crate_kg', 'cost_allocation', 'manual_split', 'row_spacing_m', 'plant_spacing_m', 'blocks', 'manager_id', 'notes', 'created_by'];
 
     protected $casts = ['sowing_date' => 'date', 'transplant_date' => 'date', 'actual_first_harvest' => 'date', 'final_harvest' => 'date',
-        'closed' => 'boolean', 'crate_kg' => 'float', 'row_spacing_m' => 'float', 'plant_spacing_m' => 'float', 'blocks' => 'integer'];
+        'closed' => 'boolean', 'crate_kg' => 'float', 'manual_split' => 'array', 'row_spacing_m' => 'float', 'plant_spacing_m' => 'float', 'blocks' => 'integer'];
 
     public function crop()
     {
@@ -45,6 +45,16 @@ class CropSeason extends Model
     public function harvests()
     {
         return $this->hasMany(CropHarvest::class)->orderBy('harvest_date');
+    }
+
+    public function expenses()
+    {
+        return $this->hasMany(Expense::class)->orderByDesc('expense_date')->orderByDesc('id');
+    }
+
+    public function counts()
+    {
+        return $this->hasMany(CropPlotCount::class)->orderByDesc('counted_on');
     }
 
     public function calendar(?\DateTimeInterface $on = null): array

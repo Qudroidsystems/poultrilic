@@ -21,6 +21,10 @@ class ImportBatch extends Model
             return LivestockType::whereKey($this->target_id)->value('name') ?? 'Livestock';
         }
 
+        if ($this->kind === 'crop_tracker') {
+            return CropSeason::whereKey($this->target_id)->value('name') ?? 'Crop season';
+        }
+
         return 'Poultry';
     }
 }

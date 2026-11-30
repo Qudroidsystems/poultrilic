@@ -116,7 +116,7 @@
                                     <th>Category</th>
                                     <th>Description</th>
                                     <th>Vendor</th>
-                                    <th>Flock</th>
+                                    <th>For</th>
                                     <th class="text-end">Amount (₦)</th>
                                     <th class="text-end">Action</th>
                                 </tr>
@@ -128,7 +128,7 @@
                                         <td>{{ $expense->category_label }}</td>
                                         <td>{{ $expense->description }}</td>
                                         <td>{{ $expense->vendor }}</td>
-                                        <td>{{ $expense->flock->name ?? 'Whole farm' }}</td>
+                                        <td>@if ($expense->season)<a href="{{ route('crops.seasons.show', $expense->season) }}">{{ $expense->season->name }}</a> <span class="text-muted fs-12">{{ $expense->variety?->name ?? 'shared' }}</span>@else{{ $expense->flock->name ?? ($expense->enterprise && $expense->enterprise !== 'poultry' ? \App\Models\Expense::ENTERPRISES[$expense->enterprise] ?? 'Whole farm' : 'Whole farm') }}@endif</td>
                                         <td class="text-end">{{ number_format($expense->amount, 2) }}</td>
                                         <td class="text-end">
                                             @can('Update expense')

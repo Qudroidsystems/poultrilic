@@ -686,7 +686,7 @@ class DashboardController extends Controller
      */
     private function recordedExpenseTotals($flockId = null, $start = null, $end = null): array
     {
-        $query = Expense::query()->where('category', '!=', 'birds');
+        $query = Expense::poultry()->where('category', '!=', 'birds');
 
         if ($flockId) {
             $query->where('flock_id', $flockId);

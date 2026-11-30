@@ -25,7 +25,9 @@ class FarmSettings
         'bag_weight_kg'         => 50,     // kg per feed bag
         'feed_reorder_days'     => 7,      // warn when feed on hand covers this many days or fewer
         'use_recorded_expenses' => 0,
-        'plot_size_m2'          => 464.5152, // one "plot" of land in m² (50 × 100 ft); change to the local size      // 1 = dashboard uses recorded expenses instead of the estimates above
+        'plot_size_m2'          => 464.5152, // one "plot" of land in m² (50 × 100 ft); change to the local size
+        'scorecard_block_share' => 50,       // flag a variety when one block gives more than this % of its marketable kg
+        'scorecard_sale_share'  => 40,       // flag a variety when one sale gives more than this % of its revenue      // 1 = dashboard uses recorded expenses instead of the estimates above
     ];
 
     /** Human labels, units and validation used by the settings page. */
@@ -38,6 +40,8 @@ class FarmSettings
         'drug_cost_per_day'     => ['label' => 'Drug cost', 'unit' => '₦ per day drugs are given'],
         'daily_labor_cost'      => ['label' => 'Labor cost', 'unit' => '₦ per day'],
         'plot_size_m2'          => ['label' => 'Size of one plot of land', 'unit' => 'm² (50 × 100 ft = 464.5 m²)'],
+        'scorecard_block_share' => ['label' => 'Trial check: one block gives more than', 'unit' => '% of a variety\'s marketable kg'],
+        'scorecard_sale_share'  => ['label' => 'Trial check: one sale gives more than', 'unit' => '% of a variety\'s revenue'],
     ];
 
     /** Business details printed on invoices and receipts (text, not numbers). */

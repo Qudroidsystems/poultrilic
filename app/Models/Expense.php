@@ -15,10 +15,24 @@ class Expense extends Model
         'maintenance' => 'Maintenance & repairs',
         'birds'       => 'Birds (purchase)',
         'packaging'   => 'Packaging (crates, trays)',
+        // crops (the tomato tracker's categories)
+        'seeds'       => 'Seeds',
+        'nursery'     => 'Nursery',
+        'fertiliser'  => 'Fertiliser',
+        'fungicide'   => 'Fungicide',
+        'insecticide' => 'Insecticide',
+        'irrigation'  => 'Irrigation',
+        'staking'     => 'Staking',
+        'harvesting'  => 'Harvesting',
+        'equipment'   => 'Equipment',
+        'land'        => 'Land preparation / rent',
         'other'       => 'Other',
     ];
 
-    protected $fillable = ['flock_id', 'expense_date', 'category', 'description', 'vendor', 'amount', 'created_by'];
+    public const ENTERPRISES = ['poultry' => 'Poultry', 'crops' => 'Crops', 'livestock' => 'Livestock', 'general' => 'General farm'];
+
+    protected $fillable = ['enterprise', 'flock_id', 'crop_season_id', 'crop_variety_id', 'expense_date', 'category', 'description', 'vendor',
+        'quantity', 'unit', 'unit_cost', 'amount', 'created_by'];
 
     protected $casts = [
         'expense_date' => 'date:Y-m-d',
@@ -28,6 +42,22 @@ class Expense extends Model
     public function flock()
     {
         return $this->belongsTo(Flock::class);
+    }
+
+    public function season()
+    {
+        return $this->belongsTo(CropSeason::class, 'crop_season_id');
+    }
+
+    public function variety()
+    {
+        return $this->belongsTo(CropVariety::class, 'crop_variety_id');
+    }
+
+    /** Poultry costs only: crop and other enterprises' costs stay out of poultry figures. */
+    public function scopePoultry($query)
+    {
+        return $query->where(fn ($q) => $q->where('enterprise', 'poultry')->orWhereNull('enterprise'));
     }
 
     public function creator()

@@ -375,7 +375,7 @@ class PoultryMetrics
         $sales = Schema::hasTable('sales') ? (float) Sale::whereBetween('sale_date', [$a, $b])->sum('total') : 0.0;
         $paid = Schema::hasTable('sale_payments') ? (float) SalePayment::whereBetween('paid_on', [$a, $b])->sum('amount') : 0.0;
         $exp = Schema::hasTable('expenses')
-            ? (float) Expense::whereBetween('expense_date', [$a, $b])
+            ? (float) Expense::poultry()->whereBetween('expense_date', [$a, $b])
                 ->when($flockIds, fn ($q) => $q->where(fn ($w) => $w->whereIn('flock_id', $flockIds)->orWhereNull('flock_id')))
                 ->sum('amount')
             : 0.0;

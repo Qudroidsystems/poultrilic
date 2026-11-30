@@ -29,7 +29,7 @@ class ExpenseController extends Controller
         $from = $filters['from'] ?? now()->subDays(30)->toDateString();
         $to = $filters['to'] ?? now()->toDateString();
 
-        $query = Expense::with('flock')->betweenDates($from, $to);
+        $query = Expense::with('flock', 'season', 'variety')->betweenDates($from, $to);
 
         if (! empty($filters['flock_id'])) {
             $query->where('flock_id', $filters['flock_id']);

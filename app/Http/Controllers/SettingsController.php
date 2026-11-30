@@ -33,14 +33,18 @@ class SettingsController extends Controller
         }
         $rules['use_recorded_expenses'] = 'nullable|boolean';
         $rules['plot_size_m2'] = 'nullable|numeric|min:1|max:100000';
+        $rules['scorecard_block_share'] = 'nullable|numeric|min:1|max:100';
+        $rules['scorecard_sale_share'] = 'nullable|numeric|min:1|max:100';
         foreach (array_keys(FarmSettings::TEXT_FIELDS) as $key) {
             $rules[$key] = 'nullable|string|max:255';
         }
 
         $validated = $request->validate($rules);
         $validated['use_recorded_expenses'] = $request->boolean('use_recorded_expenses') ? 1 : 0;
-        if (($validated['plot_size_m2'] ?? null) === null) {
-            unset($validated['plot_size_m2']);
+        foreach (['plot_size_m2', 'scorecard_block_share', 'scorecard_sale_share'] as $optional) {
+            if (($validated[$optional] ?? null) === null) {
+                unset($validated[$optional]);
+            }
         }
         foreach (array_keys(FarmSettings::TEXT_FIELDS) as $key) {
             $validated[$key] = trim((string) ($validated[$key] ?? ''));

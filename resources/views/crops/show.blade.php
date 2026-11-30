@@ -24,6 +24,7 @@
     <div class="card">
         <div class="card-header d-flex align-items-center"><div class="flex-grow-1"><h5 class="card-title mb-0">Harvest results by variety</h5>
             <p class="text-muted fs-12 mb-0">{{ $harvest['picks'] }} picks so far · marketable = all grades except Reject · crates at {{ rtrim(rtrim(number_format($harvest['crate_kg'], 2), '0'), '.') }} kg · per plant uses established stands where entered</p></div>
+            <a href="{{ route('crops.scorecard', $season) }}" class="btn btn-sm btn-light me-1"><i class="ri-trophy-line"></i> Scorecard, costs &amp; counts</a>
             @can('Record harvest')<a href="{{ route('harvests.create', $season) }}" class="btn btn-sm btn-primary"><i class="ri-shopping-basket-2-line"></i> Record harvest</a>@endcan</div>
         @if ($harvest['picks'])
             @php $f = fn ($v, $d = 1) => $v === null ? '—' : rtrim(rtrim(number_format($v, $d), '0'), '.'); @endphp
