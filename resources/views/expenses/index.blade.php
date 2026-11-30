@@ -141,6 +141,7 @@
                                                         'amount' => (string) $expense->amount,
                                                         'description' => $expense->description,
                                                         'vendor' => $expense->vendor,
+                                                        'paid_from_account_id' => $expense->paid_from_account_id,
                                                     ]) }}">Edit</button>
                                             @endcan
                                             @can('Delete expense')
@@ -210,6 +211,14 @@
                     <label for="vendor" class="form-label">Vendor</label>
                     <input type="text" class="form-control" id="vendor" name="vendor" maxlength="255">
                 </div>
+                @if ($moneyAccounts->isNotEmpty())
+                    <div class="mb-3">
+                        <label for="paid_from_account_id" class="form-label">Paid from</label>
+                        <select class="form-select" id="paid_from_account_id" name="paid_from_account_id">
+                            @foreach ($moneyAccounts as $acc)<option value="{{ $acc->id }}">{{ $acc->name }}</option>@endforeach
+                        </select>
+                    </div>
+                @endif
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
@@ -226,13 +235,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const method = document.getElementById('expense-method');
     const title = document.getElementById('expenseModalLabel');
     const storeUrl = @json(route('expenses.store'));
-    const fields = ['expense_date', 'category', 'flock_id', 'amount', 'description', 'vendor'];
+    const fields = ['expense_date', 'category', 'flock_id', 'amount', 'description', 'vendor'].concat(form.elements['paid_from_account_id'] ? ['paid_from_account_id'] : []);
 
     function open(url, httpMethod, heading, values) {
         form.action = url;
         method.value = httpMethod;
         title.textContent = heading;
-        fields.forEach(f => { form.elements[f].value = (values && values[f] != null) ? values[f] : ''; });
+        fields.forEach(f => { form.elements[f].value = (values && values[f] != null) ? values[f] : (f === 'paid_from_account_id' ? form.elements[f].options[0].value : ''); });
         if (!values) { form.elements['expense_date'].value = @json(now()->toDateString()); }
         bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }

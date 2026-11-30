@@ -9,7 +9,7 @@ class StoreMovement extends Model
 {
     use BelongsToFarm;
 
-    public const TYPES = ['received' => 'Received', 'issued' => 'Issued', 'adjusted' => 'Stock count', 'written_off' => 'Written off'];
+    public const TYPES = ['received' => 'Received', 'issued' => 'Issued', 'adjusted' => 'Stock count', 'written_off' => 'Written off', 'revalued' => 'Price change'];
 
     protected $fillable = ['farm_id', 'store_item_id', 'store_batch_id', 'type', 'quantity', 'unit_cost', 'moved_on', 'enterprise', 'flock_id', 'crop_season_id',
         'land_unit_id', 'area_m2', 'expense_id', 'goods_receipt_line_id', 'issued_to', 'reference', 'reason', 'created_by'];

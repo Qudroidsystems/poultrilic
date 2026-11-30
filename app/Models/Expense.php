@@ -31,7 +31,7 @@ class Expense extends Model
 
     public const ENTERPRISES = ['poultry' => 'Poultry', 'crops' => 'Crops', 'livestock' => 'Livestock', 'general' => 'General farm'];
 
-    protected $fillable = ['enterprise', 'flock_id', 'crop_season_id', 'crop_variety_id', 'expense_date', 'category', 'description', 'vendor',
+    protected $fillable = ['enterprise', 'flock_id', 'crop_season_id', 'crop_variety_id', 'supplier_bill_id', 'paid_from_account_id', 'expense_date', 'category', 'description', 'vendor',
         'quantity', 'unit', 'unit_cost', 'amount', 'created_by'];
 
     protected $casts = [
@@ -58,6 +58,27 @@ class Expense extends Model
     public function scopePoultry($query)
     {
         return $query->where(fn ($q) => $q->where('enterprise', 'poultry')->orWhereNull('enterprise'));
+    }
+
+    /** The record this cost was created from, if it is not a plain expense (it must be changed there). */
+    public function linkedTo(): ?string
+    {
+        if (StoreMovement::where('expense_id', $this->id)->exists()) {
+            return 'the input store (an issue, count or write-off)';
+        }
+        if ($this->supplier_bill_id) {
+            return 'supplier bill ' . (SupplierBill::find($this->supplier_bill_id)?->bill_number ?? '');
+        }
+        if (FeedPurchase::where('expense_id', $this->id)->exists()) {
+            return 'the feed register';
+        }
+
+        return null;
+    }
+
+    public function paidFrom()
+    {
+        return $this->belongsTo(LedgerAccount::class, 'paid_from_account_id');
     }
 
     public function creator()

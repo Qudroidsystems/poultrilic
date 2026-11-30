@@ -35,6 +35,7 @@ use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\SupplierBillController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\AccountsController;
 use App\Http\Controllers\StandingOrderController;
 use App\Http\Controllers\ProducePriceController;
 
@@ -113,6 +114,23 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('suppliers/{supplier}/payments', [SupplierBillController::class, 'pay'])->name('suppliers.payments.store');
     Route::delete('supplier-payments/{payment}', [SupplierBillController::class, 'destroyPayment'])->name('suppliers.payments.destroy');
     Route::resource('suppliers', SupplierController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    // Accounts (double-entry books)
+    Route::get('accounts', [AccountsController::class, 'index'])->name('accounts.index');
+    Route::get('accounts/chart', [AccountsController::class, 'chart'])->name('accounts.chart');
+    Route::post('accounts/chart', [AccountsController::class, 'storeAccount'])->name('accounts.chart.store');
+    Route::put('accounts/chart/{account}', [AccountsController::class, 'updateAccount'])->name('accounts.chart.update');
+    Route::get('accounts/ledger/{account}', [AccountsController::class, 'ledger'])->name('accounts.ledger');
+    Route::get('accounts/journals', [AccountsController::class, 'journals'])->name('accounts.journals');
+    Route::get('accounts/journals/create', [AccountsController::class, 'createJournal'])->name('accounts.journals.create');
+    Route::post('accounts/journals', [AccountsController::class, 'storeJournal'])->name('accounts.journals.store');
+    Route::get('accounts/journals/{entry}', [AccountsController::class, 'journal'])->name('accounts.journal');
+    Route::post('accounts/journals/{entry}/reverse', [AccountsController::class, 'reverse'])->name('accounts.journals.reverse');
+    Route::get('accounts/trial-balance', [AccountsController::class, 'trialBalance'])->name('accounts.trial-balance');
+    Route::get('accounts/profit-and-loss', [AccountsController::class, 'profitLoss'])->name('accounts.profit-loss');
+    Route::get('accounts/balance-sheet', [AccountsController::class, 'balanceSheet'])->name('accounts.balance-sheet');
+    Route::post('accounts/lock', [AccountsController::class, 'lock'])->name('accounts.lock');
+    Route::post('accounts/resync', [AccountsController::class, 'resync'])->name('accounts.resync');
 
     // Input store
     Route::get('store', [StoreController::class, 'index'])->name('store.index');

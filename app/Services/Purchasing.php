@@ -281,12 +281,14 @@ class Purchasing
                 }
                 $e = Expense::create(['enterprise' => $l->enterprise ?: 'general', 'flock_id' => $l->flock_id, 'crop_season_id' => $l->crop_season_id,
                     'expense_date' => $bill->bill_date->toDateString(), 'category' => $l->category ?: 'other', 'description' => $l->description . ' (' . $bill->bill_number . ')',
-                    'vendor' => $bill->supplier->name, 'quantity' => $l->quantity, 'unit' => $l->unit, 'unit_cost' => $l->unit_price, 'amount' => $l->amount, 'created_by' => $user->id]);
+                    'vendor' => $bill->supplier->name, 'quantity' => $l->quantity, 'unit' => $l->unit, 'unit_cost' => $l->unit_price, 'amount' => $l->amount,
+                    'supplier_bill_id' => $bill->id, 'created_by' => $user->id]);
                 $l->update(['expense_id' => $e->id]);
             }
             if ($bill->delivery_cost > 0) {
                 Expense::create(['enterprise' => 'general', 'expense_date' => $bill->bill_date->toDateString(), 'category' => 'transport',
-                    'description' => 'Delivery charge (' . $bill->bill_number . ')', 'vendor' => $bill->supplier->name, 'amount' => $bill->delivery_cost, 'created_by' => $user->id]);
+                    'description' => 'Delivery charge (' . $bill->bill_number . ')', 'vendor' => $bill->supplier->name, 'amount' => $bill->delivery_cost,
+                    'supplier_bill_id' => $bill->id, 'created_by' => $user->id]);
             }
             $bill->update(['status' => 'posted', 'posted_at' => now(), 'posted_by' => $user->id]);
         });
@@ -307,7 +309,7 @@ class Purchasing
                         $l->update(['expense_id' => null]);
                     }
                 }
-                Expense::where('description', 'Delivery charge (' . $bill->bill_number . ')')->delete();
+                Expense::where('supplier_bill_id', $bill->id)->delete();
             }
             $bill->update(['status' => 'void']);
         });
@@ -383,8 +385,25 @@ class Purchasing
             if (abs($gl->unit_cost - $price) < 0.005) {
                 continue;
             }
+            $old = $gl->unit_cost;
             $gl->update(['unit_cost' => $price]);
-            StoreBatch::where('goods_receipt_line_id', $gl->id)->update(['unit_cost' => $price]);
+            foreach (StoreBatch::where('goods_receipt_line_id', $gl->id)->with('item')->get() as $batch) {
+                $batch->update(['unit_cost' => $price]);
+                // Stock from this batch already issued was charged at the old price: charge the difference to the same users.
+                foreach (\App\Models\StoreMovement::where('store_batch_id', $batch->id)->where('quantity', '<', 0)->get() as $m) {
+                    $delta = round(-$m->quantity * ($price - $old), 2);
+                    if (abs($delta) < 0.005) {
+                        continue;
+                    }
+                    $e = Expense::create(['enterprise' => $m->enterprise ?? $batch->item->enterprise, 'flock_id' => $m->flock_id, 'crop_season_id' => $m->crop_season_id,
+                        'expense_date' => now()->toDateString(), 'category' => $batch->item->category,
+                        'description' => 'Price change on ' . rtrim(rtrim(number_format(-$m->quantity, 3), '0'), '.') . ' ' . $batch->item->unit . ' ' . $batch->item->name . ' already used (bill price ₦' . number_format($price, 2) . ')',
+                        'amount' => $delta]);
+                    \App\Models\StoreMovement::create(['store_item_id' => $batch->store_item_id, 'store_batch_id' => $batch->id, 'type' => 'revalued', 'quantity' => 0,
+                        'unit_cost' => $price - $old, 'moved_on' => now()->toDateString(), 'enterprise' => $m->enterprise, 'flock_id' => $m->flock_id,
+                        'crop_season_id' => $m->crop_season_id, 'expense_id' => $e->id, 'reason' => 'Bill price differs from received price']);
+                }
+            }
             if ($gl->feedPurchase) {
                 $gl->feedPurchase->update(['cost_per_bag' => $price]);
                 $gl->feedPurchase->syncExpense();

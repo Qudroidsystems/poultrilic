@@ -55,6 +55,7 @@ class ExpenseController extends Controller
             'byCategory' => $byCategory,
             'categories' => Expense::CATEGORIES,
             'flocks' => Flock::orderBy('name')->get(['id', 'name']),
+            'moneyAccounts' => \Illuminate\Support\Facades\Schema::hasTable('ledger_accounts') ? \App\Models\LedgerAccount::where('is_money', true)->where('active', true)->orderBy('code')->get() : collect(),
             'filters' => ['from' => $from, 'to' => $to, 'flock_id' => $filters['flock_id'] ?? null, 'category' => $filters['category'] ?? null],
         ]);
     }
@@ -68,6 +69,9 @@ class ExpenseController extends Controller
 
     public function update(Request $request, Expense $expense)
     {
+        if ($where = $expense->linkedTo()) {
+            return back()->withErrors(['expense' => "This cost comes from {$where}; change it there."]);
+        }
         $expense->update($this->validated($request));
 
         return back()->with('success', 'Expense updated.');
@@ -75,6 +79,9 @@ class ExpenseController extends Controller
 
     public function destroy(Expense $expense)
     {
+        if ($where = $expense->linkedTo()) {
+            return back()->withErrors(['expense' => "This cost comes from {$where}; change it there."]);
+        }
         $expense->delete();
 
         return back()->with('success', 'Expense deleted.');
@@ -89,6 +96,7 @@ class ExpenseController extends Controller
             'amount' => 'required|numeric|gt:0|max:999999999999',
             'description' => 'nullable|string|max:255',
             'vendor' => 'nullable|string|max:255',
+            'paid_from_account_id' => ['nullable', Rule::exists('ledger_accounts', 'id')->where('is_money', true)],
         ]);
     }
 }
