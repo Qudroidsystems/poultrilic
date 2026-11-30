@@ -47,6 +47,30 @@
         @endcan
     @endif
 
+    {{-- CROPS & LAND --}}
+    @canany(['View crops', 'Manage crop setup', 'View land'])
+        <li class="menu-title"><i class="ri-more-fill"></i> <span>CROPS & LAND</span></li>
+        @canany(['View crops', 'Manage crop setup'])
+            <li class="nav-item">
+                <a class="nav-link menu-link collapsed" href="#sidebarCrops" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarCrops">
+                    <i class="ri-plant-line"></i> <span>Crops</span>
+                </a>
+                <div class="collapse menu-dropdown" id="sidebarCrops">
+                    <ul class="nav nav-sm flex-column">
+                        @can('View crops')<li class="nav-item"><a href="{{ route('crops.index') }}" class="nav-link">Crop Seasons</a></li>@endcan
+                        @can('Manage crop seasons')<li class="nav-item"><a href="{{ route('crops.seasons.create') }}" class="nav-link">New Season</a></li>@endcan
+                        @can('Manage crop setup')<li class="nav-item"><a href="{{ route('crops.setup.index') }}" class="nav-link">Crop Profiles &amp; Stages</a></li>@endcan
+                    </ul>
+                </div>
+            </li>
+        @endcanany
+        @can('View land')
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('land.index') }}"><i class="ri-map-2-line"></i> <span>Land Register</span></a>
+            </li>
+        @endcan
+    @endcanany
+
     {{-- LIVESTOCK & MORE --}}
     @if (($livestockTypes->isNotEmpty() && $u?->can('View livestock')) || $u?->can('Manage livestock types'))
         <li class="menu-title"><i class="ri-more-fill"></i> <span>LIVESTOCK & MORE</span></li>

@@ -22,6 +22,9 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LivestockTypeController;
 use App\Http\Controllers\LivestockController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\LandController;
+use App\Http\Controllers\CropSetupController;
+use App\Http\Controllers\CropSeasonController;
 
 // The farm's public website (switch it off in Website › Settings and "/" opens the sign-in page).
 Route::get('/', [\App\Http\Controllers\Website\SiteController::class, 'home'])->name('site.home');
@@ -112,6 +115,31 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('livestock/{type}/export', [LivestockController::class, 'export'])->name('livestock.export');
     Route::post('livestock/{type}/units/{unit}/records', [LivestockController::class, 'storeRecord'])->name('livestock.records.store');
     Route::delete('livestock/{type}/units/{unit}/records/{record}', [LivestockController::class, 'destroyRecord'])->name('livestock.records.destroy');
+
+    // Land register: every field, plot, house, pen, pond and store with its size
+    Route::get('land', [LandController::class, 'index'])->name('land.index');
+    Route::post('land', [LandController::class, 'store'])->name('land.store');
+    Route::get('land/{land}', [LandController::class, 'show'])->name('land.show');
+    Route::put('land/{land}', [LandController::class, 'update'])->name('land.update');
+    Route::delete('land/{land}', [LandController::class, 'destroy'])->name('land.destroy');
+
+    // Crops: profiles (stages, activities, varieties) and seasons with plots and stage observations
+    Route::get('crops/setup', [CropSetupController::class, 'index'])->name('crops.setup.index');
+    Route::post('crops/setup', [CropSetupController::class, 'store'])->name('crops.setup.store');
+    Route::get('crops/setup/{crop}', [CropSetupController::class, 'edit'])->name('crops.setup.edit');
+    Route::put('crops/setup/{crop}', [CropSetupController::class, 'update'])->name('crops.setup.update');
+    Route::post('crops/setup/{crop}/suggestions', [CropSetupController::class, 'accept'])->name('crops.setup.accept');
+    Route::delete('crops/setup/{crop}', [CropSetupController::class, 'destroy'])->name('crops.setup.destroy');
+
+    Route::get('crops', [CropSeasonController::class, 'index'])->name('crops.index');
+    Route::get('crops/seasons/create', [CropSeasonController::class, 'create'])->name('crops.seasons.create');
+    Route::post('crops/seasons', [CropSeasonController::class, 'store'])->name('crops.seasons.store');
+    Route::get('crops/seasons/{season}', [CropSeasonController::class, 'show'])->name('crops.seasons.show');
+    Route::put('crops/seasons/{season}', [CropSeasonController::class, 'update'])->name('crops.seasons.update');
+    Route::put('crops/seasons/{season}/plots', [CropSeasonController::class, 'updatePlots'])->name('crops.seasons.plots');
+    Route::delete('crops/seasons/{season}', [CropSeasonController::class, 'destroy'])->name('crops.seasons.destroy');
+    Route::post('crops/seasons/{season}/observations', [CropSeasonController::class, 'storeObservation'])->name('crops.observations.store');
+    Route::delete('crops/seasons/{season}/observations/{observation}', [CropSeasonController::class, 'destroyObservation'])->name('crops.observations.destroy');
 
     // Reports: performance report and admin-defined reports
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');

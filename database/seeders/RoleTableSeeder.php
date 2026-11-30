@@ -22,6 +22,7 @@ class RoleTableSeeder extends Seeder
             'View weekly-entry', 'Create weekly-entry', 'Update weekly-entry',
             'View daily-entry', 'Create daily-entry', 'Update daily-entry', 'Delete daily-entry',
             'View livestock', 'Create livestock record', 'Update livestock record', 'Delete livestock record', 'Manage livestock units',
+            'View land', 'Manage land', 'View crops', 'Manage crop seasons', 'Record crop observations', 'Manage crop setup',
             'Import records', 'View reports', 'Manage reports',
             'View sale', 'View customer', 'View expense', 'View feed', 'Create feed', 'Update feed', 'View settings',
         ]],
@@ -29,6 +30,7 @@ class RoleTableSeeder extends Seeder
             'View flock', 'View weekly-entry', 'Create weekly-entry',
             'View daily-entry', 'Create daily-entry', 'Update daily-entry',
             'View livestock', 'Create livestock record', 'Update livestock record',
+            'View land', 'View crops', 'Record crop observations',
             'Import records', 'View feed',
         ]],
         'Sales Officer' => ['badge' => 'badge bg-secondary', 'permissions' => [
@@ -42,7 +44,7 @@ class RoleTableSeeder extends Seeder
             'View feed', 'Create feed', 'Update feed', 'View settings', 'Update settings',
         ]],
         'Viewer' => ['badge' => 'badge bg-light text-dark', 'permissions' => [
-            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View reports',
+            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View reports',
         ]],
     ];
 

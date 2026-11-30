@@ -24,6 +24,8 @@ class PermissionTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record', 'Delete livestock record',
             'Manage livestock units', 'Manage livestock types',
         ],
+        'Land' => ['View land', 'Manage land'],
+        'Crops' => ['View crops', 'Manage crop seasons', 'Record crop observations', 'Manage crop setup'],
         'Imports & Reports' => ['Import records', 'View reports', 'Manage reports'],
         'Sales Management' => ['View sale', 'Create sale', 'Update sale', 'Delete sale', 'Create payment', 'Delete payment'],
         'Customer Management' => ['View customer', 'Create customer', 'Update customer', 'Delete customer'],

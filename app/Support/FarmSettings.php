@@ -24,7 +24,8 @@ class FarmSettings
         'daily_labor_cost'      => 10000,  // ₦ per day
         'bag_weight_kg'         => 50,     // kg per feed bag
         'feed_reorder_days'     => 7,      // warn when feed on hand covers this many days or fewer
-        'use_recorded_expenses' => 0,      // 1 = dashboard uses recorded expenses instead of the estimates above
+        'use_recorded_expenses' => 0,
+        'plot_size_m2'          => 464.5152, // one "plot" of land in m² (50 × 100 ft); change to the local size      // 1 = dashboard uses recorded expenses instead of the estimates above
     ];
 
     /** Human labels, units and validation used by the settings page. */
@@ -36,6 +37,7 @@ class FarmSettings
         'bird_cost'             => ['label' => 'Cost per bird', 'unit' => '₦ per bird'],
         'drug_cost_per_day'     => ['label' => 'Drug cost', 'unit' => '₦ per day drugs are given'],
         'daily_labor_cost'      => ['label' => 'Labor cost', 'unit' => '₦ per day'],
+        'plot_size_m2'          => ['label' => 'Size of one plot of land', 'unit' => 'm² (50 × 100 ft = 464.5 m²)'],
     ];
 
     /** Business details printed on invoices and receipts (text, not numbers). */
