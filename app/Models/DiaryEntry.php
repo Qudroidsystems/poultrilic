@@ -46,6 +46,9 @@ class DiaryEntry extends Model
         static::saving(function (DiaryEntry $e) {
             $e->area_m2 = $e->area_value !== null && $e->area_value !== '' ? Area::toM2((float) $e->area_value, $e->area_unit ?: 'm2') : null;
         });
+        // Litres on a diary entry go into the water use register
+        static::saved(fn (DiaryEntry $e) => app(\App\Services\WaterBook::class)->syncFromDiary($e));
+        static::deleted(fn (DiaryEntry $e) => \App\Models\WaterUse::where('diary_entry_id', $e->id)->delete());
     }
 
     public function season()

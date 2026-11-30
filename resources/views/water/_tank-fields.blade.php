@@ -1,0 +1,4 @@
+<div class="col-md-6"><input name="name" class="form-control form-control-sm" value="{{ $t?->name }}" placeholder="Name, e.g. House 1 overhead tank" required></div>
+<div class="col-md-6"><input type="number" step="any" min="1" name="capacity_l" class="form-control form-control-sm" value="{{ $t?->capacity_l }}" placeholder="Holds (litres)" required></div>
+<div class="col-md-6"><select name="water_source_id" class="form-select form-select-sm"><option value="">Fed by… (optional)</option>@foreach ($sources as $s)<option value="{{ $s->id }}" @selected($t?->water_source_id === $s->id)>{{ $s->name }}</option>@endforeach</select></div>
+<div class="col-md-6"><select name="land_unit_id" class="form-select form-select-sm"><option value="">Where… (optional)</option>@foreach ($lands as $l)<option value="{{ $l->id }}" @selected($t?->land_unit_id === $l->id)>{{ $l->name }}</option>@endforeach</select></div>

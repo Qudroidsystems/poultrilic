@@ -117,6 +117,14 @@
         </li>
     @endif
 
+    {{-- FARM OPERATIONS --}}
+    @can('View water')
+        <li class="menu-title"><i class="ri-more-fill"></i> <span>FARM OPERATIONS</span></li>
+        <li class="nav-item">
+            <a class="nav-link menu-link" href="{{ route('water.index') }}"><i class="ri-water-flash-line"></i> <span>Water Register</span></a>
+        </li>
+    @endcan
+
     {{-- REPORTS --}}
     @can('View reports')
         <li class="menu-title"><i class="ri-more-fill"></i> <span>REPORTS & ANALYTICS</span></li>

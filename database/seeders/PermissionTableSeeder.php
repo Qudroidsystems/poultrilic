@@ -27,6 +27,7 @@ class PermissionTableSeeder extends Seeder
         'Daily Farm Diary' => ['View diary', 'Create diary entry', 'Update diary entry', 'Delete diary entry', 'Approve diary'],
         'Produce' => ['View produce', 'Record harvest', 'Move produce', 'Manage produce products'],
         'Feed Mill' => ['Manage feed formulas', 'Mix feed'],
+        'Water' => ['View water', 'Record water', 'Manage water sources'],
         'Poultry Health' => ['View health', 'Record health', 'Manage health programmes'],
         'Crop Protection' => ['View sprays', 'Record sprays', 'Release held produce'],
         'Accounts' => ['View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods'],
