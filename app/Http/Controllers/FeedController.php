@@ -76,7 +76,7 @@ class FeedController extends Controller
     private function validated(Request $request): array
     {
         $data = $request->validate([
-            'purchase_date' => 'required|date|before_or_equal:today',
+            'purchase_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'bags' => 'required|numeric|gt:0|max:1000000',
             // 0 (or blank) marks opening stock already on the farm.
             'cost_per_bag' => 'nullable|numeric|min:0|max:100000000',

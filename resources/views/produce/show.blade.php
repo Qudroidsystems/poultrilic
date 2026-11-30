@@ -7,6 +7,16 @@
         'actions' => '<a href="' . route('produce.labels', ['lots' => [$lot->id]]) . '" target="_blank" class="btn btn-sm btn-light"><i class="ri-qr-code-line"></i> Label</a> <a href="' . $lot->traceUrl() . '" target="_blank" class="btn btn-sm btn-light"><i class="ri-external-link-line"></i> Buyer page</a>'])
 
     @if ($lot->recalled)<div class="alert alert-danger"><i class="ri-alarm-warning-line"></i> This lot is recalled. It cannot be sold, and the buyer page shows a warning.</div>@endif
+    @if ($lot->on_hold)
+        <div class="alert alert-danger"><i class="ri-lock-line"></i> <strong>On hold – cannot be sold or sent out.</strong> {{ $lot->hold_reason }}
+            @can('Release held produce')
+                <form method="POST" action="{{ route('produce.release', $lot) }}" class="d-flex gap-1 mt-2">@csrf<input name="release_note" class="form-control form-control-sm" placeholder="Why it is safe now, e.g. residue test passed (lab and report no.)" required><button class="btn btn-sm btn-light text-nowrap">Release for sale</button></form>
+                <div class="fs-12 mt-1">If it is not safe, record it as spoiled/destroyed below.</div>
+            @endcan
+        </div>
+    @elseif ($lot->hold_released_at)
+        <div class="alert alert-light fs-13"><i class="ri-lock-unlock-line"></i> Was on hold; released {{ $lot->hold_released_at->timezone(config('poultrilic.timezone'))->format('j M Y') }}{{ $lot->hold_released_by ? ' by ' . \App\Models\User::find($lot->hold_released_by)?->name : '' }}: {{ $lot->release_note }}</div>
+    @endif
 
     <div class="row g-3 mb-3">
         <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'In store', 'value' => $q($lot->on_hand) . ' ' . $u, 'sub' => 'of ' . $q($lot->quantity) . ' ' . $u . ' produced' . (($r = $lot->reserved()) > 0 ? '<br><span class="text-warning">' . $q($r) . ' ' . $u . ' reserved for orders</span>' : ''), 'icon' => 'ri-archive-line', 'tone' => 'success'])</div>
@@ -52,6 +62,9 @@
                         <div class="col-12 fs-12 text-muted">For a stock count adjustment, enter the quantity you counted; the difference is recorded.</div>
                         <div class="col-12"><button class="btn btn-success btn-sm">Save</button></div>
                     </form>
+                    @can('Release held produce')@unless ($lot->on_hold)
+                        <form method="POST" action="{{ route('produce.hold', $lot) }}" class="card-footer d-flex gap-1">@csrf<input name="hold_reason" class="form-control form-control-sm" placeholder="Reason, e.g. complaint, test pending" required><button class="btn btn-sm btn-soft-warning text-nowrap">Put on hold</button></form>
+                    @endunless @endcan
                     <div class="card-footer"><form method="POST" action="{{ route('produce.recall', $lot) }}" onsubmit="return confirm('{{ $lot->recalled ? 'Lift the recall?' : 'Recall this lot? It cannot be sold and the buyer page will show a warning.' }}')">@csrf<button class="btn btn-sm {{ $lot->recalled ? 'btn-light' : 'btn-soft-danger' }}">{{ $lot->recalled ? 'Lift recall' : 'Recall this lot' }}</button></form></div>
                 </div>
             @endcan

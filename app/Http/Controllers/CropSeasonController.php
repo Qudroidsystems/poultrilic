@@ -100,6 +100,8 @@ class CropSeasonController extends Controller
             'weekPlan' => app(\App\Services\DiaryPlanner::class)->forSeason($season, \Carbon\Carbon::parse(\App\Services\DiaryRecorder::today())),
             'harvest' => app(\App\Services\HarvestStats::class)->forSeason($season),
             'picks' => $season->harvests()->reorder()->with('plot')->latest('harvest_date')->latest('id')->limit(30)->get()->groupBy('diary_entry_id'),
+            'sprayStatus' => app(\App\Services\SprayRegister::class)->status($season),
+            'sprays' => \App\Models\SprayApplication::with('item', 'plots')->where('crop_season_id', $season->id)->latest('applied_on')->latest('id')->limit(8)->get(),
             'diary' => \App\Models\DiaryEntry::with('workers')->where('crop_season_id', $season->id)->latest('entry_date')->latest('id')->limit(15)->get(),
         ]);
     }
@@ -138,7 +140,7 @@ class CropSeasonController extends Controller
         $data = $request->validate([
             'crop_stage_id' => ['required', Rule::exists('crop_stages', 'id')->where('crop_id', $season->crop_id)],
             'crop_plot_id' => ['nullable', Rule::exists('crop_plots', 'id')->where('crop_season_id', $season->id)],
-            'observed_on' => 'required|date|before_or_equal:today',
+            'observed_on' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'notes' => 'nullable|string|max:1000',
             'photo' => 'nullable|image|max:8192',
         ]);

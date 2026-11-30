@@ -82,7 +82,7 @@ class SiteController extends Controller
             'product'  => 'required|string|max:150',
             'quantity' => 'required|string|max:60',
             'delivery' => 'nullable|in:pickup,delivery',
-            'needed_on' => 'nullable|date|after_or_equal:today',
+            'needed_on' => 'nullable|date|after_or_equal:' . \App\Services\DiaryRecorder::today(),
             'address'  => 'nullable|string|max:300',
             'name'     => 'required|string|max:150',
             'phone'    => 'required|string|max:40',
@@ -170,7 +170,7 @@ class SiteController extends Controller
             'phone'      => 'nullable|string|max:40',
             'subject'    => 'nullable|string|max:200',
             'message'    => 'required|string|max:3000',
-            'visit_date' => 'nullable|date|after_or_equal:today',
+            'visit_date' => 'nullable|date|after_or_equal:' . \App\Services\DiaryRecorder::today(),
             'website'    => 'nullable|max:0',
         ]);
         WebsiteMessage::create([

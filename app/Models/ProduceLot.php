@@ -11,9 +11,9 @@ class ProduceLot extends Model
     use BelongsToFarm;
 
     protected $fillable = ['farm_id', 'lot_code', 'qr_token', 'produce_product_id', 'grade', 'produced_on', 'best_before', 'crop_season_id', 'crop_plot_id',
-        'crop_harvest_id', 'flock_id', 'livestock_unit_id', 'storage_unit_id', 'quantity', 'on_hand', 'recalled', 'notes', 'created_by'];
+        'crop_harvest_id', 'flock_id', 'livestock_unit_id', 'storage_unit_id', 'quantity', 'on_hand', 'recalled', 'on_hold', 'hold_reason', 'hold_released_by', 'hold_released_at', 'release_note', 'notes', 'created_by'];
 
-    protected $casts = ['produced_on' => 'date', 'best_before' => 'date', 'quantity' => 'float', 'on_hand' => 'float', 'recalled' => 'boolean'];
+    protected $casts = ['produced_on' => 'date', 'best_before' => 'date', 'quantity' => 'float', 'on_hand' => 'float', 'recalled' => 'boolean', 'on_hold' => 'boolean', 'hold_released_at' => 'datetime'];
 
     public function product()
     {
@@ -23,6 +23,12 @@ class ProduceLot extends Model
     public function movements()
     {
         return $this->hasMany(ProduceMovement::class)->orderBy('moved_on')->orderBy('id');
+    }
+
+    /** Not to be sold: recalled, or on hold (e.g. picked inside a spray's waiting period). */
+    public function isBlocked(): bool
+    {
+        return $this->recalled || $this->on_hold;
     }
 
     public function allocations()

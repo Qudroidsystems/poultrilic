@@ -37,6 +37,12 @@
         </li>
     @endcan
 
+    @can('View sprays')
+        <li class="nav-item">
+            <a class="nav-link menu-link" href="{{ route('sprays.index') }}"><i class="ri-drop-line"></i> <span>Spray Register</span></a>
+        </li>
+    @endcan
+
     {{-- POULTRY --}}
     @if ($u?->can('View flock') || $u?->can('Import records'))
         <li class="menu-title"><i class="ri-more-fill"></i> <span>POULTRY</span></li>

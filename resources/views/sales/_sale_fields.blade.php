@@ -6,8 +6,8 @@
 @endphp
 <div class="mb-3">
     <label class="form-label" for="{{ $prefix }}sale_date">Date</label>
-    <input type="date" class="form-control" id="{{ $prefix }}sale_date" name="sale_date" max="{{ now()->toDateString() }}"
-           value="{{ old('sale_date', $s?->sale_date->format('Y-m-d') ?? now()->toDateString()) }}" required>
+    <input type="date" class="form-control" id="{{ $prefix }}sale_date" name="sale_date" max="{{ \App\Services\DiaryRecorder::today() }}"
+           value="{{ old('sale_date', $s?->sale_date->format('Y-m-d') ?? \App\Services\DiaryRecorder::today()) }}" required>
 </div>
 <div class="mb-3">
     <label class="form-label" for="{{ $prefix }}customer_id">Customer</label>

@@ -180,7 +180,7 @@
             <div class="modal-body">
                 <div class="mb-3">
                     <label for="expense_date" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="expense_date" name="expense_date" max="{{ now()->toDateString() }}" required>
+                    <input type="date" class="form-control" id="expense_date" name="expense_date" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="category" class="form-label">Category</label>
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
         method.value = httpMethod;
         title.textContent = heading;
         fields.forEach(f => { form.elements[f].value = (values && values[f] != null) ? values[f] : (f === 'paid_from_account_id' ? form.elements[f].options[0].value : ''); });
-        if (!values) { form.elements['expense_date'].value = @json(now()->toDateString()); }
+        if (!values) { form.elements['expense_date'].value = @json(\App\Services\DiaryRecorder::today()); }
         bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
 

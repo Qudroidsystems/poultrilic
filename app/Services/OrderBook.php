@@ -168,7 +168,7 @@ class OrderBook
     {
         return ProduceLot::where('produce_product_id', $line->produce_product_id)
             ->when($line->grade, fn ($q) => $q->where('grade', $line->grade))
-            ->where('on_hand', '>', 0)->where('recalled', false)
+            ->where('on_hand', '>', 0)->where('recalled', false)->where('on_hold', false)
             ->orderByRaw('best_before is null')->orderBy('best_before')->orderBy('produced_on')->orderBy('id')
             ->get();
     }
@@ -212,8 +212,8 @@ class OrderBook
                     if ($lot->produce_product_id !== $line->produce_product_id || ($line->grade && $lot->grade !== $line->grade)) {
                         throw ValidationException::withMessages(['picks' => "Lot {$lot->lot_code} is not {$line->label()}."]);
                     }
-                    if ($lot->recalled) {
-                        throw ValidationException::withMessages(['picks' => "Lot {$lot->lot_code} is recalled and cannot be sent."]);
+                    if ($lot->isBlocked()) {
+                        throw ValidationException::withMessages(['picks' => "Lot {$lot->lot_code} is " . ($lot->recalled ? 'recalled' : 'on hold') . ' and cannot be sent.']);
                     }
                     $free = round($lot->available($order->id) - ($taken[$lot->id] ?? 0), 3);
                     if ($qty - $free > 0.0005) {
@@ -381,7 +381,7 @@ class OrderBook
     public function demand()
     {
         $open = OrderLine::with('product', 'allocations')->whereHas('order', fn ($q) => $q->whereIn('status', Order::OPEN))->get()->groupBy('produce_product_id');
-        $lots = ProduceLot::with('product')->where('on_hand', '>', 0)->where('recalled', false)->get()->groupBy('produce_product_id');
+        $lots = ProduceLot::with('product')->where('on_hand', '>', 0)->where('recalled', false)->where('on_hold', false)->get()->groupBy('produce_product_id');
         $reservedByLot = OrderAllocation::whereHas('line.order', fn ($q) => $q->whereIn('status', Order::RESERVING))->get()->groupBy('produce_lot_id')->map->sum('quantity');
 
         return $open->keys()->merge($lots->keys())->unique()->map(function ($pid) use ($open, $lots, $reservedByLot) {

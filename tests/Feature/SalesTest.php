@@ -192,7 +192,7 @@ it('records payments and rejects overpayment, bad dates and bad methods', functi
 
     $this->post("/sales/{$sale->id}/payments", ['paid_on' => now()->toDateString(), 'amount' => 45000.01, 'method' => 'cash'])
         ->assertSessionHasErrors('amount');
-    $this->post("/sales/{$sale->id}/payments", ['paid_on' => now()->addDay()->toDateString(), 'amount' => 10, 'method' => 'cash'])
+    $this->post("/sales/{$sale->id}/payments", ['paid_on' => \Carbon\Carbon::parse(\App\Services\DiaryRecorder::today())->addDay()->toDateString(), 'amount' => 10, 'method' => 'cash'])
         ->assertSessionHasErrors('paid_on');
     $this->post("/sales/{$sale->id}/payments", ['paid_on' => now()->subDays(30)->toDateString(), 'amount' => 10, 'method' => 'cash'])
         ->assertSessionHasErrors('paid_on');                          // before the invoice date

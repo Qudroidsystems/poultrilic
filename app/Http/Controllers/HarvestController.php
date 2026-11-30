@@ -31,6 +31,7 @@ class HarvestController extends Controller
             'grades' => $season->crop->gradeList(),
             'stores' => LandUnit::where('status', 'active')->whereIn('kind', ['store', 'other'])->orderBy('name')->get(),
             'staff' => User::orderBy('name')->get(['id', 'name']),
+            'phi' => app(\App\Services\SprayRegister::class)->status($season),
         ]);
     }
 
@@ -47,6 +48,7 @@ class HarvestController extends Controller
             'workers' => 'nullable|array', 'workers.*.name' => 'nullable|string|max:120', 'workers.*.hours' => 'nullable|numeric|min:0|max:24', 'workers.*.units' => 'nullable|numeric|min:0',
             'storage_unit_id' => ['nullable', Rule::exists('land_units', 'id')],
             'notes' => 'nullable|string|max:1000',
+            'phi_reason' => 'nullable|string|max:255',
         ]);
         $date = Carbon::parse($data['harvest_date'])->toDateString();
         if ($date < DiaryRecorder::today() && blank($data['late_reason'] ?? null)) {
@@ -62,7 +64,7 @@ class HarvestController extends Controller
         unset($row);
 
         $harvests = $recorder->record($season, $date, $data['rows'], $data['workers'] ?? [], $data['notes'] ?? null, $request->user(),
-            $data['storage_unit_id'] ?? null, $data['late_reason'] ?? null);
+            $data['storage_unit_id'] ?? null, $data['late_reason'] ?? null, $data['phi_reason'] ?? null);
         if (! $harvests) {
             return back()->withInput()->withErrors(['rows' => 'Enter the kg for at least one plot.']);
         }

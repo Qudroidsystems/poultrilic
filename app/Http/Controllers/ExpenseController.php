@@ -90,7 +90,7 @@ class ExpenseController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'expense_date' => 'required|date|before_or_equal:today',
+            'expense_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'category' => ['required', Rule::in(array_keys(Expense::CATEGORIES))],
             'flock_id' => 'nullable|exists:flocks,id',
             'amount' => 'required|numeric|gt:0|max:999999999999',

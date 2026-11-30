@@ -29,7 +29,7 @@ class HarvestRecorder
      * @param array<int, array{plot_id:int, grades:array<string,float>, crates?:float, sample_fruits?:int, sample_grams?:float}> $rows
      * @return CropHarvest[]
      */
-    public function record(CropSeason $season, string $date, array $rows, array $workers, ?string $notes, ?User $user, ?int $storageUnitId = null, ?string $lateReason = null): array
+    public function record(CropSeason $season, string $date, array $rows, array $workers, ?string $notes, ?User $user, ?int $storageUnitId = null, ?string $lateReason = null, ?string $phiReason = null): array
     {
         $season->loadMissing('crop', 'plots.variety');
         $product = ProduceProduct::forCrop($season->crop);
@@ -39,7 +39,16 @@ class HarvestRecorder
             return [];
         }
 
-        return DB::transaction(function () use ($season, $date, $rows, $workers, $notes, $user, $product, $crateKg, $storageUnitId, $lateReason) {
+        // Plots still inside a spray's pre-harvest interval: the pick can be recorded (it happened), but only with a reason,
+        // and its produce goes on hold so it cannot be sold until a manager releases it or it is destroyed.
+        $blocks = app(SprayRegister::class)->blocks($season, array_map(fn ($r) => (int) $r['plot_id'], $rows), $date);
+        if ($blocks->isNotEmpty() && blank($phiReason)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['phi_reason' => 'Harvest is not allowed yet on ' . $blocks->map(fn ($b, $pid) => $season->plots->firstWhere('id', $pid)?->label
+                . ' (' . $b['spray']->item->name . ' on ' . $b['spray']->applied_on->format('j M') . ', wait until ' . \Carbon\Carbon::parse($b['allowed_from'])->format('j M') . ')')->implode(', ')
+                . '. If it was picked anyway, say why; the produce will be held and cannot be sold.']);
+        }
+
+        return DB::transaction(function () use ($season, $date, $rows, $workers, $notes, $user, $product, $crateKg, $storageUnitId, $lateReason, $blocks, $phiReason) {
             $plotIds = array_map(fn ($r) => (int) $r['plot_id'], $rows);
             $total = array_sum(array_map(fn ($r) => array_sum(array_map('floatval', $r['grades'])), $rows));
             $template = $season->crop->activities()->where('activity_type', 'harvest')->first();
@@ -60,11 +69,17 @@ class HarvestRecorder
                     'crates' => isset($r['crates']) && $r['crates'] !== '' ? (float) $r['crates'] : null, 'crate_net_kg' => $crateKg,
                     'sample_fruits' => ($r['sample_fruits'] ?? '') !== '' ? (int) $r['sample_fruits'] : null,
                     'sample_grams' => ($r['sample_grams'] ?? '') !== '' ? (float) $r['sample_grams'] : null,
-                    'diary_entry_id' => $entry->id, 'created_by' => $user?->id,
+                    'diary_entry_id' => $entry->id, 'created_by' => $user?->id, 'phi_reason' => $blocks->has($plot->id) ? $phiReason : null,
                 ]);
+                $hold = $blocks->get($plot->id);
                 foreach ($grades as $grade => $kg) {
-                    $this->ledger->createLot($product, ['grade' => $grade, 'produced_on' => $date, 'crop_season_id' => $season->id, 'crop_plot_id' => $plot->id,
+                    $lot = $this->ledger->createLot($product, ['grade' => $grade, 'produced_on' => $date, 'crop_season_id' => $season->id, 'crop_plot_id' => $plot->id,
                         'crop_harvest_id' => $harvest->id, 'storage_unit_id' => $storageUnitId], $kg, $user?->id, $plot->label);
+                    if ($hold) {
+                        $days = \Carbon\Carbon::parse($hold['spray']->applied_on)->diffInDays(\Carbon\Carbon::parse($date));
+                        $lot->update(['on_hold' => true, 'hold_reason' => sprintf('Picked %d day%s after %s (%s); the label says wait %d days. %s',
+                            $days, $days === 1 ? '' : 's', $hold['spray']->item->name, $hold['spray']->number, $hold['spray']->phi_days, $phiReason)]);
+                    }
                 }
                 $harvests[] = $harvest;
             }

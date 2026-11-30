@@ -130,7 +130,7 @@ it('takes a purchase order through approval, a part delivery with rejects, the r
 it('issues stock first-to-expire, charges the crop season, refuses expired stock, and records the land area', function () {
     $u = buyer();
     $s = agro();
-    $m = item('Mancozeb 80WP');
+    $m = item('Cobra 26 F1 seed', 'seeds', 'packs');
     $season = CropSeason::create(['crop_id' => \App\Models\Crop::create(['name' => 'Tomato', 'slug' => 'tomato'])->id, 'name' => 'Tomato trial 2026', 'type' => 'trial']);
     $land = \App\Models\LandUnit::create(['name' => 'Block 1', 'kind' => 'block', 'area_value' => 0.25, 'area_unit' => 'acre']);
     $b = app(Purchasing::class);
@@ -142,10 +142,10 @@ it('issues stock first-to-expire, charges the crop season, refuses expired stock
 
     $this->actingAs($u)->post(route('store.issue'), ['store_item_id' => $m->id, 'moved_on' => d(), 'quantity' => 7, 'enterprise' => 'crops'])->assertSessionHasErrors('crop_season_id');
     $this->actingAs($u)->post(route('store.issue'), ['store_item_id' => $m->id, 'moved_on' => d(), 'quantity' => 7, 'enterprise' => 'crops',
-        'crop_season_id' => $season->id, 'land_unit_id' => $land->id, 'reason' => 'Week 6 spray'])->assertSessionHasNoErrors();
+        'crop_season_id' => $season->id, 'land_unit_id' => $land->id, 'reason' => 'Gap filling'])->assertSessionHasNoErrors();
     $e = Expense::latest('id')->first();
     expect($e->amount)->toEqual(5 * 7000 + 2 * 6400)          // batch A expires first, then B; the expired batch is skipped
-        ->and($e->crop_season_id)->toBe($season->id)->and($e->enterprise)->toBe('crops')->and($e->category)->toBe('fungicide');
+        ->and($e->crop_season_id)->toBe($season->id)->and($e->enterprise)->toBe('crops')->and($e->category)->toBe('seeds');
     $mv = \App\Models\StoreMovement::where('type', 'issued')->get();
     expect($mv->pluck('area_m2')->unique()->all())->toBe([round(0.25 * 4046.8564224, 2)]);
 
@@ -163,9 +163,9 @@ it('issues stock first-to-expire, charges the crop season, refuses expired stock
     app(InputStore::class)->count($m, 4, d(), 'Found two packs', $u);
     expect($m->onHand())->toBe(4.0);
 
-    $this->actingAs($u)->get(route('store.index'))->assertOk()->assertSee('Mancozeb')
+    $this->actingAs($u)->get(route('store.index'))->assertOk()->assertSee('Cobra 26')
         ->assertSee('<input name="name" class="form-control form-control-sm" value=""', false);   // the add form starts empty
-    $this->actingAs($u)->get(route('store.show', $m))->assertOk()->assertSee('Week 6 spray');
+    $this->actingAs($u)->get(route('store.show', $m))->assertOk()->assertSee('Gap filling');
 });
 
 it('receives feed into the feed register with its expense, and the bill price flows into it', function () {

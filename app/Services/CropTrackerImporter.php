@@ -170,7 +170,7 @@ class CropTrackerImporter
                 }
                 $session = array_map(fn ($pid) => ['plot_id' => $pid, 'grades' => $byPlot[$pid]], array_keys(array_filter($byPlot, fn ($g) => array_sum($g) > 0)));
                 $this->harvests->record($season, $date, $session, [], 'Imported from the tracker workbook', $user, null,
-                    $date < DiaryRecorder::today() ? 'Imported from the Excel tracker' : null);
+                    $date < DiaryRecorder::today() ? 'Imported from the Excel tracker' : null, 'Imported from the Excel tracker');
 
                 foreach ($rows as $r) {
                     if ($r['sold_kg'] <= 0) {

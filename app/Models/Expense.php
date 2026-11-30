@@ -27,6 +27,7 @@ class Expense extends Model
         'equipment'   => 'Equipment',
         'land'        => 'Land preparation / rent',
         'other'       => 'Other',
+        'herbicide'   => 'Herbicide',
     ];
 
     public const ENTERPRISES = ['poultry' => 'Poultry', 'crops' => 'Crops', 'livestock' => 'Livestock', 'general' => 'General farm'];

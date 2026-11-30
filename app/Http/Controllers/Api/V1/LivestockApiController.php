@@ -58,7 +58,7 @@ class LivestockApiController extends ApiController
 
     public function saveRecord(Request $request, LivestockUnit $unit, LivestockRecorder $recorder)
     {
-        $request->validate(['record_date' => 'required|date|before_or_equal:today', 'values' => 'nullable|array', 'notes' => 'nullable|string|max:2000']);
+        $request->validate(['record_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(), 'values' => 'nullable|array', 'notes' => 'nullable|string|max:2000']);
         $existing = LivestockRecord::where('livestock_unit_id', $unit->id)->where('record_date', $request->input('record_date'))->first();
         $this->authorizeTo($existing ? 'Update livestock record' : 'Create livestock record');
 

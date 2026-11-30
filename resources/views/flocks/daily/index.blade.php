@@ -241,7 +241,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="entry_date" class="form-label">Date</label>
-                                    <input type="date" id="entry_date" name="entry_date" class="form-control" value="{{ now()->toDateString() }}" max="{{ now()->toDateString() }}" required>
+                                    <input type="date" id="entry_date" name="entry_date" class="form-control" value="{{ \App\Services\DiaryRecorder::today() }}" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                                     <div class="form-text">The day these figures are for (one entry per flock per date).</div>
                                 </div>
                                 <div class="mb-3">
@@ -364,7 +364,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="edit_entry_date" class="form-label">Date</label>
-                                    <input type="date" id="edit_entry_date" name="entry_date" class="form-control" max="{{ now()->toDateString() }}" required>
+                                    <input type="date" id="edit_entry_date" name="entry_date" class="form-control" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                                 </div>
                                 <div class="mb-3">
                                     <label for="edit_daily_feeds" class="form-label">Feed fed today (bags)</label>

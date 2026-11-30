@@ -124,7 +124,7 @@
             <div class="modal-body">
                 <p class="text-muted">Outstanding balance: <strong>₦{{ number_format($sale->balance, 2) }}</strong></p>
                 <div class="mb-3"><label class="form-label" for="paid_on">Date</label>
-                    <input type="date" class="form-control" id="paid_on" name="paid_on" min="{{ $sale->sale_date->format('Y-m-d') }}" max="{{ now()->toDateString() }}" value="{{ now()->toDateString() }}" required></div>
+                    <input type="date" class="form-control" id="paid_on" name="paid_on" min="{{ $sale->sale_date->format('Y-m-d') }}" max="{{ \App\Services\DiaryRecorder::today() }}" value="{{ \App\Services\DiaryRecorder::today() }}" required></div>
                 <div class="mb-3"><label class="form-label" for="pay_amount">Amount (₦)</label>
                     <input type="number" step="0.01" min="0.01" max="{{ $sale->balance }}" class="form-control" id="pay_amount" name="amount" value="{{ $sale->balance }}" required></div>
                 <div class="mb-3"><label class="form-label" for="method">Method</label>

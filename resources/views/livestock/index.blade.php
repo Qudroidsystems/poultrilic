@@ -35,7 +35,7 @@
                         <div class="card-body row g-2">
                             <div class="col-7"><label class="form-label">Name</label><input name="name" class="form-control" placeholder="{{ $type->unit_label }} 1" required></div>
                             <div class="col-5"><label class="form-label">{{ $type->count_label }} at start</label><input type="number" min="0" name="opening_count" class="form-control" value="0" required></div>
-                            <div class="col-6"><label class="form-label">Start date</label><input type="date" name="start_date" class="form-control" value="{{ now()->toDateString() }}"></div>
+                            <div class="col-6"><label class="form-label">Start date</label><input type="date" name="start_date" class="form-control" value="{{ \App\Services\DiaryRecorder::today() }}"></div>
                             <div class="col-6"><label class="form-label">Breed / species</label><input name="breed" class="form-control"></div>
                             <div class="col-12"><button class="btn btn-success btn-sm">Save</button></div>
                         </div>

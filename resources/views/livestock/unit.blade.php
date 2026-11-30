@@ -23,7 +23,7 @@
                         @if ($edit)<a href="{{ route('livestock.units.show', [$type, $unit]) }}" class="btn btn-sm btn-light">New</a>@endif</div>
                     <div class="card-body">
                         <div class="mb-2"><label class="form-label">Date</label>
-                            <input type="date" name="record_date" class="form-control" value="{{ old('record_date', $edit?->record_date?->toDateString() ?? now()->toDateString()) }}" max="{{ now()->toDateString() }}" required></div>
+                            <input type="date" name="record_date" class="form-control" value="{{ old('record_date', $edit?->record_date?->toDateString() ?? \App\Services\DiaryRecorder::today()) }}" max="{{ \App\Services\DiaryRecorder::today() }}" required></div>
                         @foreach ($type->fields as $f)
                             @php($name = "v[{$f->key}]")
                             @php($val = old("v.{$f->key}", $vals[$f->key] ?? null))

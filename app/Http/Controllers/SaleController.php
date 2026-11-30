@@ -158,7 +158,7 @@ class SaleController extends Controller
     private function validated(Request $request): array
     {
         $v = $request->validate([
-            'sale_date' => 'required|date|before_or_equal:today',
+            'sale_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'customer_id' => 'nullable|exists:customers,id',
             'crates' => 'nullable|integer|min:0|max:1000000',
             'pieces' => 'nullable|integer|min:0|max:' . (Eggs::PER_CRATE - 1),

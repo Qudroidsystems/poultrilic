@@ -204,7 +204,7 @@ class DailyEntryController extends Controller
 
             $validated = $request->validate($this->rules() + [
                 'day_number' => 'required|integer|min:1|max:7|unique:daily_entries,day_number,NULL,id,week_entry_id,' . $weekId,
-                'entry_date' => ['nullable', 'date', 'before_or_equal:today',
+                'entry_date' => ['nullable', 'date', 'before_or_equal:' . \App\Services\DiaryRecorder::today(),
                     Rule::unique('daily_entries', 'entry_date')->where('flock_id', $flock->id)],
             ]);
 
@@ -272,7 +272,7 @@ class DailyEntryController extends Controller
 
             // Only enforce one-entry-per-flock-per-date when the date is being changed, so legacy
             // rows whose backfilled date collides can still be edited without touching the date.
-            $dateRules = ['nullable', 'date', 'before_or_equal:today'];
+            $dateRules = ['nullable', 'date', 'before_or_equal:' . \App\Services\DiaryRecorder::today()];
             if ($request->filled('entry_date') && $request->input('entry_date') !== optional($dailyEntry->entry_date)->format('Y-m-d')) {
                 $dateRules[] = Rule::unique('daily_entries', 'entry_date')->where('flock_id', $flock->id)->ignore($id);
             }

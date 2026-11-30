@@ -28,7 +28,7 @@
 
                     <h6 class="mb-2">2. Date they were combined</h6>
                     <div class="mb-3" style="max-width: 220px">
-                        <input type="date" name="date" class="form-control" value="{{ old('date', now()->toDateString()) }}" max="{{ now()->toDateString() }}" required>
+                        <input type="date" name="date" class="form-control" value="{{ old('date', \App\Services\DiaryRecorder::today()) }}" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                         <div class="form-text">The last day of the old flocks' records.</div>
                     </div>
 

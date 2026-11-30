@@ -60,8 +60,29 @@
         @endif
     </div>
 
+    @if ($sprayStatus->isNotEmpty())
+        <div class="alert alert-warning fs-13 mb-3"><i class="ri-timer-line"></i> <strong>Spray waiting periods:</strong>
+            @foreach ($sprayStatus as $st)
+                {{ $st['plot']->label }}@if ($st['phi']) – no harvest before {{ $st['phi']->harvest_allowed_from->format('D j M') }}@endif @if ($st['rei']) – keep out until {{ $st['rei']->reentry_after->timezone(config('poultrilic.timezone'))->format('j M H:i') }}@endif{{ $loop->last ? '.' : ';' }}
+            @endforeach
+        </div>
+    @endif
+
     <div class="row g-3">
         <div class="col-xl-5">
+            <div class="card">
+                <div class="card-header d-flex align-items-center"><h5 class="card-title mb-0 flex-grow-1">Sprays</h5>
+                    @can('Record sprays')<a href="{{ route('sprays.create', $season) }}" class="btn btn-sm btn-soft-primary"><i class="ri-drop-line"></i> Record a spray</a>@endcan</div>
+                <ul class="list-group list-group-flush fs-13">
+                    @forelse ($sprays as $sp)
+                        <li class="list-group-item d-flex justify-content-between"><span><a href="{{ route('sprays.show', $sp) }}">{{ $sp->applied_on->format('j M') }} · {{ $sp->item->name }}</a> <span class="text-muted">{{ $sp->target }} · {{ $sp->plots->count() }} plots</span></span>
+                            <span class="text-nowrap {{ $sp->phiActive() ? 'text-warning' : 'text-muted' }}">harvest {{ $sp->harvest_allowed_from->format('j M') }}</span></li>
+                    @empty
+                        <li class="list-group-item text-muted">No sprays recorded.</li>
+                    @endforelse
+                </ul>
+                @can('View sprays')<div class="card-footer py-2"><a href="{{ route('sprays.index', ['season' => $season->id]) }}" class="fs-13">Spray register</a></div>@endcan
+            </div>
             <div class="card">
                 <div class="card-header"><h5 class="card-title mb-0">Due this week</h5></div>
                 <div class="list-group list-group-flush">
@@ -100,7 +121,7 @@
                         <div class="col-12 fw-medium">Confirm a stage seen in the field</div>
                         <div class="col-6"><select name="crop_stage_id" class="form-select form-select-sm">@foreach ($crop->stages as $st)<option value="{{ $st->id }}" @selected($status['stage']?->id === $st->id)>{{ $st->name }}</option>@endforeach</select></div>
                         <div class="col-6"><select name="crop_plot_id" class="form-select form-select-sm"><option value="">Whole season</option>@foreach ($season->plots as $p)<option value="{{ $p->id }}">{{ $p->label }}</option>@endforeach</select></div>
-                        <div class="col-6"><input type="date" name="observed_on" class="form-control form-control-sm" value="{{ now()->toDateString() }}" max="{{ now()->toDateString() }}"></div>
+                        <div class="col-6"><input type="date" name="observed_on" class="form-control form-control-sm" value="{{ \App\Services\DiaryRecorder::today() }}" max="{{ \App\Services\DiaryRecorder::today() }}"></div>
                         <div class="col-6"><input type="file" name="photo" accept="image/*" class="form-control form-control-sm"></div>
                         <div class="col-12"><input name="notes" class="form-control form-control-sm" placeholder="What you saw, e.g. first open flowers on most plants"></div>
                         <div class="col-12"><button class="btn btn-sm btn-success">Record</button></div>

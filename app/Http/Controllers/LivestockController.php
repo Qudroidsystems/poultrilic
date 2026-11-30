@@ -100,7 +100,7 @@ class LivestockController extends Controller
     public function storeRecord(Request $request, LivestockType $type, LivestockUnit $unit, LivestockRecorder $recorder)
     {
         abort_unless($unit->livestock_type_id === $type->id, 404);
-        $request->validate(['record_date' => 'required|date|before_or_equal:today', 'notes' => 'nullable|string|max:2000']);
+        $request->validate(['record_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(), 'notes' => 'nullable|string|max:2000']);
         $record = $request->filled('record_id') ? LivestockRecord::where('livestock_unit_id', $unit->id)->findOrFail($request->integer('record_id')) : null;
         if ($record && ! $request->user()->can('Update livestock record')) {
             abort(403);

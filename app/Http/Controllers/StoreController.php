@@ -92,6 +92,9 @@ class StoreController extends Controller
             return back()->withInput()->withErrors(['crop_season_id' => 'Choose the crop season or the land it was used on.']);
         }
         $item = StoreItem::findOrFail($data['store_item_id']);
+        if ($item->isChemical() && $data['enterprise'] === 'crops') {
+            return back()->withInput()->withErrors(['store_item_id' => "Record crop sprays in the spray register (on the crop season page): it checks the label rate and blocks harvest for the waiting period."]);
+        }
         $areaM2 = ! empty($data['area']) ? Area::toM2((float) $data['area'], $data['area_unit'] ?? 'm2') : null;
         if (! $areaM2 && ! empty($data['land_unit_id'])) {
             $areaM2 = LandUnit::find($data['land_unit_id'])?->area_m2;
@@ -141,6 +144,8 @@ class StoreController extends Controller
             'reorder_level' => 'nullable|numeric|min:0', 'reorder_quantity' => 'nullable|numeric|min:0',
             'preferred_supplier_id' => ['nullable', Rule::exists('suppliers', 'id')],
             'withdrawal_days' => 'nullable|integer|min:0|max:365', 'notes' => 'nullable|string|max:255',
+            'active_ingredient' => 'nullable|string|max:255', 'label_rate_per_ha' => 'nullable|numeric|gt:0',
+            'rei_hours' => 'nullable|integer|min:0|max:720', 'max_applications' => 'nullable|integer|min:1|max:50',
         ]);
         $data['is_feed'] = $request->boolean('is_feed');
         if ($request->has('active')) {

@@ -93,7 +93,7 @@ it('rejects a second entry for the same flock and date', function () {
 it('rejects future dates', function () {
     [, $week] = makeFlockWithWeek();
 
-    $this->postJson("/daily-entries/{$week->id}", entryPayload(['entry_date' => now()->addDay()->toDateString()]))
+    $this->postJson("/daily-entries/{$week->id}", entryPayload(['entry_date' => \Carbon\Carbon::parse(\App\Services\DiaryRecorder::today())->addDay()->toDateString()]))
         ->assertStatus(422)
         ->assertJsonValidationErrors('entry_date');
 });

@@ -111,7 +111,7 @@ class PoultryController extends Controller
         $data = $request->validate([
             'sources' => 'required|array|min:1',
             'sources.*' => 'integer|exists:flocks,id',
-            'date' => 'required|date|before_or_equal:today',
+            'date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'target' => 'required|in:new,existing',
             'target_id' => 'required_if:target,existing|nullable|integer|exists:flocks,id',
             'name' => 'nullable|string|max:255',

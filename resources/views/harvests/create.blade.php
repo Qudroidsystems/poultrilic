@@ -11,6 +11,12 @@
                 <div class="col-md-3"><label class="form-label">Harvest date</label><input type="date" name="harvest_date" id="hDate" max="{{ $today }}" class="form-control" value="{{ old('harvest_date', $today) }}" required></div>
                 <div class="col-md-3"><label class="form-label">Store in</label><select name="storage_unit_id" class="form-select"><option value="">—</option>@foreach ($stores as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach</select></div>
                 <div class="col-md-6" id="lateBox" style="display:none"><label class="form-label text-warning">Why is this recorded after the day?</label><input name="late_reason" class="form-control" value="{{ old('late_reason') }}"></div>
+                @if ($phi->contains(fn ($s) => $s['phi']))
+                    <div class="col-12"><div class="alert alert-warning mb-2 fs-13"><i class="ri-timer-line"></i> <strong>Still inside a spray waiting period:</strong>
+                        {{ $phi->filter(fn ($s) => $s['phi'])->map(fn ($s) => $s['plot']->label . ' until ' . $s['phi']->harvest_allowed_from->format('D j M') . ' (' . $s['phi']->item->name . ')')->implode('; ') }}.
+                        Do not pick these plots. If they were picked anyway, record it honestly and say why: the produce goes on hold and cannot be sold.</div>
+                        <label class="form-label">Why were plots picked inside the waiting period? <span class="text-muted">(only if they were)</span></label><input name="phi_reason" class="form-control" value="{{ old('phi_reason') }}"></div>
+                @endif
             </div>
         </div>
 
@@ -21,8 +27,8 @@
                     <thead class="table-light"><tr><th>Plot</th><th>Variety</th>@foreach ($grades as $g)<th style="width:100px">{{ $g }} (kg)</th>@endforeach<th style="width:90px">Crates</th><th style="width:100px">Sample fruits</th><th style="width:110px">Sample grams</th><th class="text-end">Total</th></tr></thead>
                     <tbody>
                         @foreach ($season->plots as $i => $p)
-                            <tr class="h-row">
-                                <td class="fw-medium">{{ $p->label }}<input type="hidden" name="rows[{{ $i }}][plot_id]" value="{{ $p->id }}"></td>
+                            <tr class="h-row {{ isset($phi[$p->id]) && $phi[$p->id]['phi'] ? 'table-warning' : '' }}">
+                                <td class="fw-medium">{{ $p->label }}@if (isset($phi[$p->id]) && $phi[$p->id]['phi'])<div class="fs-11 text-warning"><i class="ri-timer-line"></i> wait until {{ $phi[$p->id]['phi']->harvest_allowed_from->format('j M') }}</div>@endif<input type="hidden" name="rows[{{ $i }}][plot_id]" value="{{ $p->id }}"></td>
                                 <td class="fs-13">{{ $p->variety?->name }}</td>
                                 @foreach ($grades as $g)<td><input type="number" step="any" min="0" name="rows[{{ $i }}][grades][{{ $g }}]" class="form-control form-control-sm kg" value="{{ old("rows.$i.grades.$g") }}"></td>@endforeach
                                 <td><input type="number" step="any" min="0" name="rows[{{ $i }}][crates]" class="form-control form-control-sm" value="{{ old("rows.$i.crates") }}"></td>

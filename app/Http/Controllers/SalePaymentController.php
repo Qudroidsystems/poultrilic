@@ -19,7 +19,7 @@ class SalePaymentController extends Controller
     public function store(Request $request, Sale $sale)
     {
         $data = $request->validate([
-            'paid_on' => ['required', 'date', 'before_or_equal:today', 'after_or_equal:' . $sale->sale_date->toDateString()],
+            'paid_on' => ['required', 'date', 'before_or_equal:' . \App\Services\DiaryRecorder::today(), 'after_or_equal:' . $sale->sale_date->toDateString()],
             'amount' => 'required|numeric|gt:0|max:999999999999',
             'method' => ['required', Rule::in(array_keys(SalePayment::METHODS))],
             'reference' => 'nullable|string|max:255',

@@ -36,6 +36,7 @@ use App\Http\Controllers\SupplierBillController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\AccountsController;
+use App\Http\Controllers\SprayController;
 use App\Http\Controllers\StandingOrderController;
 use App\Http\Controllers\ProducePriceController;
 
@@ -230,6 +231,12 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('crops/seasons/{season}/counts', [CropMoneyController::class, 'storeCounts'])->name('crops.counts.store');
     Route::post('crops/seasons/{season}/import', [CropMoneyController::class, 'importPreview'])->name('crops.import.preview');
     Route::post('crops/seasons/{season}/import/{batch}', [CropMoneyController::class, 'importConfirm'])->name('crops.import.confirm');
+    Route::get('crops/sprays', [SprayController::class, 'index'])->name('sprays.index');
+    Route::get('crops/sprays/{spray}', [SprayController::class, 'show'])->name('sprays.show');
+    Route::get('crops/seasons/{season}/sprays/create', [SprayController::class, 'create'])->name('sprays.create');
+    Route::post('crops/seasons/{season}/sprays', [SprayController::class, 'store'])->name('sprays.store');
+    Route::post('produce/{lot}/hold', [SprayController::class, 'hold'])->name('produce.hold');
+    Route::post('produce/{lot}/release', [SprayController::class, 'release'])->name('produce.release');
     Route::get('produce', [ProduceController::class, 'index'])->name('produce.index');
     Route::post('produce/lots', [ProduceController::class, 'storeLot'])->name('produce.lots.store');
     Route::get('produce/labels', [ProduceController::class, 'labels'])->name('produce.labels');

@@ -18,7 +18,7 @@ class LivestockRecorder
     public function record(LivestockUnit $unit, string $date, array $values, ?string $notes = null, string $source = 'web', ?LivestockRecord $record = null, ?int $userId = null): LivestockRecord
     {
         $type = $unit->type()->with('fields')->first();
-        $rules = ['record_date' => ['required', 'date', 'before_or_equal:today']];
+        $rules = ['record_date' => ['required', 'date', 'before_or_equal:' . \App\Services\DiaryRecorder::today()]];
         $data = ['record_date' => $date];
         $names = [];
         foreach ($type->fields as $f) {

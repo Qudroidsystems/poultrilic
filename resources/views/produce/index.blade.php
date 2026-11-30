@@ -29,9 +29,9 @@
                             <thead class="table-light"><tr><th style="width:28px"></th><th>Lot</th><th>Product · grade</th><th>From</th><th>Date</th><th class="text-end">Produced</th><th class="text-end">In store</th></tr></thead>
                             <tbody>
                                 @forelse ($lots as $l)
-                                    <tr class="{{ $l->recalled ? 'table-danger' : '' }}">
+                                    <tr class="{{ $l->recalled || $l->on_hold ? 'table-danger' : '' }}">
                                         <td><input type="checkbox" class="form-check-input" name="lots[]" value="{{ $l->id }}"></td>
-                                        <td><a href="{{ route('produce.show', $l) }}" class="fw-medium">{{ $l->lot_code }}</a>@if ($l->recalled)<span class="badge bg-danger ms-1">Recalled</span>@endif</td>
+                                        <td><a href="{{ route('produce.show', $l) }}" class="fw-medium">{{ $l->lot_code }}</a>@if ($l->recalled)<span class="badge bg-danger ms-1">Recalled</span>@endif @if ($l->on_hold)<span class="badge bg-danger ms-1" title="{{ $l->hold_reason }}">On hold</span>@endif</td>
                                         <td>{{ $l->product->name }}{{ $l->grade ? ' · ' . $l->grade : '' }}</td>
                                         <td class="fs-13">{{ $l->sourceLabel() }}</td>
                                         <td class="fs-13">{{ $l->produced_on->format('j M') }}@if ($l->best_before && $l->on_hand > 0)<div class="fs-11 {{ $l->best_before->isPast() ? 'text-danger' : 'text-muted' }}">use by {{ $l->best_before->format('j M') }}</div>@endif</td>

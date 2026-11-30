@@ -62,6 +62,9 @@ class ProduceLedger
             if ($type === 'sold' && $lot->recalled) {
                 throw ValidationException::withMessages(['type' => "Lot {$lot->lot_code} has been recalled and cannot be sold."]);
             }
+            if (in_array($type, ['sold', 'given'], true) && $lot->on_hold) {
+                throw ValidationException::withMessages(['type' => "Lot {$lot->lot_code} is on hold and cannot leave the farm: {$lot->hold_reason}"]);
+            }
             $price = $extra['unit_price'] ?? null;
             $movement = $lot->movements()->create([
                 'moved_on' => \Carbon\Carbon::parse($date)->toDateString(), 'type' => $type, 'quantity' => $delta,

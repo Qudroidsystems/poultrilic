@@ -181,7 +181,7 @@
             <div class="modal-body">
                 <div class="mb-3">
                     <label for="purchase_date" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="purchase_date" name="purchase_date" max="{{ now()->toDateString() }}" required>
+                    <input type="date" class="form-control" id="purchase_date" name="purchase_date" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="bags" class="form-label">Bags</label>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
         method.value = httpMethod;
         title.textContent = heading;
         fields.forEach(f => { form.elements[f].value = (values && values[f] != null) ? values[f] : ''; });
-        if (!values) { form.elements['purchase_date'].value = @json(now()->toDateString()); }
+        if (!values) { form.elements['purchase_date'].value = @json(\App\Services\DiaryRecorder::today()); }
         updateTotal();
         bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }

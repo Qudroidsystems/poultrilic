@@ -84,7 +84,7 @@ class PoultryApiController extends ApiController
         $this->authorizeTo($existing ? 'Update daily-entry' : 'Create daily-entry');
 
         $data = $request->validate([
-            'entry_date' => 'required|date|before_or_equal:today',
+            'entry_date' => 'required|date|before_or_equal:' . \App\Services\DiaryRecorder::today(),
             'daily_mortality' => 'required|integer|min:0',
             'birds_stolen' => 'nullable|integer|min:0',
             'birds_culled' => 'nullable|integer|min:0',
