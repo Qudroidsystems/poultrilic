@@ -38,6 +38,7 @@ use App\Http\Controllers\StoreController;
 use App\Http\Controllers\AccountsController;
 use App\Http\Controllers\SprayController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\FeedMillController;
 use App\Http\Controllers\StandingOrderController;
 use App\Http\Controllers\ProducePriceController;
 
@@ -178,6 +179,19 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('search', \App\Http\Controllers\SearchController::class)->name('search');
 
     // Poultry: farm overview, flock pages, merge, recalculation and record export
+    Route::get('feed/setup', [FeedMillController::class, 'setup'])->name('feed.setup');
+    Route::post('feed/setup/starter', [FeedMillController::class, 'starter'])->name('feed.starter');
+    Route::post('feed/types', [FeedMillController::class, 'storeType'])->name('feed.types.store');
+    Route::put('feed/types/{type}', [FeedMillController::class, 'updateType'])->name('feed.types.update');
+    Route::post('feed/ingredients', [FeedMillController::class, 'storeIngredient'])->name('feed.ingredients.store');
+    Route::put('feed/ingredients/{ingredient}', [FeedMillController::class, 'updateIngredient'])->name('feed.ingredients.update');
+    Route::post('feed/formulas', [FeedMillController::class, 'storeFormula'])->name('feed.formulas.store');
+    Route::get('feed/formulas/{formula}', [FeedMillController::class, 'formula'])->name('feed.formula');
+    Route::put('feed/formulas/{formula}', [FeedMillController::class, 'updateFormula'])->name('feed.formulas.update');
+    Route::post('feed/formulas/{formula}/mix', [FeedMillController::class, 'mix'])->name('feed.mix');
+    Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
+    Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
+    Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
     Route::get('poultry/health', [HealthController::class, 'index'])->name('health.index');
     Route::get('poultry/health/record', [HealthController::class, 'create'])->name('health.create');
     Route::post('poultry/health', [HealthController::class, 'store'])->name('health.store');

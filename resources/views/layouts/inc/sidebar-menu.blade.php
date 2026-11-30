@@ -180,7 +180,7 @@
                         @can('View accounts')<li class="nav-item"><a href="{{ route('accounts.index') }}" class="nav-link">Accounts</a></li>@endcan
                         @can('View accounts')<li class="nav-item"><a href="{{ route('accounts.profit-loss') }}" class="nav-link">Profit &amp; Loss</a></li>@endcan
                         @can('View expense')<li class="nav-item"><a href="{{ route('expenses.index') }}" class="nav-link">Expenses</a></li>@endcan
-                        @can('View feed')<li class="nav-item"><a href="{{ route('feed.index') }}" class="nav-link">Feed Stock</a></li>@endcan
+                        @can('View feed')<li class="nav-item"><a href="{{ route('feed.index') }}" class="nav-link">Feed Stock</a></li><li class="nav-item"><a href="{{ route('feed.setup') }}" class="nav-link">Feed formulas & mixing</a></li>@endcan
                         @can('View settings')<li class="nav-item"><a href="{{ route('settings.index') }}" class="nav-link">Prices & Costs</a></li>@endcan
                     </ul>
                 </div>

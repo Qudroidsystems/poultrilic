@@ -39,13 +39,15 @@ class FeedStockService
             return $empty; // migration not run yet
         }
 
-        $first = FeedPurchase::min('purchase_date');
+        $mixed = Schema::hasTable('feed_mixings');
+        $first = collect([FeedPurchase::min('purchase_date'), $mixed ? \App\Models\FeedMixing::min('mixed_on') : null])->filter()->min();
         if ($first === null) {
             return $empty;
         }
         $first = substr($first, 0, 10);
 
-        $purchased = (float) FeedPurchase::sum('bags');
+        // Bought and own-mixed bags both count as stock in.
+        $purchased = (float) FeedPurchase::sum('bags') + ($mixed ? (float) \App\Models\FeedMixing::sum('bags') : 0);
         $consumed = (float) DailyEntry::where('entry_date', '>=', $first)->sum('daily_feeds');
         $onHand = round($purchased - $consumed, 2);
 

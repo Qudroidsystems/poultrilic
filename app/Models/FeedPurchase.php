@@ -6,13 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class FeedPurchase extends Model
 {
-    protected $fillable = ['purchase_date', 'bags', 'cost_per_bag', 'vendor', 'notes', 'expense_id', 'goods_receipt_line_id', 'created_by'];
+    protected $fillable = ['feed_type_id', 'purchase_date', 'bags', 'cost_per_bag', 'vendor', 'notes', 'expense_id', 'goods_receipt_line_id', 'created_by'];
 
     protected $casts = [
         'purchase_date' => 'date:Y-m-d',
         'bags' => 'decimal:2',
         'cost_per_bag' => 'decimal:2',
     ];
+
+    public function feedType()
+    {
+        return $this->belongsTo(FeedType::class);
+    }
 
     public function expense()
     {

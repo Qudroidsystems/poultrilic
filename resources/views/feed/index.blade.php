@@ -83,6 +83,62 @@
                 </div>
             </div>
 
+            @php $q = fn ($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.'); @endphp
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <a href="{{ route('feed.setup') }}" class="btn btn-sm btn-soft-primary"><i class="ri-flask-line"></i> Feed types, ingredients &amp; own-mix formulas</a>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h5 class="card-title mb-0">Stock by feed</h5><p class="text-muted fs-12 mb-0">Bought and own-mixed bags, less daily feeding of the flocks on each feed.</p></div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0 fs-13">
+                                <thead class="table-light"><tr><th>Feed</th><th class="text-end">In</th><th class="text-end">Fed</th><th class="text-end">On hand</th><th class="text-end">Cost / bag</th></tr></thead>
+                                <tbody>
+                                    @forelse ($byType as $b)
+                                        <tr class="{{ $b['on_hand'] < 0 ? 'table-danger' : '' }}"><td>{{ $b['type']?->name ?? 'Feed type not given' }}</td><td class="text-end">{{ $q($b['in']) }}</td><td class="text-end">{{ $q($b['used']) }}</td>
+                                            <td class="text-end fw-medium">{{ $q($b['on_hand']) }}</td><td class="text-end">₦{{ number_format($b['cost_per_bag']) }}</td></tr>
+                                    @empty
+                                        <tr><td colspan="5" class="text-muted text-center">No feed recorded yet.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                        @if ($byType->contains(fn ($b) => $b['on_hand'] < 0))<div class="card-footer fs-12 text-danger">A feed below zero means flocks were set on it before its stock was entered, or a purchase is missing its feed type.</div>@endif
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h5 class="card-title mb-0">What each flock is eating</h5><p class="text-muted fs-12 mb-0">Set the feed when a flock changes ration (chick → grower → layer); its daily feeding is then counted against that feed.</p></div>
+                        <ul class="list-group list-group-flush fs-13">
+                            @forelse ($rations as $r)
+                                <li class="list-group-item">
+                                    <div class="d-flex justify-content-between"><a href="{{ route('feed.efficiency', $r['flock']) }}">{{ $r['flock']->display_name }}</a>
+                                        <span>{{ $r['type']?->name ?? 'not set' }}{{ $r['since'] ? ' since ' . \Carbon\Carbon::parse($r['since'])->format('j M') : '' }} · <a href="{{ route('feed.efficiency', $r['flock']) }}">efficiency</a></span></div>
+                                    @can('Update feed')
+                                        @if ($types->isNotEmpty())
+                                            <form method="POST" action="{{ route('feed.ration', $r['flock']) }}" class="d-flex gap-1 mt-1">@csrf
+                                                <select name="feed_type_id" class="form-select form-select-sm">@foreach ($types as $t)<option value="{{ $t->id }}" @selected($r['type']?->id === $t->id)>{{ $t->name }}</option>@endforeach</select>
+                                                <input type="date" name="from_date" value="{{ $today }}" max="{{ $today }}" class="form-control form-control-sm" style="max-width:150px">
+                                                <button class="btn btn-sm btn-light text-nowrap">Change feed</button></form>
+                                        @endif
+                                    @endcan
+                                </li>
+                            @empty
+                                <li class="list-group-item text-muted">No active flocks.</li>
+                            @endforelse
+                        </ul>
+                        @if ($types->isEmpty())<div class="card-footer fs-12">Add feed types first on the <a href="{{ route('feed.setup') }}">feed setup</a> page.</div>@endif
+                    </div>
+                    @if ($mixings->isNotEmpty())
+                        <div class="card">
+                            <div class="card-header"><h5 class="card-title mb-0">Own-mixed batches</h5></div>
+                            <ul class="list-group list-group-flush fs-13">@foreach ($mixings as $m)<li class="list-group-item d-flex justify-content-between"><a href="{{ route('feed.mixing', $m) }}">{{ $m->number }} · {{ $m->mixed_on->format('j M') }}</a><span>{{ $q($m->bags) }} bags {{ $m->feedType->name }} · ₦{{ number_format($m->cost_per_bag) }}/bag</span></li>@endforeach</ul>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
             <div class="row">
                 <div class="col-lg-8">
                     <div class="card">
@@ -101,7 +157,7 @@
                                             <th class="text-end">Bags</th>
                                             <th class="text-end">Cost / bag (₦)</th>
                                             <th class="text-end">Total (₦)</th>
-                                            <th>Vendor</th>
+                                            <th>Vendor · feed</th>
                                             <th class="text-end">Action</th>
                                         </tr>
                                     </thead>
@@ -112,9 +168,9 @@
                                                 <td class="text-end">{{ rtrim(rtrim(number_format($p->bags, 2, '.', ''), '0'), '.') }}</td>
                                                 <td class="text-end">{{ $p->is_opening_stock ? 'Opening stock' : number_format($p->cost_per_bag, 2) }}</td>
                                                 <td class="text-end">{{ $p->is_opening_stock ? '—' : number_format($p->total_cost, 2) }}</td>
-                                                <td>{{ $p->vendor }}</td>
+                                                <td>{{ $p->vendor }}@if ($p->feedType)<div class="fs-11 text-muted">{{ $p->feedType->name }}</div>@endif @if ($p->goods_receipt_line_id)<div class="fs-11 text-muted">via purchase order</div>@endif</td>
                                                 <td class="text-end">
-                                                    @can('Update feed')
+                                                    @if (! $p->goods_receipt_line_id) @can('Update feed')
                                                         <button type="button" class="btn btn-sm btn-subtle-primary edit-feed-btn"
                                                             data-url="{{ route('feed.update', $p) }}"
                                                             data-feed="{{ json_encode([
@@ -123,6 +179,7 @@
                                                                 'cost_per_bag' => (string) $p->cost_per_bag,
                                                                 'vendor' => $p->vendor,
                                                                 'notes' => $p->notes,
+                                                                'feed_type_id' => $p->feed_type_id,
                                                             ]) }}">Edit</button>
                                                     @endcan
                                                     @can('Delete feed')
@@ -132,7 +189,7 @@
                                                             @method('DELETE')
                                                             <button type="submit" class="btn btn-sm btn-subtle-danger">Delete</button>
                                                         </form>
-                                                    @endcan
+                                                    @endcan @endif
                                                 </td>
                                             </tr>
                                         @empty
@@ -183,6 +240,12 @@
                     <label for="purchase_date" class="form-label">Date</label>
                     <input type="date" class="form-control" id="purchase_date" name="purchase_date" max="{{ \App\Services\DiaryRecorder::today() }}" required>
                 </div>
+                @if ($types->isNotEmpty())
+                    <div class="mb-3">
+                        <label for="feed_type_id" class="form-label">Feed</label>
+                        <select class="form-select" id="feed_type_id" name="feed_type_id"><option value="">—</option>@foreach ($types as $t)<option value="{{ $t->id }}">{{ $t->name }}</option>@endforeach</select>
+                    </div>
+                @endif
                 <div class="mb-3">
                     <label for="bags" class="form-label">Bags</label>
                     <input type="number" step="0.01" min="0.01" class="form-control" id="bags" name="bags" required>
@@ -217,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const title = document.getElementById('feedModalLabel');
     const total = document.getElementById('feed-total');
     const storeUrl = @json(route('feed.store'));
-    const fields = ['purchase_date', 'bags', 'cost_per_bag', 'vendor', 'notes'];
+    const fields = ['purchase_date', 'bags', 'cost_per_bag', 'vendor', 'notes'].concat(form.elements['feed_type_id'] ? ['feed_type_id'] : []);
 
     function updateTotal() {
         const v = (parseFloat(form.elements['bags'].value) || 0) * (parseFloat(form.elements['cost_per_bag'].value) || 0);

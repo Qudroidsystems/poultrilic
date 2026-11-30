@@ -30,10 +30,20 @@ class FeedController extends Controller
             ->orderByDesc('entry_date')
             ->get();
 
+        $book = app(\App\Services\FeedBook::class);
+        $today = \App\Services\DiaryRecorder::today();
+        $flocks = \App\Models\Flock::where('status', 'active')->orderBy('name')->get();
+
         return view('feed.index', [
             'pagetitle' => 'Feed Stock',
             'stock' => $snapshot,
-            'purchases' => FeedPurchase::orderByDesc('purchase_date')->orderByDesc('id')->paginate(15),
+            'byType' => $book->stockByType(),
+            'types' => \App\Models\FeedType::where('active', true)->orderBy('name')->get(),
+            'rations' => $flocks->map(fn ($f) => ['flock' => $f, 'type' => \App\Models\FeedType::find($book->rationOn($f->id, $today)),
+                'since' => \App\Models\FlockFeedChange::where('flock_id', $f->id)->whereDate('from_date', '<=', $today)->orderByDesc('from_date')->value('from_date')]),
+            'mixings' => \App\Models\FeedMixing::with('feedType')->latest('mixed_on')->latest('id')->limit(6)->get(),
+            'today' => $today,
+            'purchases' => FeedPurchase::with('feedType')->orderByDesc('purchase_date')->orderByDesc('id')->paginate(15),
             'usage' => $usage,
         ]);
     }
@@ -52,6 +62,9 @@ class FeedController extends Controller
 
     public function update(Request $request, FeedPurchase $feed)
     {
+        if ($feed->goods_receipt_line_id) {
+            return back()->withErrors(['feed' => 'This feed came in on a purchase order; change it through Purchasing (goods received or the supplier\'s bill).']);
+        }
         $data = $this->validated($request);
 
         DB::transaction(function () use ($feed, $data) {
@@ -64,6 +77,9 @@ class FeedController extends Controller
 
     public function destroy(FeedPurchase $feed)
     {
+        if ($feed->goods_receipt_line_id) {
+            return back()->withErrors(['feed' => 'This feed came in on a purchase order; change it through Purchasing.']);
+        }
         DB::transaction(function () use ($feed) {
             $expense = $feed->expense;
             $feed->delete();
@@ -82,6 +98,7 @@ class FeedController extends Controller
             'cost_per_bag' => 'nullable|numeric|min:0|max:100000000',
             'vendor' => 'nullable|string|max:255',
             'notes' => 'nullable|string|max:255',
+            'feed_type_id' => 'nullable|exists:feed_types,id',
         ]);
 
         $data['cost_per_bag'] = $data['cost_per_bag'] ?? 0;

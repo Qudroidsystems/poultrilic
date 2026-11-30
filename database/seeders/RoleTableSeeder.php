@@ -28,7 +28,7 @@ class RoleTableSeeder extends Seeder
             'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'Override credit limit', 'Manage prices',
             'View purchases', 'Create purchases', 'Approve purchases', 'Receive goods', 'Record supplier payment', 'View store', 'Issue from store', 'Manage store',
             'View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods',
-            'View sprays', 'Record sprays', 'Release held produce', 'View health', 'Record health', 'Manage health programmes',
+            'View sprays', 'Record sprays', 'Release held produce', 'View health', 'Record health', 'Manage health programmes', 'Manage feed formulas', 'Mix feed',
             'Import records', 'View reports', 'Manage reports',
             'View sale', 'View customer', 'View expense', 'View feed', 'Create feed', 'Update feed', 'View settings',
         ]],
@@ -38,7 +38,7 @@ class RoleTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record',
             'View land', 'View crops', 'Record crop observations', 'View diary', 'Create diary entry', 'Update diary entry',
             'View produce', 'Record harvest', 'View orders', 'Pack and dispatch orders',
-            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays', 'View health', 'Record health',
+            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays', 'View health', 'Record health', 'Mix feed',
             'Import records', 'View feed',
         ]],
         'Sales Officer' => ['badge' => 'badge bg-secondary', 'permissions' => [

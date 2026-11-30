@@ -28,7 +28,7 @@ class InputStore
             return;
         }
         if ($item->is_feed) {
-            $purchase = FeedPurchase::create(['purchase_date' => $date, 'bags' => $line->quantity, 'cost_per_bag' => $line->unit_cost, 'vendor' => $supplierName,
+            $purchase = FeedPurchase::create(['feed_type_id' => \App\Models\FeedType::where('store_item_id', $item->id)->value('id'), 'purchase_date' => $date, 'bags' => $line->quantity, 'cost_per_bag' => $line->unit_cost, 'vendor' => $supplierName,
                 'notes' => trim($line->receipt->grn_number . ' ' . $item->name), 'goods_receipt_line_id' => $line->id, 'created_by' => $user?->id]);
             $purchase->syncExpense();
 
