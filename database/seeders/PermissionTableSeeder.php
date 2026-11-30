@@ -24,6 +24,7 @@ class PermissionTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record', 'Delete livestock record',
             'Manage livestock units', 'Manage livestock types',
         ],
+        'Daily Farm Diary' => ['View diary', 'Create diary entry', 'Update diary entry', 'Delete diary entry', 'Approve diary'],
         'Land' => ['View land', 'Manage land'],
         'Crops' => ['View crops', 'Manage crop seasons', 'Record crop observations', 'Manage crop setup'],
         'Imports & Reports' => ['Import records', 'View reports', 'Manage reports'],

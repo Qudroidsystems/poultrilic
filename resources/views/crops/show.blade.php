@@ -26,12 +26,17 @@
             <div class="card">
                 <div class="card-header"><h5 class="card-title mb-0">Due this week</h5></div>
                 <div class="list-group list-group-flush">
-                    @forelse ($status['due'] as $a)
-                        <div class="list-group-item"><div class="fw-medium">{{ $a->name }} <span class="badge bg-light text-muted">{{ $a->frequencyLabel() }}</span></div>@if ($a->notes)<div class="text-muted fs-12">{{ $a->notes }}</div>@endif</div>
+                    @forelse ($weekPlan['items'] as $it)
+                        @php($a = $it['activity'])
+                        <div class="list-group-item d-flex align-items-start gap-2">
+                            <i class="{{ $it['complete'] ? 'ri-checkbox-circle-fill text-success' : ($it['done'] ? 'ri-contrast-2-line text-warning' : 'ri-checkbox-blank-circle-line text-muted') }} fs-18"></i>
+                            <div class="flex-grow-1"><div class="fw-medium">{{ $a->name }} <span class="badge bg-light text-muted">{{ $a->frequencyLabel() }}</span></div>
+                                <div class="text-muted fs-12">{{ $it['done'] }} of {{ $it['required'] }} done this week{{ $a->notes ? ' · ' . $a->notes : '' }}</div></div>
+                            @can('Create diary entry')@unless ($it['done_today'])<a class="btn btn-sm btn-soft-primary" href="{{ route('diary.create', ['season' => $season->id, 'template' => $a->id]) }}">Record</a>@endunless @endcan
+                        </div>
                     @empty
                         <div class="list-group-item text-muted">{{ $status['week'] === null ? 'The season has not started.' : 'Nothing scheduled in the profile for this week.' }}</div>
                     @endforelse
-                    <div class="list-group-item fs-12 text-muted">Ticking these off comes with the daily farm diary.</div>
                 </div>
             </div>
 
@@ -109,6 +114,19 @@
                             @endforeach
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex align-items-center"><h5 class="card-title mb-0 flex-grow-1">Work recorded in the diary</h5>
+                    @can('Create diary entry')<a href="{{ route('diary.create', ['season' => $season->id]) }}" class="btn btn-sm btn-soft-primary">Record work</a>@endcan</div>
+                <div class="list-group list-group-flush">
+                    @forelse ($diary as $e)
+                        <div class="list-group-item fs-13"><span class="text-muted">{{ $e->entry_date->format('j M') }}</span> · {{ $e->title }}
+                            <span class="text-muted">{{ $e->area_m2 ? '· ' . number_format($e->area_m2) . ' m²' : '' }} {{ $e->workers->isNotEmpty() ? '· ' . $e->workers->count() . ' people' : '' }}</span></div>
+                    @empty
+                        <div class="list-group-item text-muted">No diary entries for this season yet.</div>
+                    @endforelse
                 </div>
             </div>
 

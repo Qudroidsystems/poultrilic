@@ -24,6 +24,13 @@
         </li>
     @endif
 
+    {{-- Daily farm diary --}}
+    @can('View diary')
+        <li class="nav-item">
+            <a class="nav-link menu-link" href="{{ route('diary.index') }}"><i class="ri-book-open-line"></i> <span>Daily Farm Diary</span></a>
+        </li>
+    @endcan
+
     {{-- POULTRY --}}
     @if ($u?->can('View flock') || $u?->can('Import records'))
         <li class="menu-title"><i class="ri-more-fill"></i> <span>POULTRY</span></li>

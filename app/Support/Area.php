@@ -33,7 +33,7 @@ class Area
     public static function label(float $value, ?string $unit): string
     {
         $unit = $unit ?: 'm2';
-        $num = number_format($value, $value >= 100 ? 0 : 2, '.', ',');
+        $num = number_format($value, $value >= 1000 ? 0 : 2, '.', ',');
         if (str_contains($num, '.')) {
             $num = rtrim(rtrim($num, '0'), '.');
         }

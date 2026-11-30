@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class DiaryEntryWorker extends Model
+{
+    protected $fillable = ['diary_entry_id', 'user_id', 'name', 'hours', 'units'];
+
+    protected $casts = ['hours' => 'float', 'units' => 'float'];
+}

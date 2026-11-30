@@ -97,6 +97,8 @@ class CropSeasonController extends Controller
             'land' => LandUnit::where('status', 'active')->orderBy('name')->get(),
             'managers' => User::orderBy('name')->get(['id', 'name']),
             'area' => Area::summary($season->areaM2()),
+            'weekPlan' => app(\App\Services\DiaryPlanner::class)->forSeason($season, \Carbon\Carbon::parse(\App\Services\DiaryRecorder::today())),
+            'diary' => \App\Models\DiaryEntry::with('workers')->where('crop_season_id', $season->id)->latest('entry_date')->latest('id')->limit(15)->get(),
         ]);
     }
 

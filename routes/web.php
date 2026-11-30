@@ -25,6 +25,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\LandController;
 use App\Http\Controllers\CropSetupController;
 use App\Http\Controllers\CropSeasonController;
+use App\Http\Controllers\DiaryController;
 
 // The farm's public website (switch it off in Website › Settings and "/" opens the sign-in page).
 Route::get('/', [\App\Http\Controllers\Website\SiteController::class, 'home'])->name('site.home');
@@ -115,6 +116,16 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('livestock/{type}/export', [LivestockController::class, 'export'])->name('livestock.export');
     Route::post('livestock/{type}/units/{unit}/records', [LivestockController::class, 'storeRecord'])->name('livestock.records.store');
     Route::delete('livestock/{type}/units/{unit}/records/{record}', [LivestockController::class, 'destroyRecord'])->name('livestock.records.destroy');
+
+    // Daily farm diary: planned work, entries, approval and lock, audit trail
+    Route::get('diary', [DiaryController::class, 'index'])->name('diary.index');
+    Route::get('diary/create', [DiaryController::class, 'create'])->name('diary.create');
+    Route::post('diary', [DiaryController::class, 'store'])->name('diary.store');
+    Route::post('diary/approve', [DiaryController::class, 'approve'])->name('diary.approve');
+    Route::post('diary/reopen', [DiaryController::class, 'reopen'])->name('diary.reopen');
+    Route::get('diary/{entry}/edit', [DiaryController::class, 'edit'])->name('diary.edit');
+    Route::put('diary/{entry}', [DiaryController::class, 'update'])->name('diary.update');
+    Route::delete('diary/{entry}', [DiaryController::class, 'destroy'])->name('diary.destroy');
 
     // Land register: every field, plot, house, pen, pond and store with its size
     Route::get('land', [LandController::class, 'index'])->name('land.index');
