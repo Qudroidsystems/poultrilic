@@ -26,6 +26,7 @@ class RoleTableSeeder extends Seeder
             'View diary', 'Create diary entry', 'Update diary entry', 'Delete diary entry', 'Approve diary',
             'View produce', 'Record harvest', 'Move produce', 'Manage produce products',
             'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'Override credit limit', 'Manage prices',
+            'View purchases', 'Create purchases', 'Approve purchases', 'Receive goods', 'Record supplier payment', 'View store', 'Issue from store', 'Manage store',
             'Import records', 'View reports', 'Manage reports',
             'View sale', 'View customer', 'View expense', 'View feed', 'Create feed', 'Update feed', 'View settings',
         ]],
@@ -35,6 +36,7 @@ class RoleTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record',
             'View land', 'View crops', 'Record crop observations', 'View diary', 'Create diary entry', 'Update diary entry',
             'View produce', 'Record harvest', 'View orders', 'Pack and dispatch orders',
+            'View purchases', 'Receive goods', 'View store', 'Issue from store',
             'Import records', 'View feed',
         ]],
         'Sales Officer' => ['badge' => 'badge bg-secondary', 'permissions' => [
@@ -45,12 +47,13 @@ class RoleTableSeeder extends Seeder
         'Accountant' => ['badge' => 'badge bg-dark', 'permissions' => [
             'dashboard', 'View flock', 'View reports', 'Manage reports', 'View produce',
             'View orders', 'Record order payment', 'Manage prices',
+            'View purchases', 'Create purchases', 'Approve purchases', 'Record supplier payment', 'View store',
             'View sale', 'Create payment', 'Delete payment', 'View customer',
             'View expense', 'Create expense', 'Update expense', 'Delete expense',
             'View feed', 'Create feed', 'Update feed', 'View settings', 'Update settings',
         ]],
         'Viewer' => ['badge' => 'badge bg-light text-dark', 'permissions' => [
-            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View reports',
+            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View purchases', 'View store', 'View reports',
         ]],
     ];
 

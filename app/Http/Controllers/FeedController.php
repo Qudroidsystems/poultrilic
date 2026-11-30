@@ -89,39 +89,8 @@ class FeedController extends Controller
         return $data;
     }
 
-    /**
-     * Keep one feed expense in step with the purchase so the Expenses page and
-     * the dashboard (in recorded-expense mode) include what was spent on feed.
-     * Opening stock (no cost) has no expense.
-     */
     private function syncExpense(FeedPurchase $purchase): void
     {
-        $total = $purchase->total_cost;
-
-        if ($total <= 0) {
-            if ($purchase->expense_id) {
-                $purchase->expense()->delete();
-                $purchase->update(['expense_id' => null]);
-            }
-
-            return;
-        }
-
-        $attributes = [
-            'expense_date' => $purchase->purchase_date->toDateString(),
-            'category' => 'feed',
-            'amount' => $total,
-            'vendor' => $purchase->vendor,
-            'description' => 'Feed purchase: ' . rtrim(rtrim(number_format((float) $purchase->bags, 2, '.', ''), '0'), '.') . ' bags',
-        ];
-
-        if ($purchase->expense_id && $expense = Expense::find($purchase->expense_id)) {
-            $expense->update($attributes);
-
-            return;
-        }
-
-        $expense = Expense::create($attributes + ['created_by' => $purchase->created_by]);
-        $purchase->update(['expense_id' => $expense->id]);
+        $purchase->syncExpense();
     }
 }

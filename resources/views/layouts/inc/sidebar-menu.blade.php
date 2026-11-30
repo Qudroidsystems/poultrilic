@@ -124,7 +124,7 @@
     @endcan
 
     {{-- SALES & FINANCE --}}
-    @canany(['View sale', 'View orders', 'View customer', 'View expense', 'View feed', 'View settings'])
+    @canany(['View sale', 'View orders', 'View customer', 'View expense', 'View feed', 'View settings', 'View purchases', 'View store'])
         <li class="menu-title"><i class="ri-more-fill"></i> <span>SALES & FINANCE</span></li>
         @canany(['View sale', 'View orders', 'View customer'])
             <li class="nav-item">
@@ -139,6 +139,22 @@
                         @can('View orders')<li class="nav-item"><a href="{{ route('orders.prices.index') }}" class="nav-link">Price List</a></li>@endcan
                         @can('View sale')<li class="nav-item"><a href="{{ route('sales.index') }}" class="nav-link">Egg Invoices</a></li>@endcan
                         @can('View customer')<li class="nav-item"><a href="{{ route('customers.index') }}" class="nav-link">Customers</a></li>@endcan
+                    </ul>
+                </div>
+            </li>
+        @endcanany
+        @canany(['View purchases', 'View store'])
+            <li class="nav-item">
+                <a class="nav-link menu-link collapsed" href="#sidebarPurchasing" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarPurchasing">
+                    <i class="ph-shopping-cart"></i> <span>Purchasing & Store</span>
+                </a>
+                <div class="collapse menu-dropdown" id="sidebarPurchasing">
+                    <ul class="nav nav-sm flex-column">
+                        @can('View purchases')<li class="nav-item"><a href="{{ route('purchases.index') }}" class="nav-link">Purchase Orders</a></li>@endcan
+                        @can('View purchases')<li class="nav-item"><a href="{{ route('purchases.receipts.index') }}" class="nav-link">Goods Received</a></li>@endcan
+                        @can('View purchases')<li class="nav-item"><a href="{{ route('purchases.bills.index') }}" class="nav-link">Supplier Bills</a></li>@endcan
+                        @can('View purchases')<li class="nav-item"><a href="{{ route('suppliers.index') }}" class="nav-link">Suppliers</a></li>@endcan
+                        @can('View store')<li class="nav-item"><a href="{{ route('store.index') }}" class="nav-link">Input Store</a></li>@endcan
                     </ul>
                 </div>
             </li>

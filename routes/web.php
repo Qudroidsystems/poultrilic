@@ -30,6 +30,11 @@ use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\ProduceController;
 use App\Http\Controllers\CropMoneyController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\GoodsReceiptController;
+use App\Http\Controllers\SupplierBillController;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\StoreController;
 use App\Http\Controllers\StandingOrderController;
 use App\Http\Controllers\ProducePriceController;
 
@@ -80,6 +85,43 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('expenses', ExpenseController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('customers', CustomerController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
     Route::get('customers/{customer}/statement', [CustomerController::class, 'statement'])->name('customers.statement');
+
+    // Suppliers and purchasing
+    Route::get('purchases', [PurchaseOrderController::class, 'index'])->name('purchases.index');
+    Route::get('purchases/orders/create', [PurchaseOrderController::class, 'create'])->name('purchases.orders.create');
+    Route::post('purchases/orders', [PurchaseOrderController::class, 'store'])->name('purchases.orders.store');
+    Route::get('purchases/orders/{order}', [PurchaseOrderController::class, 'show'])->name('purchases.orders.show');
+    Route::get('purchases/orders/{order}/edit', [PurchaseOrderController::class, 'edit'])->name('purchases.orders.edit');
+    Route::put('purchases/orders/{order}', [PurchaseOrderController::class, 'update'])->name('purchases.orders.update');
+    Route::post('purchases/orders/{order}/place', [PurchaseOrderController::class, 'place'])->name('purchases.orders.place');
+    Route::post('purchases/orders/{order}/cancel', [PurchaseOrderController::class, 'cancel'])->name('purchases.orders.cancel');
+    Route::post('purchases/orders/{order}/close', [PurchaseOrderController::class, 'close'])->name('purchases.orders.close');
+    Route::get('purchases/orders/{order}/pdf', [PurchaseOrderController::class, 'pdf'])->name('purchases.orders.pdf');
+    Route::get('purchases/receipts', [GoodsReceiptController::class, 'index'])->name('purchases.receipts.index');
+    Route::get('purchases/receipts/create', [GoodsReceiptController::class, 'create'])->name('purchases.receipts.create');
+    Route::post('purchases/receipts', [GoodsReceiptController::class, 'store'])->name('purchases.receipts.store');
+    Route::get('purchases/receipts/{receipt}', [GoodsReceiptController::class, 'show'])->name('purchases.receipts.show');
+    Route::get('purchases/bills', [SupplierBillController::class, 'index'])->name('purchases.bills.index');
+    Route::get('purchases/bills/create', [SupplierBillController::class, 'create'])->name('purchases.bills.create');
+    Route::post('purchases/bills', [SupplierBillController::class, 'store'])->name('purchases.bills.store');
+    Route::get('purchases/bills/{bill}', [SupplierBillController::class, 'show'])->name('purchases.bills.show');
+    Route::get('purchases/bills/{bill}/edit', [SupplierBillController::class, 'edit'])->name('purchases.bills.edit');
+    Route::put('purchases/bills/{bill}', [SupplierBillController::class, 'update'])->name('purchases.bills.update');
+    Route::post('purchases/bills/{bill}/post', [SupplierBillController::class, 'post'])->name('purchases.bills.post');
+    Route::post('purchases/bills/{bill}/void', [SupplierBillController::class, 'void'])->name('purchases.bills.void');
+    Route::post('purchases/bills/{bill}/advance', [SupplierBillController::class, 'applyAdvance'])->name('purchases.bills.advance');
+    Route::post('suppliers/{supplier}/payments', [SupplierBillController::class, 'pay'])->name('suppliers.payments.store');
+    Route::delete('supplier-payments/{payment}', [SupplierBillController::class, 'destroyPayment'])->name('suppliers.payments.destroy');
+    Route::resource('suppliers', SupplierController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    // Input store
+    Route::get('store', [StoreController::class, 'index'])->name('store.index');
+    Route::post('store/items', [StoreController::class, 'storeItem'])->name('store.items.store');
+    Route::put('store/items/{item}', [StoreController::class, 'updateItem'])->name('store.items.update');
+    Route::get('store/items/{item}', [StoreController::class, 'show'])->name('store.show');
+    Route::post('store/issue', [StoreController::class, 'issue'])->name('store.issue');
+    Route::post('store/items/{item}/count', [StoreController::class, 'count'])->name('store.count');
+    Route::post('store/batches/{batch}/write-off', [StoreController::class, 'writeOff'])->name('store.write-off');
 
     // Customer orders for farm produce (wholesale and retail)
     Route::get('orders/standing', [StandingOrderController::class, 'index'])->name('orders.standing.index');
