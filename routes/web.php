@@ -26,10 +26,14 @@ use App\Http\Controllers\LandController;
 use App\Http\Controllers\CropSetupController;
 use App\Http\Controllers\CropSeasonController;
 use App\Http\Controllers\DiaryController;
+use App\Http\Controllers\HarvestController;
+use App\Http\Controllers\ProduceController;
 
 // The farm's public website (switch it off in Website › Settings and "/" opens the sign-in page).
 Route::get('/', [\App\Http\Controllers\Website\SiteController::class, 'home'])->name('site.home');
 Route::redirect('/website', '/', 301)->name('websiteHome');
+// Public lot page reached from the QR code on a crate or tray label
+Route::get('/t/{token}', [\App\Http\Controllers\TraceController::class, 'show'])->where('token', '[a-z0-9]{6,16}')->name('trace.show');
 require __DIR__ . '/website.php';
 
 
@@ -126,6 +130,19 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('diary/{entry}/edit', [DiaryController::class, 'edit'])->name('diary.edit');
     Route::put('diary/{entry}', [DiaryController::class, 'update'])->name('diary.update');
     Route::delete('diary/{entry}', [DiaryController::class, 'destroy'])->name('diary.destroy');
+
+    // Harvest by plot and grade, and the produce register (lots, movements, labels)
+    Route::get('crops/seasons/{season}/harvests/create', [HarvestController::class, 'create'])->name('harvests.create');
+    Route::post('crops/seasons/{season}/harvests', [HarvestController::class, 'store'])->name('harvests.store');
+    Route::delete('crops/seasons/{season}/harvests/{harvest}', [HarvestController::class, 'destroy'])->name('harvests.destroy');
+    Route::get('produce', [ProduceController::class, 'index'])->name('produce.index');
+    Route::post('produce/lots', [ProduceController::class, 'storeLot'])->name('produce.lots.store');
+    Route::get('produce/labels', [ProduceController::class, 'labels'])->name('produce.labels');
+    Route::post('produce/products', [ProduceController::class, 'storeProduct'])->name('produce.products.store');
+    Route::put('produce/products/{product}', [ProduceController::class, 'updateProduct'])->name('produce.products.update');
+    Route::get('produce/{lot}', [ProduceController::class, 'show'])->name('produce.show');
+    Route::post('produce/{lot}/move', [ProduceController::class, 'move'])->name('produce.move');
+    Route::post('produce/{lot}/recall', [ProduceController::class, 'recall'])->name('produce.recall');
 
     // Land register: every field, plot, house, pen, pond and store with its size
     Route::get('land', [LandController::class, 'index'])->name('land.index');

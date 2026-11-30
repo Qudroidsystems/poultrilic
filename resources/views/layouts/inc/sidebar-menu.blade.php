@@ -31,6 +31,12 @@
         </li>
     @endcan
 
+    @can('View produce')
+        <li class="nav-item">
+            <a class="nav-link menu-link" href="{{ route('produce.index') }}"><i class="ri-archive-line"></i> <span>Produce Register</span></a>
+        </li>
+    @endcan
+
     {{-- POULTRY --}}
     @if ($u?->can('View flock') || $u?->can('Import records'))
         <li class="menu-title"><i class="ri-more-fill"></i> <span>POULTRY</span></li>

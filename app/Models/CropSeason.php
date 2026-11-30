@@ -42,6 +42,11 @@ class CropSeason extends Model
         return $this->hasMany(CropStageObservation::class)->orderByDesc('observed_on');
     }
 
+    public function harvests()
+    {
+        return $this->hasMany(CropHarvest::class)->orderBy('harvest_date');
+    }
+
     public function calendar(?\DateTimeInterface $on = null): array
     {
         return app(CropCalendar::class)->status($this, $on);

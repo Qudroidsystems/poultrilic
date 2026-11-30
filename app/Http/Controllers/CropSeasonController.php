@@ -98,6 +98,8 @@ class CropSeasonController extends Controller
             'managers' => User::orderBy('name')->get(['id', 'name']),
             'area' => Area::summary($season->areaM2()),
             'weekPlan' => app(\App\Services\DiaryPlanner::class)->forSeason($season, \Carbon\Carbon::parse(\App\Services\DiaryRecorder::today())),
+            'harvest' => app(\App\Services\HarvestStats::class)->forSeason($season),
+            'picks' => $season->harvests()->reorder()->with('plot')->latest('harvest_date')->latest('id')->limit(30)->get()->groupBy('diary_entry_id'),
             'diary' => \App\Models\DiaryEntry::with('workers')->where('crop_season_id', $season->id)->latest('entry_date')->latest('id')->limit(15)->get(),
         ]);
     }

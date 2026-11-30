@@ -21,6 +21,44 @@
         @if ($status['next_stage'])<div class="text-muted fs-13 mt-1">Next: {{ $status['next_stage']->name }}{{ $status['next_stage_on'] ? ' from ' . $status['next_stage_on']->format('j M') : '' }}{{ $status['next_stage']->signs ? ' — look for: ' . $status['next_stage']->signs : '' }}</div>@endif
     </div></div>
 
+    <div class="card">
+        <div class="card-header d-flex align-items-center"><div class="flex-grow-1"><h5 class="card-title mb-0">Harvest results by variety</h5>
+            <p class="text-muted fs-12 mb-0">{{ $harvest['picks'] }} picks so far · marketable = all grades except Reject · crates at {{ rtrim(rtrim(number_format($harvest['crate_kg'], 2), '0'), '.') }} kg · per plant uses established stands where entered</p></div>
+            @can('Record harvest')<a href="{{ route('harvests.create', $season) }}" class="btn btn-sm btn-primary"><i class="ri-shopping-basket-2-line"></i> Record harvest</a>@endcan</div>
+        @if ($harvest['picks'])
+            @php $f = fn ($v, $d = 1) => $v === null ? '—' : rtrim(rtrim(number_format($v, $d), '0'), '.'); @endphp
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light"><tr><th>Variety</th>@foreach ($harvest['grades'] as $g)<th class="text-end">{{ $g }} kg</th>@endforeach<th class="text-end">Marketable kg</th><th class="text-end">Grade A share</th><th class="text-end">Crates</th><th class="text-end">kg / plant</th><th class="text-end">kg / m²</th><th class="text-end">Avg fruit</th><th class="text-end">Sold kg</th><th class="text-end">₦ / kg</th></tr></thead>
+                    <tbody>
+                        @foreach ($harvest['varieties']->concat([$harvest['total']]) as $r)
+                            <tr class="{{ $r['label'] === 'All' ? 'table-light fw-semibold' : '' }}"><td>{{ $r['label'] }}</td>
+                                @foreach ($harvest['grades'] as $g)<td class="text-end">{{ $f($r['by_grade'][$g] ?? 0) }}</td>@endforeach
+                                <td class="text-end fw-semibold">{{ $f($r['marketable_kg']) }}</td><td class="text-end">{{ $r['grade_a_share'] !== null ? $f($r['grade_a_share']) . '%' : '—' }}</td>
+                                <td class="text-end">{{ $f($r['crates']) }}</td><td class="text-end">{{ $f($r['kg_per_plant'], 3) }}</td><td class="text-end">{{ $f($r['kg_per_m2'], 2) }}</td>
+                                <td class="text-end">{{ $r['avg_fruit_g'] !== null ? $f($r['avg_fruit_g']) . ' g' : '—' }}</td><td class="text-end">{{ $f($r['sold_kg']) }}</td><td class="text-end">{{ $r['avg_price'] !== null ? number_format($r['avg_price']) : '—' }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <details class="card-body border-top"><summary class="fs-13 fw-medium">By plot (check that one block is not driving the result)</summary>
+                <div class="table-responsive mt-2"><table class="table table-sm mb-0"><thead><tr><th>Plot</th><th class="text-end">Marketable kg</th><th class="text-end">Reject kg</th><th class="text-end">Grade A</th><th class="text-end">kg / plant</th><th class="text-end">kg / m²</th></tr></thead><tbody>
+                    @foreach ($harvest['plots'] as $r)<tr><td>{{ $r['label'] }}</td><td class="text-end">{{ $f($r['marketable_kg']) }}</td><td class="text-end">{{ $f($r['reject_kg']) }}</td><td class="text-end">{{ $r['grade_a_share'] !== null ? $f($r['grade_a_share']) . '%' : '—' }}</td><td class="text-end">{{ $f($r['kg_per_plant'], 3) }}</td><td class="text-end">{{ $f($r['kg_per_m2'], 2) }}</td></tr>@endforeach
+                </tbody></table></div></details>
+            <div class="list-group list-group-flush border-top">
+                @foreach ($picks as $entryId => $group)
+                    <div class="list-group-item d-flex align-items-center gap-2 fs-13">
+                        <div class="flex-grow-1"><span class="fw-medium">{{ $group->first()->harvest_date->format('j M Y') }}</span> · {{ $group->count() }} plots · {{ rtrim(rtrim(number_format($group->sum('total_kg'), 2), '0'), '.') }} kg
+                            <span class="text-muted">({{ $group->map(fn ($h) => $h->plot->label)->implode(', ') }})</span></div>
+                        @if ($entryId)<a href="{{ route('produce.labels', ['entry' => $entryId]) }}" target="_blank" class="btn btn-sm btn-light"><i class="ri-qr-code-line"></i> Labels</a>@endif
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="card-body text-muted">No harvest recorded yet{{ $status['expected_harvest'] ? '; first pick expected ' . $status['expected_harvest']->format('j M Y') : '' }}.</div>
+        @endif
+    </div>
+
     <div class="row g-3">
         <div class="col-xl-5">
             <div class="card">
@@ -49,7 +87,7 @@
                             @foreach ($status['timeline'] as $t)
                                 <tr class="{{ $t['state'] === 'current' ? 'table-success' : '' }}">
                                     <td>{{ $t['stage']->name }}<div class="text-muted fs-12">{{ $t['stage']->weeksLabel() }}</div></td>
-                                    <td class="fs-13">{{ $t['from']?->format('j M') ?? '—' }}{{ $t['to'] ? ' – ' . $t['to']->format('j M') : '' }}</td>
+                                    <td class="fs-13">{{ $t['from'] ? $t['from']->format('j M') . ($t['to'] ? ' – ' . $t['to']->format('j M') : '') : ($t['to'] ? 'until ' . $t['to']->format('j M') : '—') }}</td>
                                     <td class="fs-13">{!! $t['observed'] ? \Carbon\Carbon::parse($t['observed'])->format('j M') : ($t['state'] === 'done' ? '<span class="text-warning">not recorded</span>' : '—') !!}</td>
                                 </tr>
                             @endforeach
