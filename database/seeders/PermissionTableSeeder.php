@@ -26,6 +26,7 @@ class PermissionTableSeeder extends Seeder
         ],
         'Daily Farm Diary' => ['View diary', 'Create diary entry', 'Update diary entry', 'Delete diary entry', 'Approve diary'],
         'Produce' => ['View produce', 'Record harvest', 'Move produce', 'Manage produce products'],
+        'Orders' => ['View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'Override credit limit', 'Manage prices'],
         'Land' => ['View land', 'Manage land'],
         'Crops' => ['View crops', 'Manage crop seasons', 'Record crop observations', 'Manage crop setup'],
         'Imports & Reports' => ['Import records', 'View reports', 'Manage reports'],

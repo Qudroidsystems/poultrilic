@@ -9,7 +9,7 @@
     @if ($lot->recalled)<div class="alert alert-danger"><i class="ri-alarm-warning-line"></i> This lot is recalled. It cannot be sold, and the buyer page shows a warning.</div>@endif
 
     <div class="row g-3 mb-3">
-        <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'In store', 'value' => $q($lot->on_hand) . ' ' . $u, 'sub' => 'of ' . $q($lot->quantity) . ' ' . $u . ' produced', 'icon' => 'ri-archive-line', 'tone' => 'success'])</div>
+        <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'In store', 'value' => $q($lot->on_hand) . ' ' . $u, 'sub' => 'of ' . $q($lot->quantity) . ' ' . $u . ' produced' . (($r = $lot->reserved()) > 0 ? '<br><span class="text-warning">' . $q($r) . ' ' . $u . ' reserved for orders</span>' : ''), 'icon' => 'ri-archive-line', 'tone' => 'success'])</div>
         <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'Produced', 'value' => $lot->produced_on->format('j M Y'), 'sub' => $lot->ageDays() . ' days ago', 'icon' => 'ri-calendar-line'])</div>
         <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'Use by', 'value' => $lot->best_before?->format('j M Y') ?? '—', 'sub' => $lot->best_before ? ($lot->best_before->isPast() ? 'past its shelf life' : $lot->best_before->diffInDays(now()) . ' days left') : 'no shelf life set', 'icon' => 'ri-time-line', 'tone' => 'warning'])</div>
         <div class="col-6 col-xl-3">@include('partials.kpi', ['label' => 'Sold', 'value' => $q(abs($lot->movements->where('type', 'sold')->sum('quantity'))) . ' ' . $u, 'sub' => '₦' . number_format($lot->movements->where('type', 'sold')->sum('amount')), 'icon' => 'ri-money-dollar-circle-line', 'tone' => 'info'])</div>
@@ -28,7 +28,7 @@
                                 @php $bal += $m->quantity; @endphp
                                 <tr><td>{{ $m->moved_on->format('j M Y') }}</td><td>{{ $m->typeLabel() }}</td>
                                     <td class="text-end {{ $m->quantity < 0 ? 'text-danger' : 'text-success' }}">{{ $m->quantity > 0 ? '+' : '' }}{{ $q($m->quantity) }}<div class="text-muted fs-11">left {{ $q($bal) }}</div></td>
-                                    <td class="fs-13">{{ $m->customer?->name }}{{ $m->reference ? ' · ' . $m->reference : '' }}{{ $m->reason ? ' · ' . $m->reason : '' }}</td>
+                                    <td class="fs-13">{{ $m->customer?->name }}@if ($m->order_id) · <a href="{{ route('orders.show', $m->order_id) }}">{{ $m->reference }}</a>@else{{ $m->reference ? ' · ' . $m->reference : '' }}@endif{{ $m->reason ? ' · ' . $m->reason : '' }}</td>
                                     <td class="text-end">{{ $m->amount !== null ? '₦' . number_format($m->amount, 2) : '' }}{!! $m->unit_price !== null ? '<div class="text-muted fs-11">₦' . number_format($m->unit_price, 2) . '/' . e($u) . '</div>' : '' !!}</td>
                                     <td class="fs-13">{{ $m->user?->name }}</td></tr>
                             @endforeach

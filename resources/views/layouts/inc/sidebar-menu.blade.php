@@ -124,16 +124,20 @@
     @endcan
 
     {{-- SALES & FINANCE --}}
-    @canany(['View sale', 'View customer', 'View expense', 'View feed', 'View settings'])
+    @canany(['View sale', 'View orders', 'View customer', 'View expense', 'View feed', 'View settings'])
         <li class="menu-title"><i class="ri-more-fill"></i> <span>SALES & FINANCE</span></li>
-        @canany(['View sale', 'View customer'])
+        @canany(['View sale', 'View orders', 'View customer'])
             <li class="nav-item">
                 <a class="nav-link menu-link collapsed" href="#sidebarSales" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarSales">
                     <i class="ph-receipt"></i> <span>Sales</span>
                 </a>
                 <div class="collapse menu-dropdown" id="sidebarSales">
                     <ul class="nav nav-sm flex-column">
-                        @can('View sale')<li class="nav-item"><a href="{{ route('sales.index') }}" class="nav-link">Invoices</a></li>@endcan
+                        @can('View orders')<li class="nav-item"><a href="{{ route('orders.index') }}" class="nav-link">Order Book</a></li>@endcan
+                        @can('Create orders')<li class="nav-item"><a href="{{ route('orders.create') }}" class="nav-link">New Order</a></li>@endcan
+                        @can('View orders')<li class="nav-item"><a href="{{ route('orders.standing.index') }}" class="nav-link">Standing Orders</a></li>@endcan
+                        @can('View orders')<li class="nav-item"><a href="{{ route('orders.prices.index') }}" class="nav-link">Price List</a></li>@endcan
+                        @can('View sale')<li class="nav-item"><a href="{{ route('sales.index') }}" class="nav-link">Egg Invoices</a></li>@endcan
                         @can('View customer')<li class="nav-item"><a href="{{ route('customers.index') }}" class="nav-link">Customers</a></li>@endcan
                     </ul>
                 </div>

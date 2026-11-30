@@ -25,6 +25,24 @@ class ProduceLot extends Model
         return $this->hasMany(ProduceMovement::class)->orderBy('moved_on')->orderBy('id');
     }
 
+    public function allocations()
+    {
+        return $this->hasMany(OrderAllocation::class);
+    }
+
+    /** Stock set aside for confirmed or packed orders (optionally leaving one order out). */
+    public function reserved(?int $exceptOrderId = null): float
+    {
+        return round((float) OrderAllocation::where('produce_lot_id', $this->id)
+            ->whereHas('line.order', fn ($q) => $q->whereIn('status', Order::RESERVING)->when($exceptOrderId, fn ($w) => $w->where('id', '!=', $exceptOrderId)))
+            ->sum('quantity'), 3);
+    }
+
+    public function available(?int $exceptOrderId = null): float
+    {
+        return round(max($this->on_hand - $this->reserved($exceptOrderId), 0), 3);
+    }
+
     public function season()
     {
         return $this->belongsTo(CropSeason::class, 'crop_season_id');

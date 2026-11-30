@@ -93,16 +93,12 @@ class Sale extends Model
     }
 
     /**
-     * Next invoice number, INV-<year>-<4 digits>, one sequence per calendar year of the sale date.
+     * Next invoice number, INV-<year>-<4 digits>, one sequence per calendar year, shared with produce orders.
      * Call inside a transaction; the unique index is the final guard against duplicates.
      */
     public static function nextInvoiceNumber(int $year): string
     {
-        $prefix = "INV-$year-";
-        $last = static::where('invoice_number', 'like', $prefix . '%')->max('invoice_number');
-        $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
-
-        return $prefix . str_pad((string) $next, 4, '0', STR_PAD_LEFT);
+        return \App\Support\InvoiceNumbers::next($year);
     }
 
     /**

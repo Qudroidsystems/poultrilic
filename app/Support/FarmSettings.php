@@ -24,10 +24,10 @@ class FarmSettings
         'daily_labor_cost'      => 10000,  // ₦ per day
         'bag_weight_kg'         => 50,     // kg per feed bag
         'feed_reorder_days'     => 7,      // warn when feed on hand covers this many days or fewer
-        'use_recorded_expenses' => 0,
+        'use_recorded_expenses' => 0,      // 1 = dashboard uses recorded expenses instead of the estimates above
         'plot_size_m2'          => 464.5152, // one "plot" of land in m² (50 × 100 ft); change to the local size
         'scorecard_block_share' => 50,       // flag a variety when one block gives more than this % of its marketable kg
-        'scorecard_sale_share'  => 40,       // flag a variety when one sale gives more than this % of its revenue      // 1 = dashboard uses recorded expenses instead of the estimates above
+        'scorecard_sale_share'  => 40,       // flag a variety when one sale gives more than this % of its revenue
     ];
 
     /** Human labels, units and validation used by the settings page. */

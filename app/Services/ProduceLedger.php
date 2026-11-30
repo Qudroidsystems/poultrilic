@@ -52,13 +52,20 @@ class ProduceLedger
             if ($delta < 0 && abs($delta) - $lot->on_hand > 0.0005) {
                 throw ValidationException::withMessages(['quantity' => 'Only ' . rtrim(rtrim(number_format($lot->on_hand, 3), '0'), '.') . ' ' . $lot->product->unit . ' left in lot ' . $lot->lot_code . '.']);
             }
+            // Stock reserved for orders can only leave through those orders.
+            if (in_array($type, ['sold', 'given', 'used'], true) && empty($extra['order_id'])) {
+                $free = $lot->available();
+                if (abs($quantity) - $free > 0.0005) {
+                    throw ValidationException::withMessages(['quantity' => 'Only ' . rtrim(rtrim(number_format($free, 3), '0'), '.') . ' ' . $lot->product->unit . ' of lot ' . $lot->lot_code . ' is free; the rest is reserved for customer orders.']);
+                }
+            }
             if ($type === 'sold' && $lot->recalled) {
                 throw ValidationException::withMessages(['type' => "Lot {$lot->lot_code} has been recalled and cannot be sold."]);
             }
             $price = $extra['unit_price'] ?? null;
             $movement = $lot->movements()->create([
                 'moved_on' => \Carbon\Carbon::parse($date)->toDateString(), 'type' => $type, 'quantity' => $delta,
-                'customer_id' => $extra['customer_id'] ?? null, 'unit_price' => $price,
+                'customer_id' => $extra['customer_id'] ?? null, 'order_id' => $extra['order_id'] ?? null, 'unit_price' => $price,
                 'amount' => $price !== null ? round(abs($delta) * $price, 2) : null,
                 'reference' => $extra['reference'] ?? null, 'reason' => $extra['reason'] ?? null, 'user_id' => $extra['user_id'] ?? null,
             ]);

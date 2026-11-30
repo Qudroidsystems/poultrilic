@@ -29,6 +29,9 @@ use App\Http\Controllers\DiaryController;
 use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\ProduceController;
 use App\Http\Controllers\CropMoneyController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\StandingOrderController;
+use App\Http\Controllers\ProducePriceController;
 
 // The farm's public website (switch it off in Website › Settings and "/" opens the sign-in page).
 Route::get('/', [\App\Http\Controllers\Website\SiteController::class, 'home'])->name('site.home');
@@ -75,7 +78,31 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('flocks', FlockController::class)->except(['create', 'show', 'edit']);
 
     Route::resource('expenses', ExpenseController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('customers', CustomerController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('customers', CustomerController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+    Route::get('customers/{customer}/statement', [CustomerController::class, 'statement'])->name('customers.statement');
+
+    // Customer orders for farm produce (wholesale and retail)
+    Route::get('orders/standing', [StandingOrderController::class, 'index'])->name('orders.standing.index');
+    Route::post('orders/standing', [StandingOrderController::class, 'store'])->name('orders.standing.store');
+    Route::post('orders/standing/run', [StandingOrderController::class, 'run'])->name('orders.standing.run');
+    Route::put('orders/standing/{standing}', [StandingOrderController::class, 'update'])->name('orders.standing.update');
+    Route::delete('orders/standing/{standing}', [StandingOrderController::class, 'destroy'])->name('orders.standing.destroy');
+    Route::get('orders/prices', [ProducePriceController::class, 'index'])->name('orders.prices.index');
+    Route::post('orders/prices', [ProducePriceController::class, 'store'])->name('orders.prices.store');
+    Route::put('orders/prices/{price}', [ProducePriceController::class, 'update'])->name('orders.prices.update');
+    Route::delete('orders/prices/{price}', [ProducePriceController::class, 'destroy'])->name('orders.prices.destroy');
+    Route::resource('orders', OrderController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
+    Route::post('orders/{order}/confirm', [OrderController::class, 'confirm'])->name('orders.confirm');
+    Route::post('orders/{order}/reserve', [OrderController::class, 'reserve'])->name('orders.reserve');
+    Route::post('orders/{order}/reopen', [OrderController::class, 'reopen'])->name('orders.reopen');
+    Route::post('orders/{order}/pack', [OrderController::class, 'pack'])->name('orders.pack');
+    Route::post('orders/{order}/dispatch', [OrderController::class, 'dispatchOrder'])->name('orders.dispatch');
+    Route::post('orders/{order}/deliver', [OrderController::class, 'deliver'])->name('orders.deliver');
+    Route::post('orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::post('orders/{order}/payments', [OrderController::class, 'storePayment'])->name('orders.payments.store');
+    Route::delete('orders/{order}/payments/{payment}', [OrderController::class, 'destroyPayment'])->name('orders.payments.destroy');
+    Route::get('orders/{order}/pick-list', [OrderController::class, 'pickList'])->name('orders.pick-list');
+    Route::get('orders/{order}/{type}', [OrderController::class, 'document'])->whereIn('type', ['quote', 'delivery-note', 'invoice', 'receipt'])->name('orders.document');
     Route::resource('sales', SaleController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
     Route::get('sales/{sale}/invoice', [SaleController::class, 'invoice'])->name('sales.invoice');
     Route::get('sales/{sale}/payments/{payment}/receipt', [SaleController::class, 'receipt'])->name('sales.receipt');

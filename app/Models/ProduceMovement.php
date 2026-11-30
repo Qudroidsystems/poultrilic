@@ -18,7 +18,7 @@ class ProduceMovement extends Model
         'adjusted' => ['Stock count adjustment', 0],
     ];
 
-    protected $fillable = ['produce_lot_id', 'moved_on', 'type', 'quantity', 'customer_id', 'unit_price', 'amount', 'reference', 'reason', 'user_id'];
+    protected $fillable = ['produce_lot_id', 'moved_on', 'type', 'quantity', 'customer_id', 'order_id', 'unit_price', 'amount', 'reference', 'reason', 'user_id'];
 
     protected $casts = ['moved_on' => 'date', 'quantity' => 'float', 'unit_price' => 'float', 'amount' => 'float'];
 
@@ -30,6 +30,11 @@ class ProduceMovement extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
     }
 
     public function user()
