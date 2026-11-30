@@ -20,7 +20,7 @@ class Flock extends Model
     protected $fillable = [
         'name', 'breed', 'flock_type', 'house', 'initial_bird_count', 'current_bird_count',
         'opening_egg_stock', 'opening_feed_stock', 'date_of_arrival', 'age_in_weeks', 'status',
-        'merged_into_id', 'closed_on', 'notes',
+        'merged_into_id', 'closed_on', 'notes', 'vaccination_programme_id',
     ];
 
     protected $casts = [
@@ -82,6 +82,22 @@ class Flock extends Model
     public function getDisplayNameAttribute(): string
     {
         return $this->name ?: 'Flock ' . $this->id;
+    }
+
+    public function vaccinationProgramme()
+    {
+        return $this->belongsTo(VaccinationProgramme::class);
+    }
+
+    public function healthEvents()
+    {
+        return $this->hasMany(HealthEvent::class);
+    }
+
+    /** Hatch date worked out from the arrival date and the age at arrival (null when unknown). */
+    public function hatchDate(): ?\Carbon\Carbon
+    {
+        return $this->date_of_arrival ? $this->date_of_arrival->copy()->subDays(7 * (int) $this->age_in_weeks) : null;
     }
 
     /** Age in weeks today: age at arrival plus weeks since arrival (null when the arrival date is unknown). */

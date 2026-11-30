@@ -164,7 +164,19 @@ class SaleController extends Controller
             'pieces' => 'nullable|integer|min:0|max:' . (Eggs::PER_CRATE - 1),
             'price_per_egg' => 'nullable|numeric|gt:0|max:1000000',
             'notes' => 'nullable|string|max:255',
+            'withdrawal_confirmed' => 'nullable|boolean',
         ]);
+
+        // A flock under a drug withdrawal period: confirm none of its eggs are in this sale.
+        $withheld = app(\App\Services\FlockHealth::class)->withheldFlocks($v['sale_date']);
+        $note = null;
+        if ($withheld->isNotEmpty()) {
+            $names = $withheld->map(fn ($e) => $e->flock->display_name . ' (until ' . $e->eggs_ok_from->copy()->subDay()->format('j M') . ')')->implode(', ');
+            if (! $request->boolean('withdrawal_confirmed')) {
+                throw ValidationException::withMessages(['withdrawal_confirmed' => "Eggs from {$names} are under a drug withdrawal period and must not be sold. Tick the box to confirm none of these eggs come from those flocks."]);
+            }
+            $note = 'Confirmed by ' . $request->user()->name . ': no eggs from ' . $names;
+        }
 
         $eggs = Eggs::toPieces((int) ($v['crates'] ?? 0), (int) ($v['pieces'] ?? 0));
         if ($eggs < 1) {
@@ -180,6 +192,7 @@ class SaleController extends Controller
             'price_per_egg' => $price,
             'total' => Sale::computeTotal($eggs, $price),
             'notes' => $v['notes'] ?? null,
+            'withdrawal_note' => $note,
         ];
     }
 }

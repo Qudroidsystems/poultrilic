@@ -28,7 +28,7 @@ class RoleTableSeeder extends Seeder
             'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'Override credit limit', 'Manage prices',
             'View purchases', 'Create purchases', 'Approve purchases', 'Receive goods', 'Record supplier payment', 'View store', 'Issue from store', 'Manage store',
             'View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods',
-            'View sprays', 'Record sprays', 'Release held produce',
+            'View sprays', 'Record sprays', 'Release held produce', 'View health', 'Record health', 'Manage health programmes',
             'Import records', 'View reports', 'Manage reports',
             'View sale', 'View customer', 'View expense', 'View feed', 'Create feed', 'Update feed', 'View settings',
         ]],
@@ -38,12 +38,12 @@ class RoleTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record',
             'View land', 'View crops', 'Record crop observations', 'View diary', 'Create diary entry', 'Update diary entry',
             'View produce', 'Record harvest', 'View orders', 'Pack and dispatch orders',
-            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays',
+            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays', 'View health', 'Record health',
             'Import records', 'View feed',
         ]],
         'Sales Officer' => ['badge' => 'badge bg-secondary', 'permissions' => [
             'View flock', 'View sale', 'Create sale', 'Update sale', 'Create payment', 'View produce', 'Move produce',
-            'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'View sprays',
+            'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'View sprays', 'View health',
             'View customer', 'Create customer', 'Update customer', 'View reports',
         ]],
         'Accountant' => ['badge' => 'badge bg-dark', 'permissions' => [
@@ -56,7 +56,7 @@ class RoleTableSeeder extends Seeder
             'View feed', 'Create feed', 'Update feed', 'View settings', 'Update settings',
         ]],
         'Viewer' => ['badge' => 'badge bg-light text-dark', 'permissions' => [
-            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View purchases', 'View store', 'View sprays', 'View reports',
+            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View purchases', 'View store', 'View sprays', 'View health', 'View reports',
         ]],
     ];
 

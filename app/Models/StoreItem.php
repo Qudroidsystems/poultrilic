@@ -10,10 +10,10 @@ class StoreItem extends Model
 {
     use BelongsToFarm;
 
-    protected $fillable = ['farm_id', 'name', 'active_ingredient', 'label_rate_per_ha', 'rei_hours', 'max_applications', 'category', 'unit', 'enterprise', 'is_feed', 'reorder_level', 'reorder_quantity', 'preferred_supplier_id',
+    protected $fillable = ['farm_id', 'name', 'active_ingredient', 'meat_withdrawal_days', 'label_rate_per_ha', 'rei_hours', 'max_applications', 'category', 'unit', 'enterprise', 'is_feed', 'reorder_level', 'reorder_quantity', 'preferred_supplier_id',
         'withdrawal_days', 'active', 'notes'];
 
-    protected $casts = ['is_feed' => 'boolean', 'active' => 'boolean', 'reorder_level' => 'float', 'reorder_quantity' => 'float', 'withdrawal_days' => 'integer', 'label_rate_per_ha' => 'float', 'rei_hours' => 'integer', 'max_applications' => 'integer'];
+    protected $casts = ['is_feed' => 'boolean', 'active' => 'boolean', 'reorder_level' => 'float', 'reorder_quantity' => 'float', 'withdrawal_days' => 'integer', 'label_rate_per_ha' => 'float', 'rei_hours' => 'integer', 'max_applications' => 'integer', 'meat_withdrawal_days' => 'integer'];
 
     public const CHEMICALS = ['fungicide', 'insecticide', 'herbicide'];
 

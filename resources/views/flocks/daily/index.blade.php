@@ -50,6 +50,10 @@
                 );
             @endphp
 
+            @php $__w = \Illuminate\Support\Facades\Schema::hasTable('health_events') ? app(\App\Services\FlockHealth::class)->eggWithdrawal($flock->id, \App\Services\DiaryRecorder::today()) : null; @endphp
+            @if ($__w)
+                <div class="alert alert-danger"><i class="ri-capsule-line"></i> <strong>Eggs not for sale until {{ $__w->eggs_ok_from->format('D j M') }}</strong> – drug withdrawal period ({{ $__w->productLabel() }}). Record this flock's eggs as bad eggs, not sold. @can('View health')<a href="{{ route('health.flock', $flock) }}" class="alert-link">Health page</a>@endcan</div>
+            @endif
             <div id="dailyList">
                 <div class="row">
                     <div class="col-lg-12">

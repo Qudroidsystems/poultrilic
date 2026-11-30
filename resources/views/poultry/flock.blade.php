@@ -18,9 +18,14 @@
         'crumbs' => ['Overview' => route('poultry.overview'), 'Flocks' => route('flocks.index'), $flock->display_name => null],
         'actions' => '<a href="' . route('week-entries.index', $flock->id) . '" class="btn btn-primary btn-sm"><i class="ri-edit-box-line align-bottom me-1"></i>Daily records</a>'
             . ' <a href="' . route('poultry.flocks.export', $flock) . '" class="btn btn-soft-success btn-sm"><i class="ri-file-excel-2-line align-bottom me-1"></i>Excel</a>'
-            . ' <a href="' . route('reports.performance', ['flocks' => [$flock->id]]) . '" class="btn btn-soft-primary btn-sm"><i class="ri-file-chart-line align-bottom me-1"></i>Report</a>',
+            . ' <a href="' . route('reports.performance', ['flocks' => [$flock->id]]) . '" class="btn btn-soft-primary btn-sm"><i class="ri-file-chart-line align-bottom me-1"></i>Report</a>'
+            . (auth()->user()->can('View health') ? ' <a href="' . route('health.flock', $flock) . '" class="btn btn-soft-danger btn-sm"><i class="ri-heart-pulse-line align-bottom me-1"></i>Health</a>' : ''),
     ])
 
+    @php $__w = \Illuminate\Support\Facades\Schema::hasTable('health_events') ? app(\App\Services\FlockHealth::class)->eggWithdrawal($flock->id, \App\Services\DiaryRecorder::today()) : null; @endphp
+    @if ($__w)
+        <div class="alert alert-danger"><i class="ri-capsule-line"></i> <strong>Eggs not for sale until {{ $__w->eggs_ok_from->format('D j M') }}</strong> – drug withdrawal period ({{ $__w->productLabel() }}). Record this flock's eggs as bad eggs, not sold. @can('View health')<a href="{{ route('health.flock', $flock) }}" class="alert-link">Health page</a>@endcan</div>
+    @endif
     @if ($flock->mergedInto)
         <div class="alert alert-secondary">This flock was combined into <a href="{{ route('poultry.flocks.show', $flock->mergedInto) }}" class="alert-link">{{ $flock->mergedInto->display_name }}</a> on {{ $flock->closed_on?->format('j M Y') }}. Its records are kept here.</div>
     @endif

@@ -32,6 +32,11 @@ class ProduceLedger
                 'best_before' => $product->shelf_life_days ? $date->copy()->addDays($product->shelf_life_days) : null, 'created_by' => $userId,
             ]);
             $this->move($lot, 'harvested', $quantity, $attrs['produced_on'], ['user_id' => $userId]);
+            // Eggs (or other produce) from a flock under a drug withdrawal period are held.
+            if (! empty($attrs['flock_id']) && ($w = app(FlockHealth::class)->eggWithdrawal((int) $attrs['flock_id'], $date->toDateString()))) {
+                $lot->update(['on_hold' => true, 'hold_reason' => 'Laid during the withdrawal period of ' . $w->productLabel() . ' (' . $w->number . ') – not for sale before '
+                    . $w->eggs_ok_from->format('j M') . '. Throw away, or release only on the vet\'s advice.']);
+            }
 
             return $lot->fresh();
         });

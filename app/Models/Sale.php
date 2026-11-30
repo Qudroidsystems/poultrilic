@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class Sale extends Model
 {
-    protected $fillable = ['invoice_number', 'customer_id', 'sale_date', 'eggs', 'price_per_egg', 'total', 'notes', 'created_by'];
+    protected $fillable = ['invoice_number', 'customer_id', 'sale_date', 'eggs', 'price_per_egg', 'total', 'notes', 'withdrawal_note', 'created_by'];
 
     protected $casts = [
         'sale_date' => 'date:Y-m-d',

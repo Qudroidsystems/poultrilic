@@ -37,6 +37,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\AccountsController;
 use App\Http\Controllers\SprayController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\StandingOrderController;
 use App\Http\Controllers\ProducePriceController;
 
@@ -177,6 +178,18 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('search', \App\Http\Controllers\SearchController::class)->name('search');
 
     // Poultry: farm overview, flock pages, merge, recalculation and record export
+    Route::get('poultry/health', [HealthController::class, 'index'])->name('health.index');
+    Route::get('poultry/health/record', [HealthController::class, 'create'])->name('health.create');
+    Route::post('poultry/health', [HealthController::class, 'store'])->name('health.store');
+    Route::get('poultry/health/programmes', [HealthController::class, 'programmes'])->name('health.programmes');
+    Route::post('poultry/health/programmes', [HealthController::class, 'storeProgramme'])->name('health.programmes.store');
+    Route::put('poultry/health/programmes/{programme}', [HealthController::class, 'updateProgramme'])->name('health.programmes.update');
+    Route::post('poultry/health/programmes/{programme}/items', [HealthController::class, 'storeItem'])->name('health.programme-items.store');
+    Route::put('poultry/health/programme-items/{item}', [HealthController::class, 'updateItem'])->name('health.programme-items.update');
+    Route::delete('poultry/health/programme-items/{item}', [HealthController::class, 'destroyItem'])->name('health.programme-items.destroy');
+    Route::get('poultry/health/flocks/{flock}', [HealthController::class, 'flock'])->name('health.flock');
+    Route::put('poultry/health/flocks/{flock}/programme', [HealthController::class, 'assign'])->name('health.assign');
+    Route::get('poultry/health/events/{event}', [HealthController::class, 'show'])->name('health.show');
     Route::get('overview', [PoultryController::class, 'overview'])->name('poultry.overview');
     Route::get('poultry/flocks/{flock}', [PoultryController::class, 'show'])->name('poultry.flocks.show');
     Route::get('poultry/flocks/{flock}/export', [PoultryController::class, 'export'])->name('poultry.flocks.export');

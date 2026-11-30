@@ -100,6 +100,9 @@ class PoultryApiController extends ApiController
             'avg_weight_g' => 'nullable|numeric|min:0',
             'reported_birds_alive' => 'nullable|integer|min:0',
         ]);
+        if (($data['eggs_sold'] ?? 0) > 0 && ($w = app(\App\Services\FlockHealth::class)->eggWithdrawal($flock->id, $data['entry_date']))) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['eggs_sold' => app(\App\Services\FlockHealth::class)->withdrawalMessage($w)]);
+        }
         $data['source'] = 'mobile';
         $data['reported_at'] = now();
 

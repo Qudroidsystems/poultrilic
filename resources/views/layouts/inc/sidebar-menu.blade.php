@@ -44,7 +44,7 @@
     @endcan
 
     {{-- POULTRY --}}
-    @if ($u?->can('View flock') || $u?->can('Import records'))
+    @if ($u?->can('View flock') || $u?->can('Import records') || $u?->can('View health'))
         <li class="menu-title"><i class="ri-more-fill"></i> <span>POULTRY</span></li>
         @can('View flock')
             <li class="nav-item">
@@ -57,6 +57,11 @@
                         @can('Merge flock')<li class="nav-item"><a href="{{ route('poultry.merge') }}" class="nav-link">Combine Flocks</a></li>@endcan
                     </ul>
                 </div>
+            </li>
+        @endcan
+        @can('View health')
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('health.index') }}"><i class="ri-heart-pulse-line"></i> <span>Health & Vaccination</span></a>
             </li>
         @endcan
         @can('Import records')

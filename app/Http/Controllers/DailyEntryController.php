@@ -137,6 +137,15 @@ class DailyEntryController extends Controller
         ];
     }
 
+    /** Eggs from a flock under a drug withdrawal period cannot be recorded as sold. */
+    private function guardWithdrawal(Flock $flock, array $inputs): void
+    {
+        $date = $inputs['entry_date'] ?? \App\Services\DiaryRecorder::today();
+        if (($inputs['eggs_sold'] ?? 0) > 0 && ($w = app(\App\Services\FlockHealth::class)->eggWithdrawal($flock->id, $date))) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['daily_sold_egg_crates' => app(\App\Services\FlockHealth::class)->withdrawalMessage($w) . ' Record them as bad eggs instead.']);
+        }
+    }
+
     /** Validated form input as the recorder's raw inputs (egg pieces). */
     private function inputs(array $v): array
     {
@@ -208,6 +217,7 @@ class DailyEntryController extends Controller
                     Rule::unique('daily_entries', 'entry_date')->where('flock_id', $flock->id)],
             ]);
 
+            $this->guardWithdrawal($flock, $this->inputs($validated));
             $entry = DB::transaction(fn () => $recorder->record($flock, $this->inputs($validated), null, false, $weekEntry));
 
             return response()->json([
@@ -285,6 +295,7 @@ class DailyEntryController extends Controller
             $inputs = $this->inputs($validated);
             $inputs['entry_date'] = $validated['entry_date'] ?? ($dailyEntry->entry_date ?? now())->format('Y-m-d');
 
+            $this->guardWithdrawal($flock, $inputs);
             $dailyEntry = DB::transaction(fn () => $recorder->record($flock, $inputs, $dailyEntry, false, $weekEntry));
 
             return response()->json([

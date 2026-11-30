@@ -38,6 +38,13 @@
     <label class="form-label" for="{{ $prefix }}notes">Notes</label>
     <input type="text" maxlength="255" class="form-control" id="{{ $prefix }}notes" name="notes" value="{{ old('notes', $s?->notes) }}">
 </div>
+@php $withheld = app(\App\Services\FlockHealth::class)->withheldFlocks(\App\Services\DiaryRecorder::today()); @endphp
+@if ($withheld->isNotEmpty())
+    <div class="alert alert-danger fs-13 py-2 mb-2"><i class="ri-capsule-line"></i> <strong>Drug withdrawal:</strong> eggs from
+        {{ $withheld->map(fn ($e) => $e->flock->display_name . ' (until ' . $e->eggs_ok_from->copy()->subDay()->format('j M') . ')')->implode(', ') }} must be thrown away, not sold.
+        <label class="form-check mt-1"><input type="checkbox" name="withdrawal_confirmed" value="1" class="form-check-input" required> None of the eggs in this sale come from these flocks</label>
+    </div>
+@endif
 <script>
 (function () {
     const form = document.currentScript.closest('form');
