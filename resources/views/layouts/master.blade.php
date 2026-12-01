@@ -180,6 +180,25 @@
                         </div>
                     </div>
 
+                    @auth
+                    <!-- Alerts bell -->
+                    <a href="{{ route('alerts.index') }}" class="btn btn-icon btn-topbar btn-ghost-dark rounded-circle position-relative" style="width:38px;height:38px;" title="Alerts" aria-label="Alerts" id="alerts-bell">
+                        <i class="ri-notification-3-line align-middle fs-3xl"></i>
+                        <span id="alerts-bell-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size:10px"></span>
+                    </a>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            fetch(@json(route('alerts.count')), {headers: {Accept: 'application/json'}, credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(function (j) {
+                                if (!j || !j.total) return;
+                                var b = document.getElementById('alerts-bell-count');
+                                b.textContent = j.total > 99 ? '99+' : j.total;
+                                b.classList.remove('d-none');
+                                if (!j.danger) { b.classList.remove('bg-danger'); b.classList.add('bg-warning'); }
+                            }).catch(function () {});
+                        });
+                    </script>
+                    @endauth
+
                     <!-- ===== USER DROPDOWN ===== -->
                     @auth
                     @php

@@ -192,6 +192,12 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('alerts', [\App\Http\Controllers\AlertController::class, 'index'])->name('alerts.index');
+    Route::get('alerts/count', [\App\Http\Controllers\AlertController::class, 'count'])->name('alerts.count');
+    Route::post('alerts/dismiss', [\App\Http\Controllers\AlertController::class, 'dismiss'])->name('alerts.dismiss');
+    Route::post('alerts/restore', [\App\Http\Controllers\AlertController::class, 'restore'])->name('alerts.restore');
+    Route::post('alerts/refresh', [\App\Http\Controllers\AlertController::class, 'refresh'])->name('alerts.refresh');
+    Route::post('alerts/digest', [\App\Http\Controllers\AlertController::class, 'digest'])->name('alerts.digest');
     Route::get('sops', [\App\Http\Controllers\SopController::class, 'index'])->name('sops.index');
     Route::post('sops', [\App\Http\Controllers\SopController::class, 'store'])->name('sops.store');
     Route::post('sops/starter', [\App\Http\Controllers\SopController::class, 'starter'])->name('sops.starter');

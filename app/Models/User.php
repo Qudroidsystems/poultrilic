@@ -43,6 +43,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'quiet_hours_start',
         'quiet_hours_end',
         'last_notification_at',
+        'alert_digest',
         'notification_count',
     ];
 

@@ -38,3 +38,20 @@ Artisan::command('equipment:depreciate {--to=}', function () {
     $this->info("{$n} month(s) of depreciation posted.");
 })->purpose('Post monthly straight-line depreciation for the equipment register');
 \Illuminate\Support\Facades\Schedule::command('equipment:depreciate')->monthlyOn(1, '03:10')->timezone(config('poultrilic.timezone', 'Africa/Lagos'));
+
+Artisan::command('alerts:digest', function () {
+    $center = app(\App\Services\AlertCenter::class);
+    $center->all(true);
+    $sent = 0;
+    foreach (\App\Models\User::whereIn('alert_digest', ['danger', 'all'])->whereNotNull('email')->get() as $u) {
+        $list = $center->forUser($u)->when($u->alert_digest === 'danger', fn ($c) => $c->where('level', 'danger'))->values();
+        if ($list->isEmpty()) {
+            continue;
+        }
+        \Illuminate\Support\Facades\Mail::send('emails.alert-digest', ['alerts' => $list, 'farm' => \App\Support\FarmSettings::text('farm_name'), 'date' => now()->timezone(config('poultrilic.timezone'))->format('l j F Y')],
+            fn ($m) => $m->to($u->email)->subject(\App\Support\FarmSettings::text('farm_name') . ': ' . $list->count() . ' thing' . ($list->count() === 1 ? '' : 's') . ' need attention'));
+        $sent++;
+    }
+    $this->info("{$sent} digest(s) sent.");
+})->purpose('Email each person who asked for it the alerts that need attention');
+\Illuminate\Support\Facades\Schedule::command('alerts:digest')->dailyAt('06:00')->timezone(config('poultrilic.timezone', 'Africa/Lagos'));

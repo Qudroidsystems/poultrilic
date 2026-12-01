@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class
         ]);
+        // Any change on the farm refreshes the alerts list
+        $middleware->web(append: [\App\Http\Middleware\ForgetAlertsAfterWrite::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // The mobile API always answers JSON, even when a client forgets the Accept header.
