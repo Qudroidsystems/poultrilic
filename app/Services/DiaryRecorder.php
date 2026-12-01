@@ -64,6 +64,13 @@ class DiaryRecorder
         if ($fields['is_late']) {
             $flags[] = 'late';
         }
+        // Competency rule: high-risk work (spraying, vaccinating, treating) only by staff trained on the SOP
+        if ($problems = app(SopBook::class)->competencyProblems($fields['activity_type'], $workers->pluck('name'), $date)) {
+            if (SopBook::rule() === 2) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['workers' => implode(' ', $problems)]);
+            }
+            $flags[] = 'untrained';
+        }
         $fields['review_flags'] = $flags ?: null;
 
         return DB::transaction(function () use ($fields, $entry, $user, $reason, $workers, $inputs, $photos) {
@@ -77,7 +84,8 @@ class DiaryRecorder
 
             $entry->workers()->delete();
             foreach ($workers as $w) {
-                $entry->workers()->create(['name' => $w['name'], 'hours' => $w['hours'] ?? null, 'units' => $w['units'] ?? null, 'user_id' => $w['user_id'] ?? null]);
+                $entry->workers()->create(['name' => $w['name'], 'hours' => $w['hours'] ?? null, 'units' => $w['units'] ?? null, 'user_id' => $w['user_id'] ?? null,
+                    'worker_id' => $w['worker_id'] ?? \App\Models\Worker::byName($w['name'])?->id]);
             }
             $entry->inputs()->delete();
             foreach ($inputs as $i) {

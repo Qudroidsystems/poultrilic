@@ -32,6 +32,7 @@ class PermissionTableSeeder extends Seeder
         'Losses' => ['View losses', 'Record losses', 'Manage losses'],
         'Equipment' => ['View equipment', 'Record maintenance', 'Manage equipment'],
         'Lab Tests' => ['View lab tests', 'Record lab tests', 'Manage lab tests'],
+        'Procedures & Training' => ['View SOPs', 'Manage SOPs', 'Approve SOPs', 'Record training', 'Manage staff list'],
         'Poultry Health' => ['View health', 'Record health', 'Manage health programmes'],
         'Crop Protection' => ['View sprays', 'Record sprays', 'Release held produce'],
         'Accounts' => ['View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods'],

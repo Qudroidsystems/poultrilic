@@ -31,6 +31,7 @@ class DiaryEntry extends Model
     public const FLAGS = [
         'no_area' => 'No area recorded for work on land',
         'no_workers' => 'No workers recorded',
+        'untrained' => 'Done by someone not trained for it',
         'late' => 'Recorded after the day',
     ];
 
