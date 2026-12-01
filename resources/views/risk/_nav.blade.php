@@ -1,0 +1,1 @@
+<div class="mb-3 d-flex flex-wrap gap-1"><a href="{{ route('risk.index') }}" class="btn btn-sm {{ request()->routeIs('risk.index') ? 'btn-primary' : 'btn-light' }}">Risks, insurance and claims</a><a href="{{ route('risk.documents') }}" class="btn btn-sm {{ request()->routeIs('risk.documents') ? 'btn-primary' : 'btn-light' }}">Permits and documents</a></div>

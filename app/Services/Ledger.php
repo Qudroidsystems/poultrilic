@@ -40,6 +40,7 @@ use Illuminate\Validation\ValidationException;
  *  - supplier payment:       Dr payables (or advances when no bill) / Cr cash or bank
  *  - equipment (capitalised): Dr equipment / Cr opening balances (owned before the books), the account paid from, or payables
  *  - monthly depreciation:   Dr depreciation (enterprise of the equipment) / Cr accumulated depreciation
+ *  - insurance claim paid:   Dr the account it was paid into / Cr other income
  */
 class Ledger
 {
@@ -48,6 +49,7 @@ class Ledger
         'expense' => Expense::class, 'grn_line' => GoodsReceiptLine::class, 'store_move' => StoreMovement::class,
         'bill' => SupplierBill::class, 'supplier_payment' => SupplierPayment::class,
         'equipment' => \App\Models\Equipment::class, 'depreciation' => \App\Models\EquipmentDepreciation::class,
+        'claim' => \App\Models\InsuranceClaim::class,
     ];
 
     // ------------------------------------------------------------------ closing months
@@ -371,6 +373,18 @@ class Ledger
                 return ['date' => $m->bought_on->toDateString(), 'description' => 'Equipment: ' . $m->label(), 'url' => route('equipment.show', $m), 'lines' => [
                     [$k('fixed_assets'), $m->cost, 0, $m->label(), $m->enterprise, null, null],
                     [$credit[0], 0, $m->cost, $credit[2], null, null, $credit[1]],
+                ]];
+
+            case 'claim':
+                /** @var \App\Models\InsuranceClaim $m */
+                if ($m->status !== 'paid' || ! $m->amount_paid || ! $m->paid_on) {
+                    return null;
+                }
+                $m->loadMissing('policy');
+
+                return ['date' => $m->paid_on->toDateString(), 'description' => 'Insurance claim ' . $m->number . ' paid – ' . $m->policy->insurer, 'url' => route('risk.claim', $m), 'lines' => [
+                    [$m->paid_into_account_id ?: $k('bank'), $m->amount_paid, 0, $m->reference, null, null, null],
+                    [$k('other_income'), 0, $m->amount_paid, $m->number, null, null, null],
                 ]];
 
             case 'depreciation':
