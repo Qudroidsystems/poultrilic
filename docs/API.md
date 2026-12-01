@@ -32,3 +32,22 @@ Errors: HTTP 4xx/5xx with `message`, and for validation `errors: { field: ["…"
 
 Periods: `last_7, last_30, last_90, this_month, last_month, this_year, last_12m, all, custom` (+ `from`, `to`).
 Permissions are the web ones (e.g. `Create daily-entry`, `Create livestock record`, `View reports`).
+
+## Farm app endpoints (added for the phone app)
+
+| Method | Path | Needs | What |
+|---|---|---|---|
+| GET | `app/strings?lang=en\|yo\|pcm` | none | App wording; `meta.checked` false until a native speaker has checked it |
+| GET | `my-day` | signed in | Alerts, planned work, vaccinations due in 3 days, machines to service, weather, advice |
+| GET | `alerts` | signed in | Alerts this user may see |
+| POST | `alerts/dismiss` | signed in | `key`, optional `days` to snooze |
+| GET | `weather` | signed in | Forecast days, advice, spray windows |
+| GET | `diary/options` | Create diary entry | Activity types, land units, seasons with plots, flocks, lands, workers |
+| GET | `diary?date=` | View diary | Entries of a day |
+| POST | `diary` | Create diary entry | Multipart. `photos[]` (≤6), `voice_note`, `transcript`, `client_id` (sent twice = kept once), `recorded_offline` (fills the late reason). Area (`area_value`, `area_unit`) required for field work |
+| POST | `attendance/scan` | Record attendance | `code` = text of the staff card QR |
+| GET | `water/options` | Record water | Purposes, sources, flocks, seasons, lands |
+| POST | `water/uses` | Record water | `used_on`, `purpose`, `method` (meter, pump_minutes, containers, tank, estimate) and the figures |
+| POST | `sms/inbound?token=` | SMS_WEBHOOK_TOKEN | Provider callback. `from`/`text` or `sender`/`message`. Format `A D2 F3.5 E1240 [S] [B] [X] [Y]` |
+
+Daily flock records from the phone use `POST flocks/{id}/entries`. A second send for the same date updates the day, so resending is safe.

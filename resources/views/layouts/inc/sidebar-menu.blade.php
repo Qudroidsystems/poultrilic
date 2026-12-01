@@ -242,6 +242,7 @@
                         @can('View expense')<li class="nav-item"><a href="{{ route('expenses.index') }}" class="nav-link">Expenses</a></li>@endcan
                         @can('View feed')<li class="nav-item"><a href="{{ route('feed.index') }}" class="nav-link">Feed Stock</a></li><li class="nav-item"><a href="{{ route('feed.setup') }}" class="nav-link">Feed formulas & mixing</a></li>@endcan
                         @can('View settings')<li class="nav-item"><a href="{{ route('settings.index') }}" class="nav-link">Prices & Costs</a></li>@endcan
+                        @can('Update settings')<li class="nav-item"><a href="{{ route('mobile.strings') }}" class="nav-link">App wording</a></li><li class="nav-item"><a href="{{ route('mobile.sms') }}" class="nav-link">SMS entry</a></li>@endcan
                     </ul>
                 </div>
             </li>

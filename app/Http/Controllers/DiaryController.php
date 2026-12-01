@@ -46,7 +46,7 @@ class DiaryController extends Controller
     public function index(Request $request)
     {
         $day = $this->day($request);
-        $entries = DiaryEntry::with(['season', 'workers', 'inputs', 'photos', 'recorder', 'flock', 'livestockUnit', 'land', 'template'])
+        $entries = DiaryEntry::with(['season', 'workers', 'inputs', 'photos', 'voiceNotes', 'recorder', 'flock', 'livestockUnit', 'land', 'template'])
             ->whereDate('entry_date', $day->toDateString())->orderByRaw('start_time is null')->orderBy('start_time')->orderBy('id')->get();
         $approval = DiaryDay::with('approver')->whereDate('day', $day->toDateString())->first();
 

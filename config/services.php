@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // SMS (daily records by text, and replies). provider: log | africastalking | termii
+    'sms' => [
+        'provider' => env('SMS_PROVIDER', 'log'),
+        'username' => env('SMS_USERNAME'),
+        'key' => env('SMS_API_KEY'),
+        'from' => env('SMS_FROM'),
+        'webhook_token' => env('SMS_WEBHOOK_TOKEN'),
+    ],
+
 ];

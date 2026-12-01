@@ -87,6 +87,11 @@ class DiaryEntry extends Model
         return $this->hasMany(DiaryEntryInput::class);
     }
 
+    public function voiceNotes()
+    {
+        return $this->hasMany(DiaryVoiceNote::class);
+    }
+
     public function photos()
     {
         return $this->hasMany(DiaryEntryPhoto::class);

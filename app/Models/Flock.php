@@ -20,7 +20,7 @@ class Flock extends Model
     protected $fillable = [
         'name', 'breed', 'flock_type', 'house', 'initial_bird_count', 'current_bird_count',
         'opening_egg_stock', 'opening_feed_stock', 'date_of_arrival', 'age_in_weeks', 'status',
-        'merged_into_id', 'closed_on', 'notes', 'vaccination_programme_id',
+        'merged_into_id', 'closed_on', 'notes', 'vaccination_programme_id', 'sms_code',
     ];
 
     protected $casts = [

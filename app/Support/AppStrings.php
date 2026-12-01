@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * The mobile app's wording. English is the reference. Yoruba (yo) and Nigerian Pidgin (pcm) are first drafts that MUST be
+ * checked by native speakers before staff rely on them; the farm edits them on the App wording page and records who checked.
+ */
+class AppStrings
+{
+    public const DEFAULTS = [
+        'app.title' => ['en' => 'Poultrilic', 'yo' => 'Poultrilic', 'pcm' => 'Poultrilic'],
+        'login.title' => ['en' => 'Sign in', 'yo' => 'Wọlé', 'pcm' => 'Enter'],
+        'login.server' => ['en' => 'Farm web address', 'yo' => 'Àdírẹ́sì oko lórí ayélujára', 'pcm' => 'Farm web address'],
+        'login.user' => ['en' => 'Email, username or phone', 'yo' => 'Ímeèlì, orúkọ olùlò tàbí fóònù', 'pcm' => 'Email, username or phone'],
+        'login.password' => ['en' => 'Password', 'yo' => 'Ọ̀rọ̀ aṣínà', 'pcm' => 'Password'],
+        'login.button' => ['en' => 'Sign in', 'yo' => 'Wọlé', 'pcm' => 'Enter'],
+        'login.biometric' => ['en' => 'Unlock with fingerprint', 'yo' => 'Ṣí pẹ̀lú ìka ọwọ́', 'pcm' => 'Use finger open am'],
+        'nav.today' => ['en' => 'Today', 'yo' => 'Òní', 'pcm' => 'Today'],
+        'nav.record' => ['en' => 'Record', 'yo' => 'Kọ sílẹ̀', 'pcm' => 'Write am'],
+        'nav.flocks' => ['en' => 'Flocks', 'yo' => 'Agbo adìẹ', 'pcm' => 'Fowl dem'],
+        'nav.alerts' => ['en' => 'Alerts', 'yo' => 'Ìkìlọ̀', 'pcm' => 'Warning dem'],
+        'nav.more' => ['en' => 'More', 'yo' => 'Síwájú sí i', 'pcm' => 'More'],
+        'today.hello' => ['en' => 'Good day', 'yo' => 'Ẹ kú iṣẹ́', 'pcm' => 'How far'],
+        'today.work' => ['en' => 'Work for this week', 'yo' => 'Iṣẹ́ ọ̀sẹ̀ yìí', 'pcm' => 'Work for this week'],
+        'today.vaccines' => ['en' => 'Vaccinations due', 'yo' => 'Abẹ́rẹ́ àjẹsára tó yẹ', 'pcm' => 'Vaccine wey don reach'],
+        'today.services' => ['en' => 'Machines to service', 'yo' => 'Ẹ̀rọ tí a ó tún ṣe', 'pcm' => 'Machine wey need service'],
+        'today.weather' => ['en' => 'Weather', 'yo' => 'Ojú ọjọ́', 'pcm' => 'Weather'],
+        'today.nothing' => ['en' => 'Nothing due today', 'yo' => 'Kò sí nǹkan tó yẹ lónìí', 'pcm' => 'Nothing dey today'],
+        'record.daily' => ['en' => 'Daily flock record', 'yo' => 'Àkọsílẹ̀ ojoojúmọ́ agbo adìẹ', 'pcm' => 'Daily fowl record'],
+        'record.work' => ['en' => 'Record work done', 'yo' => 'Kọ iṣẹ́ tí a ṣe sílẹ̀', 'pcm' => 'Write work wey we do'],
+        'record.water' => ['en' => 'Water used', 'yo' => 'Omi tí a lò', 'pcm' => 'Water wey we use'],
+        'record.scan' => ['en' => 'Scan staff card', 'yo' => 'Ka káàdì òṣìṣẹ́', 'pcm' => 'Scan worker card'],
+        'daily.deaths' => ['en' => 'Birds that died', 'yo' => 'Adìẹ tó kú', 'pcm' => 'Fowl wey die'],
+        'daily.feed' => ['en' => 'Feed given (bags)', 'yo' => 'Oúnjẹ tí a fún wọn (àpò)', 'pcm' => 'Feed wey we give (bag)'],
+        'daily.eggs' => ['en' => 'Eggs collected', 'yo' => 'Ẹyin tí a kó', 'pcm' => 'Egg wey we pack'],
+        'daily.broken' => ['en' => 'Broken eggs', 'yo' => 'Ẹyin tó fọ́', 'pcm' => 'Egg wey break'],
+        'daily.sold' => ['en' => 'Eggs sold', 'yo' => 'Ẹyin tí a tà', 'pcm' => 'Egg wey we sell'],
+        'daily.stolen' => ['en' => 'Birds stolen or missing', 'yo' => 'Adìẹ tí wọ́n jí tàbí tó sọnù', 'pcm' => 'Fowl wey dem thief or wey loss'],
+        'daily.notes' => ['en' => 'Notes', 'yo' => 'Àkíyèsí', 'pcm' => 'Wetin happen'],
+        'work.type' => ['en' => 'What work?', 'yo' => 'Iṣẹ́ wo?', 'pcm' => 'Which work?'],
+        'work.title' => ['en' => 'Short description', 'yo' => 'Àpèjúwe kúkúrú', 'pcm' => 'Small talk about am'],
+        'work.where' => ['en' => 'Where?', 'yo' => 'Níbo?', 'pcm' => 'Where?'],
+        'work.area' => ['en' => 'Size of land worked', 'yo' => 'Ìwọ̀n ilẹ̀ tí a ṣiṣẹ́ lé', 'pcm' => 'How big the land wey we work'],
+        'work.workers' => ['en' => 'Who did it', 'yo' => 'Ta ló ṣe é', 'pcm' => 'Who do am'],
+        'work.hours' => ['en' => 'Hours', 'yo' => 'Wákàtí', 'pcm' => 'Hours'],
+        'work.photo' => ['en' => 'Add photo', 'yo' => 'Fi àwòrán kún un', 'pcm' => 'Add picture'],
+        'work.voice' => ['en' => 'Hold to record a voice note', 'yo' => 'Tẹ̀ mọ́ ọn láti gba ohùn sílẹ̀', 'pcm' => 'Press hold make you talk'],
+        'work.water' => ['en' => 'Water used (litres)', 'yo' => 'Omi tí a lò (lítà)', 'pcm' => 'Water wey we use (litre)'],
+        'water.purpose' => ['en' => 'Used for', 'yo' => 'Ohun tí a lò ó fún', 'pcm' => 'Wetin we use am do'],
+        'water.litres' => ['en' => 'Litres', 'yo' => 'Lítà', 'pcm' => 'Litre'],
+        'common.save' => ['en' => 'Save', 'yo' => 'Fi pamọ́', 'pcm' => 'Save am'],
+        'common.cancel' => ['en' => 'Cancel', 'yo' => 'Fagilé', 'pcm' => 'Leave am'],
+        'common.date' => ['en' => 'Date', 'yo' => 'Ọjọ́', 'pcm' => 'Date'],
+        'common.flock' => ['en' => 'Flock', 'yo' => 'Agbo adìẹ', 'pcm' => 'Fowl group'],
+        'common.offline' => ['en' => 'No network: saved on this phone and will send later', 'yo' => 'Kò sí nẹ́tíwọ̀ọ̀kì: a ti fi pamọ́ sórí fóònù yìí, yóò lọ lẹ́yìn náà', 'pcm' => 'Network no dey: e don save for this phone, e go send later'],
+        'common.waiting' => ['en' => 'waiting to send', 'yo' => 'ń dúró láti lọ', 'pcm' => 'dey wait to send'],
+        'common.sent' => ['en' => 'Sent', 'yo' => 'Ó ti lọ', 'pcm' => 'E don go'],
+        'common.sync' => ['en' => 'Send now', 'yo' => 'Fi ránṣẹ́ báyìí', 'pcm' => 'Send am now'],
+        'common.signout' => ['en' => 'Sign out', 'yo' => 'Jáde', 'pcm' => 'Comot'],
+        'common.language' => ['en' => 'Language', 'yo' => 'Èdè', 'pcm' => 'Language'],
+        'common.error' => ['en' => 'Something went wrong. Try again.', 'yo' => 'Nǹkan kan kò lọ dáadáa. Tún gbìyànjú.', 'pcm' => 'Something no work. Try again.'],
+        'common.required' => ['en' => 'Please fill this in', 'yo' => 'Jọ̀wọ́ kọ èyí', 'pcm' => 'Abeg fill am'],
+        'alerts.none' => ['en' => 'Nothing needs attention', 'yo' => 'Kò sí ohun tó nílò àkíyèsí', 'pcm' => 'Nothing dey wey need attention'],
+        'alerts.dismiss' => ['en' => 'Done', 'yo' => 'Ó ti parí', 'pcm' => 'E don finish'],
+        'alerts.snooze' => ['en' => 'Tomorrow', 'yo' => 'Ọ̀la', 'pcm' => 'Tomorrow'],
+        'scan.hint' => ['en' => 'Point the camera at the worker\'s card', 'yo' => 'Kọjú kámẹ́rà sí káàdì òṣìṣẹ́ náà', 'pcm' => 'Point camera for the worker card'],
+        'flock.birds' => ['en' => 'Birds', 'yo' => 'Adìẹ', 'pcm' => 'Fowl'],
+        'flock.laying' => ['en' => 'Laying rate', 'yo' => 'Ìwọ̀n ìyẹ́ ẹyin', 'pcm' => 'How dem dey lay'],
+        'flock.last7' => ['en' => 'Last 7 days', 'yo' => 'Ọjọ́ méje tó kọjá', 'pcm' => 'Last 7 days'],
+        'weather.spray' => ['en' => 'Good times to spray', 'yo' => 'Àkókò tó dára láti fín oògùn', 'pcm' => 'Better time to spray'],
+    ];
+}

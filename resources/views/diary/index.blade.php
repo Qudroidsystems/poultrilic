@@ -98,6 +98,11 @@
                             @if ($e->inputs->isNotEmpty())<div class="fs-13"><i class="ri-flask-line text-muted"></i> {{ $e->inputs->map(fn ($i) => trim($i->item . ' ' . ($i->quantity !== null ? rtrim(rtrim(number_format($i->quantity, 3), '0'), '.') : '') . ' ' . $i->unit . ($i->batch ? ' (batch ' . $i->batch . ')' : '')))->implode(', ') }}</div>@endif
                             @if ($e->notes)<div class="fs-13 text-muted">{{ $e->notes }}</div>@endif
                             @if ($e->photos->isNotEmpty())<div class="d-flex gap-1 mt-1">@foreach ($e->photos as $ph)<a href="{{ asset('storage/' . $ph->path) }}" target="_blank"><img src="{{ asset('storage/' . $ph->path) }}" alt="Photo" class="rounded" style="width:48px;height:48px;object-fit:cover"></a>@endforeach</div>@endif
+                            @foreach ($e->voiceNotes as $vn)
+                                <div class="mt-1 fs-12"><audio controls preload="none" src="{{ asset('storage/' . $vn->path) }}" style="height:28px;max-width:240px"></audio>
+                                    @if ($vn->transcript)<div class="text-muted">“{{ $vn->transcript }}” @if ($vn->transcript_checked)<span class="text-success">· checked</span>@else<span class="text-warning">· typed by the phone, not yet checked</span>
+                                        @can('Approve diary')<form method="POST" action="{{ route('diary.voice.check', $vn) }}" class="d-inline">@csrf<button class="btn btn-link btn-sm p-0 fs-12">Mark checked</button></form>@endcan @endif</div>@endif</div>
+                            @endforeach
                             @if ($e->review_flags)<div class="fs-12 text-warning mt-1"><i class="ri-flag-line"></i> {{ collect($e->review_flags)->map(fn ($f) => DiaryEntry::FLAGS[$f] ?? $f)->implode(' · ') }}{{ $e->is_late && $e->late_reason ? ' — ' . $e->late_reason : '' }}</div>@endif
                             <div class="fs-11 text-muted mt-1">Recorded by {{ $e->recorder?->name ?? '—' }} at {{ $e->created_at->timezone(config('poultrilic.timezone'))->format('j M H:i') }}</div>
                         </div>

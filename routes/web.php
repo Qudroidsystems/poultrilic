@@ -192,6 +192,12 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('settings/app-wording', [\App\Http\Controllers\MobileAdminController::class, 'strings'])->name('mobile.strings');
+    Route::post('settings/app-wording', [\App\Http\Controllers\MobileAdminController::class, 'saveStrings'])->name('mobile.strings.save');
+    Route::get('settings/sms', [\App\Http\Controllers\MobileAdminController::class, 'sms'])->name('mobile.sms');
+    Route::post('settings/sms/codes', [\App\Http\Controllers\MobileAdminController::class, 'saveCodes'])->name('mobile.sms.codes');
+    Route::post('settings/sms/test', [\App\Http\Controllers\MobileAdminController::class, 'testSms'])->name('mobile.sms.test');
+    Route::post('diary/voice/{note}/checked', [\App\Http\Controllers\MobileAdminController::class, 'checkVoice'])->name('diary.voice.check');
     Route::get('weather', [\App\Http\Controllers\WeatherController::class, 'index'])->name('weather.index');
     Route::post('weather/refresh', [\App\Http\Controllers\WeatherController::class, 'refresh'])->name('weather.refresh');
     Route::post('weather/observe', [\App\Http\Controllers\WeatherController::class, 'observe'])->name('weather.observe');
