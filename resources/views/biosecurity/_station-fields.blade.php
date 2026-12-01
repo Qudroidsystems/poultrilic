@@ -1,0 +1,5 @@
+<div class="col-md-3"><input name="name" value="{{ $s?->name }}" class="form-control form-control-sm" placeholder="Name, e.g. House 1 door footbath" required></div>
+<div class="col-md-2"><select name="kind" class="form-select form-select-sm">@foreach (\App\Models\BiosecurityStation::KINDS as $k => $l)<option value="{{ $k }}" @selected(($s?->kind ?? 'footbath') === $k)>{{ $l }}</option>@endforeach</select></div>
+<div class="col-md-2"><select name="land_unit_id" class="form-select form-select-sm"><option value="">Where…</option>@foreach ($lands as $l)<option value="{{ $l->id }}" @selected($s?->land_unit_id === $l->id)>{{ $l->name }}</option>@endforeach</select></div>
+<div class="col-md-2"><input type="number" min="1" max="60" name="change_every_days" value="{{ $s?->change_every_days ?? 3 }}" class="form-control form-control-sm" title="Refresh every … days" required></div>
+<div class="col-md-3"><input name="product" value="{{ $s?->product }}" class="form-control form-control-sm" placeholder="Usual product, e.g. Virkon S 1%"></div>

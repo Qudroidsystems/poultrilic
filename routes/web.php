@@ -192,6 +192,18 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('biosecurity', [\App\Http\Controllers\BiosecurityController::class, 'index'])->name('biosecurity.index');
+    Route::get('biosecurity/records', [\App\Http\Controllers\BiosecurityController::class, 'records'])->name('biosecurity.records');
+    Route::post('biosecurity/records', [\App\Http\Controllers\BiosecurityController::class, 'store'])->name('biosecurity.store');
+    Route::post('biosecurity/records/{record}/resolve', [\App\Http\Controllers\BiosecurityController::class, 'resolve'])->name('biosecurity.resolve');
+    Route::delete('biosecurity/records/{record}', [\App\Http\Controllers\BiosecurityController::class, 'destroyRecord'])->name('biosecurity.destroy');
+    Route::get('biosecurity/visitors', [\App\Http\Controllers\BiosecurityController::class, 'visitors'])->name('biosecurity.visitors');
+    Route::post('biosecurity/visitors', [\App\Http\Controllers\BiosecurityController::class, 'storeVisit'])->name('biosecurity.visits.store');
+    Route::post('biosecurity/visitors/{visit}/out', [\App\Http\Controllers\BiosecurityController::class, 'signOut'])->name('biosecurity.visits.out');
+    Route::get('biosecurity/stations', [\App\Http\Controllers\BiosecurityController::class, 'stations'])->name('biosecurity.stations');
+    Route::post('biosecurity/stations', [\App\Http\Controllers\BiosecurityController::class, 'storeStation'])->name('biosecurity.stations.store');
+    Route::put('biosecurity/stations/{station}', [\App\Http\Controllers\BiosecurityController::class, 'updateStation'])->name('biosecurity.stations.update');
+    Route::post('biosecurity/stations/{station}/refreshed', [\App\Http\Controllers\BiosecurityController::class, 'quickChange'])->name('biosecurity.stations.quick');
     Route::get('water', [\App\Http\Controllers\WaterController::class, 'index'])->name('water.index');
     Route::get('water/sources', [\App\Http\Controllers\WaterController::class, 'sources'])->name('water.sources');
     Route::post('water/sources', [\App\Http\Controllers\WaterController::class, 'storeSource'])->name('water.sources.store');

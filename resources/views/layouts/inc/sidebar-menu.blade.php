@@ -118,12 +118,19 @@
     @endif
 
     {{-- FARM OPERATIONS --}}
-    @can('View water')
+    @canany(['View water', 'View biosecurity'])
         <li class="menu-title"><i class="ri-more-fill"></i> <span>FARM OPERATIONS</span></li>
-        <li class="nav-item">
-            <a class="nav-link menu-link" href="{{ route('water.index') }}"><i class="ri-water-flash-line"></i> <span>Water Register</span></a>
-        </li>
-    @endcan
+        @can('View water')
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('water.index') }}"><i class="ri-water-flash-line"></i> <span>Water Register</span></a>
+            </li>
+        @endcan
+        @can('View biosecurity')
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('biosecurity.index') }}"><i class="ri-shield-check-line"></i> <span>Biosecurity</span></a>
+            </li>
+        @endcan
+    @endcanany
 
     {{-- REPORTS --}}
     @can('View reports')

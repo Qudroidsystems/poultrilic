@@ -29,6 +29,7 @@ class FarmSettings
         'scorecard_block_share' => 50,       // flag a variety when one block gives more than this % of its marketable kg
         'scorecard_sale_share'  => 40,       // flag a variety when one sale gives more than this % of its revenue
         'po_approval_limit'     => 200000,   // purchase orders above this need someone with "Approve purchases"
+        'biosecurity_contact_hours' => 72,   // visitors who touched other poultry within this many hours stay out of bird areas
     ];
 
     /** Human labels, units and validation used by the settings page. */
@@ -44,6 +45,7 @@ class FarmSettings
         'scorecard_block_share' => ['label' => 'Trial check: one block gives more than', 'unit' => '% of a variety\'s marketable kg'],
         'scorecard_sale_share'  => ['label' => 'Trial check: one sale gives more than', 'unit' => '% of a variety\'s revenue'],
         'po_approval_limit'     => ['label' => 'Purchase orders need approval above', 'unit' => '₦'],
+        'biosecurity_contact_hours' => ['label' => 'Visitors kept out of bird areas after contact with other poultry for', 'unit' => 'hours'],
     ];
 
     /** Business details printed on invoices and receipts (text, not numbers). */
