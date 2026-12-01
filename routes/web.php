@@ -192,6 +192,14 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('market-prices', [\App\Http\Controllers\MarketController::class, 'index'])->name('market.index');
+    Route::post('market-prices', [\App\Http\Controllers\MarketController::class, 'store'])->name('market.store');
+    Route::delete('market-prices/{price}', [\App\Http\Controllers\MarketController::class, 'destroy'])->name('market.destroy');
+    Route::post('market-prices/starter', [\App\Http\Controllers\MarketController::class, 'starter'])->name('market.starter');
+    Route::post('market-prices/markets', [\App\Http\Controllers\MarketController::class, 'storeMarket'])->name('market.markets.store');
+    Route::post('market-prices/items', [\App\Http\Controllers\MarketController::class, 'storeItem'])->name('market.items.store');
+    Route::get('market-prices/items/{item}', [\App\Http\Controllers\MarketController::class, 'item'])->name('market.item');
+    Route::put('market-prices/items/{item}', [\App\Http\Controllers\MarketController::class, 'updateItem'])->name('market.items.update');
     Route::get('labour', [\App\Http\Controllers\LabourController::class, 'index'])->name('labour.index');
     Route::get('labour/attendance', [\App\Http\Controllers\LabourController::class, 'attendance'])->name('labour.attendance');
     Route::post('labour/attendance', [\App\Http\Controllers\LabourController::class, 'saveRollCall'])->name('labour.attendance.save');

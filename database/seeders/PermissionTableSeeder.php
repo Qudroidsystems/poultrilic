@@ -34,6 +34,7 @@ class PermissionTableSeeder extends Seeder
         'Lab Tests' => ['View lab tests', 'Record lab tests', 'Manage lab tests'],
         'Procedures & Training' => ['View SOPs', 'Manage SOPs', 'Approve SOPs', 'Record training', 'Manage staff list'],
         'Labour & Payroll' => ['View labour', 'Record attendance', 'Approve work', 'Run payroll', 'Manage pay rates'],
+        'Market Prices' => ['View market prices', 'Record market prices'],
         'Poultry Health' => ['View health', 'Record health', 'Manage health programmes'],
         'Crop Protection' => ['View sprays', 'Record sprays', 'Release held produce'],
         'Accounts' => ['View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods'],

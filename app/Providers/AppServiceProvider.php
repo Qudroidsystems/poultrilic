@@ -22,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
         // Money records post their own double-entry journals.
         \App\Support\LedgerQueue::register();
 
+        // Later modules add their own alerts to the alerts centre.
+        \App\Services\AlertCenter::register(fn () => app(\App\Services\MarketBook::class)->alerts());
+
         // Every website page gets the website settings, the farm's name and contacts, and the page menu.
         \Illuminate\Support\Facades\View::composer('website.*', function ($view) {
             $view->with([
