@@ -55,3 +55,13 @@ Artisan::command('alerts:digest', function () {
     $this->info("{$sent} digest(s) sent.");
 })->purpose('Email each person who asked for it the alerts that need attention');
 \Illuminate\Support\Facades\Schedule::command('alerts:digest')->dailyAt('06:00')->timezone(config('poultrilic.timezone', 'Africa/Lagos'));
+
+Artisan::command('weather:fetch', function () {
+    try {
+        $n = app(\App\Services\WeatherBook::class)->fetch();
+        $this->info("Forecast updated ({$n} days).");
+    } catch (\Throwable $e) {
+        $this->warn('Weather not updated: ' . $e->getMessage());
+    }
+})->purpose('Fetch the weather forecast for the farm');
+\Illuminate\Support\Facades\Schedule::command('weather:fetch')->everyThreeHours()->timezone(config('poultrilic.timezone', 'Africa/Lagos'));

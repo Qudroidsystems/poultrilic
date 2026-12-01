@@ -192,6 +192,9 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('weather', [\App\Http\Controllers\WeatherController::class, 'index'])->name('weather.index');
+    Route::post('weather/refresh', [\App\Http\Controllers\WeatherController::class, 'refresh'])->name('weather.refresh');
+    Route::post('weather/observe', [\App\Http\Controllers\WeatherController::class, 'observe'])->name('weather.observe');
     Route::get('risk', [\App\Http\Controllers\RiskController::class, 'index'])->name('risk.index');
     Route::post('risk', [\App\Http\Controllers\RiskController::class, 'storeRisk'])->name('risk.store');
     Route::post('risk/starter', [\App\Http\Controllers\RiskController::class, 'starter'])->name('risk.starter');

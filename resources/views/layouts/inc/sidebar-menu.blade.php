@@ -118,6 +118,9 @@
     @endif
 
     {{-- FARM OPERATIONS --}}
+    <li class="nav-item">
+        <a class="nav-link menu-link" href="{{ route('weather.index') }}"><i class="ri-sun-cloudy-line"></i> <span>Weather</span></a>
+    </li>
     @canany(['View water', 'View biosecurity', 'View losses', 'View equipment', 'View lab tests', 'View SOPs', 'View labour', 'View market prices', 'View risk and insurance'])
         <li class="menu-title"><i class="ri-more-fill"></i> <span>FARM OPERATIONS</span></li>
         @can('View water')

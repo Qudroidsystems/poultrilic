@@ -10,4 +10,11 @@ return [
 
     // The farm's local time zone, used for "today" in the daily diary (late entries, day approval).
     'timezone' => env('FARM_TIMEZONE', 'Africa/Lagos'),
+
+    // Weather forecasts. open-meteo needs no key but its free tier is for non-commercial use: for a business,
+    // take an Open-Meteo API plan (set WEATHER_API_KEY) or use openweather with your OpenWeather key.
+    'weather' => [
+        'provider' => env('WEATHER_PROVIDER', 'open-meteo'),
+        'key' => env('WEATHER_API_KEY'),
+    ],
 ];

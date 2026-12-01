@@ -31,6 +31,9 @@ class FarmSettings
         'po_approval_limit'     => 200000,   // purchase orders above this need someone with "Approve purchases"
         'biosecurity_contact_hours' => 72,   // visitors who touched other poultry within this many hours stay out of bird areas
         'competency_rule'       => 2,        // high-risk work by untrained staff: 2 refuse, 1 flag for the supervisor, 0 off
+        'heat_stress_c'         => 32,       // daily maximum (°C) from which birds need heat-stress care
+        'spray_wind_kmh'        => 15,       // no spraying when wind is at or above this
+        'heavy_rain_mm'         => 20,       // a day with this much rain or more
     ];
 
     /** Human labels, units and validation used by the settings page. */
@@ -48,6 +51,9 @@ class FarmSettings
         'po_approval_limit'     => ['label' => 'Purchase orders need approval above', 'unit' => '₦'],
         'biosecurity_contact_hours' => ['label' => 'Visitors kept out of bird areas after contact with other poultry for', 'unit' => 'hours'],
         'competency_rule'       => ['label' => 'Spraying, vaccinating or treating by untrained staff (2 = refuse, 1 = flag for review, 0 = allow)', 'unit' => ''],
+        'heat_stress_c'         => ['label' => 'Heat-stress warning from a daily maximum of', 'unit' => '°C'],
+        'spray_wind_kmh'        => ['label' => 'No spraying when wind reaches', 'unit' => 'km/h'],
+        'heavy_rain_mm'         => ['label' => 'Heavy-rain warning from', 'unit' => 'mm a day'],
     ];
 
     /** Business details printed on invoices and receipts (text, not numbers). */
@@ -56,6 +62,8 @@ class FarmSettings
         'farm_address'   => ['label' => 'Address', 'default' => ''],
         'farm_phone'     => ['label' => 'Phone', 'default' => ''],
         'invoice_footer' => ['label' => 'Invoice footer note', 'default' => 'Thank you for your patronage.'],
+        'farm_latitude'  => ['label' => 'Farm latitude (for weather, e.g. 7.25)', 'default' => ''],
+        'farm_longitude' => ['label' => 'Farm longitude (for weather, e.g. 5.19)', 'default' => ''],
     ];
 
     private static ?array $memo = null;
