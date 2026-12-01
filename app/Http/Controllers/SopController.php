@@ -142,6 +142,16 @@ class SopController extends Controller
             'kind' => ['required', Rule::in(array_keys(Worker::KINDS))], 'user_id' => ['nullable', 'exists:users,id'], 'started_on' => ['nullable', 'date'], 'left_on' => ['nullable', 'date'],
             'notes' => ['nullable', 'string', 'max:1000']]);
         $d['active'] = empty($d['left_on']) && $request->boolean('active', true);
+        if ($request->user()->can('Run payroll') && $request->has('pay_type')) {
+            $d += $request->validate(['pay_type' => ['required', Rule::in(array_keys(Worker::PAY_TYPES))], 'monthly_salary' => ['nullable', 'numeric', 'min:0'],
+                'daily_rate' => ['nullable', 'numeric', 'min:0'], 'enterprise' => ['required', Rule::in(array_keys(\App\Models\Expense::ENTERPRISES))],
+                'pay_method' => ['required', Rule::in(array_keys(Worker::PAY_METHODS))], 'bank_name' => ['nullable', 'string', 'max:120'], 'account_name' => ['nullable', 'string', 'max:120'],
+                'account_number' => ['nullable', 'string', 'max:30'], 'paye_monthly' => ['nullable', 'numeric', 'min:0'], 'pension_pct' => ['nullable', 'numeric', 'min:0', 'max:100'],
+                'other_deduction' => ['nullable', 'numeric', 'min:0'], 'other_deduction_label' => ['nullable', 'string', 'max:120']]);
+            foreach (['paye_monthly', 'pension_pct', 'other_deduction'] as $k) {
+                $d[$k] = (float) ($d[$k] ?? 0);
+            }
+        }
 
         return $d;
     }

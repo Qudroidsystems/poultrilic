@@ -1,0 +1,3 @@
+@php $u = auth()->user(); $nav = [['labour.index', 'Overview', 'View labour'], ['labour.attendance', 'Attendance', 'View labour'], ['labour.tickets', 'Work tickets', 'View labour'],
+    ['labour.runs', 'Pay runs', 'Run payroll'], ['labour.advances', 'Advances', 'Run payroll'], ['labour.rates', 'Task rates', 'Manage pay rates'], ['staff.index', 'Staff list', 'View SOPs']]; @endphp
+<div class="mb-3 d-flex flex-wrap gap-1">@foreach ($nav as [$r, $l, $p])@can($p)<a href="{{ route($r) }}" class="btn btn-sm {{ request()->routeIs($r) ? 'btn-primary' : 'btn-light' }}">{{ $l }}</a>@endcan @endforeach</div>
