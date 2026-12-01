@@ -192,6 +192,18 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('budgets', [\App\Http\Controllers\BudgetController::class, 'index'])->name('budgets.index');
+    Route::post('budgets', [\App\Http\Controllers\BudgetController::class, 'store'])->name('budgets.store');
+    Route::get('budgets/cash-flow', [\App\Http\Controllers\BudgetController::class, 'cash'])->name('budgets.cash');
+    Route::post('budgets/cash-flow/items', [\App\Http\Controllers\BudgetController::class, 'storeItem'])->name('budgets.items.store');
+    Route::post('budgets/cash-flow/items/{item}/done', [\App\Http\Controllers\BudgetController::class, 'doneItem'])->name('budgets.items.done');
+    Route::delete('budgets/cash-flow/items/{item}', [\App\Http\Controllers\BudgetController::class, 'destroyItem'])->name('budgets.items.destroy');
+    Route::get('budgets/{budget}', [\App\Http\Controllers\BudgetController::class, 'show'])->name('budgets.show');
+    Route::put('budgets/{budget}', [\App\Http\Controllers\BudgetController::class, 'update'])->name('budgets.update');
+    Route::post('budgets/{budget}/lines', [\App\Http\Controllers\BudgetController::class, 'storeLine'])->name('budgets.lines.store');
+    Route::post('budgets/{budget}/from-last-year', [\App\Http\Controllers\BudgetController::class, 'fromLastYear'])->name('budgets.last-year');
+    Route::put('budget-lines/{line}', [\App\Http\Controllers\BudgetController::class, 'updateLine'])->name('budgets.lines.update');
+    Route::delete('budget-lines/{line}', [\App\Http\Controllers\BudgetController::class, 'destroyLine'])->name('budgets.lines.destroy');
     Route::get('market-prices', [\App\Http\Controllers\MarketController::class, 'index'])->name('market.index');
     Route::post('market-prices', [\App\Http\Controllers\MarketController::class, 'store'])->name('market.store');
     Route::delete('market-prices/{price}', [\App\Http\Controllers\MarketController::class, 'destroy'])->name('market.destroy');

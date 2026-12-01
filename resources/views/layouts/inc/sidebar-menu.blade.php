@@ -218,7 +218,7 @@
                 </div>
             </li>
         @endcanany
-        @canany(['View expense', 'View feed', 'View settings', 'View accounts'])
+        @canany(['View expense', 'View feed', 'View settings', 'View accounts', 'View budgets'])
             <li class="nav-item">
                 <a class="nav-link menu-link collapsed" href="#sidebarFinance" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarFinance">
                     <i class="ph-coins"></i> <span>Finance</span>
@@ -227,6 +227,7 @@
                     <ul class="nav nav-sm flex-column">
                         @can('View accounts')<li class="nav-item"><a href="{{ route('accounts.index') }}" class="nav-link">Accounts</a></li>@endcan
                         @can('View accounts')<li class="nav-item"><a href="{{ route('accounts.profit-loss') }}" class="nav-link">Profit &amp; Loss</a></li>@endcan
+                        @can('View budgets')<li class="nav-item"><a href="{{ route('budgets.index') }}" class="nav-link">Budgets</a></li><li class="nav-item"><a href="{{ route('budgets.cash') }}" class="nav-link">Cash-flow forecast</a></li>@endcan
                         @can('View expense')<li class="nav-item"><a href="{{ route('expenses.index') }}" class="nav-link">Expenses</a></li>@endcan
                         @can('View feed')<li class="nav-item"><a href="{{ route('feed.index') }}" class="nav-link">Feed Stock</a></li><li class="nav-item"><a href="{{ route('feed.setup') }}" class="nav-link">Feed formulas & mixing</a></li>@endcan
                         @can('View settings')<li class="nav-item"><a href="{{ route('settings.index') }}" class="nav-link">Prices & Costs</a></li>@endcan
