@@ -118,7 +118,7 @@
     @endif
 
     {{-- FARM OPERATIONS --}}
-    @canany(['View water', 'View biosecurity', 'View losses', 'View equipment'])
+    @canany(['View water', 'View biosecurity', 'View losses', 'View equipment', 'View lab tests'])
         <li class="menu-title"><i class="ri-more-fill"></i> <span>FARM OPERATIONS</span></li>
         @can('View water')
             <li class="nav-item">
@@ -141,6 +141,11 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link menu-link" href="{{ route('energy.index') }}"><i class="ri-flashlight-line"></i> <span>Energy & Fuel</span></a>
+            </li>
+        @endcan
+        @can('View lab tests')
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('lab.index') }}"><i class="ri-test-tube-line"></i> <span>Soil, Water & Lab Tests</span></a>
             </li>
         @endcan
     @endcanany

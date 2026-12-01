@@ -192,6 +192,18 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('lab', [\App\Http\Controllers\LabController::class, 'index'])->name('lab.index');
+    Route::post('lab', [\App\Http\Controllers\LabController::class, 'store'])->name('lab.store');
+    Route::get('lab/setup', [\App\Http\Controllers\LabController::class, 'setup'])->name('lab.setup');
+    Route::post('lab/setup/starter', [\App\Http\Controllers\LabController::class, 'starter'])->name('lab.starter');
+    Route::post('lab/types', [\App\Http\Controllers\LabController::class, 'storeType'])->name('lab.types.store');
+    Route::put('lab/types/{type}', [\App\Http\Controllers\LabController::class, 'updateType'])->name('lab.types.update');
+    Route::post('lab/types/{type}/parameters', [\App\Http\Controllers\LabController::class, 'storeParameter'])->name('lab.parameters.store');
+    Route::put('lab/parameters/{parameter}', [\App\Http\Controllers\LabController::class, 'updateParameter'])->name('lab.parameters.update');
+    Route::get('lab/{sample}', [\App\Http\Controllers\LabController::class, 'show'])->name('lab.show');
+    Route::put('lab/{sample}', [\App\Http\Controllers\LabController::class, 'update'])->name('lab.update');
+    Route::post('lab/{sample}/results', [\App\Http\Controllers\LabController::class, 'results'])->name('lab.results');
+    Route::get('lab/{sample}/report', [\App\Http\Controllers\LabController::class, 'report'])->name('lab.report');
     Route::get('energy', [\App\Http\Controllers\EnergyController::class, 'index'])->name('energy.index');
     Route::post('energy/fuel', [\App\Http\Controllers\EnergyController::class, 'storeFuel'])->name('energy.fuel.store');
     Route::delete('energy/fuel/{purchase}', [\App\Http\Controllers\EnergyController::class, 'destroyFuel'])->name('energy.fuel.destroy');

@@ -28,7 +28,7 @@ class RoleTableSeeder extends Seeder
             'View orders', 'Create orders', 'Confirm orders', 'Pack and dispatch orders', 'Record order payment', 'Override credit limit', 'Manage prices',
             'View purchases', 'Create purchases', 'Approve purchases', 'Receive goods', 'Record supplier payment', 'View store', 'Issue from store', 'Manage store',
             'View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods',
-            'View sprays', 'Record sprays', 'Release held produce', 'View health', 'Record health', 'Manage health programmes', 'Manage feed formulas', 'Mix feed', 'View water', 'Record water', 'Manage water sources', 'View biosecurity', 'Record biosecurity', 'Manage biosecurity', 'View losses', 'Record losses', 'Manage losses', 'View equipment', 'Record maintenance', 'Manage equipment',
+            'View sprays', 'Record sprays', 'Release held produce', 'View health', 'Record health', 'Manage health programmes', 'Manage feed formulas', 'Mix feed', 'View water', 'Record water', 'Manage water sources', 'View biosecurity', 'Record biosecurity', 'Manage biosecurity', 'View losses', 'Record losses', 'Manage losses', 'View equipment', 'Record maintenance', 'Manage equipment', 'View lab tests', 'Record lab tests', 'Manage lab tests',
             'Import records', 'View reports', 'Manage reports',
             'View sale', 'View customer', 'View expense', 'View feed', 'Create feed', 'Update feed', 'View settings',
         ]],
@@ -38,7 +38,7 @@ class RoleTableSeeder extends Seeder
             'View livestock', 'Create livestock record', 'Update livestock record',
             'View land', 'View crops', 'Record crop observations', 'View diary', 'Create diary entry', 'Update diary entry',
             'View produce', 'Record harvest', 'View orders', 'Pack and dispatch orders',
-            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays', 'View health', 'Record health', 'Mix feed', 'View water', 'Record water', 'View biosecurity', 'Record biosecurity', 'View losses', 'Record losses', 'View equipment', 'Record maintenance',
+            'View purchases', 'Receive goods', 'View store', 'Issue from store', 'View sprays', 'Record sprays', 'View health', 'Record health', 'Mix feed', 'View water', 'Record water', 'View biosecurity', 'Record biosecurity', 'View losses', 'Record losses', 'View equipment', 'Record maintenance', 'View lab tests', 'Record lab tests',
             'Import records', 'View feed',
         ]],
         'Sales Officer' => ['badge' => 'badge bg-secondary', 'permissions' => [
@@ -56,7 +56,7 @@ class RoleTableSeeder extends Seeder
             'View feed', 'Create feed', 'Update feed', 'View settings', 'Update settings', 'View water', 'View losses', 'Record losses', 'View equipment', 'Manage equipment',
         ]],
         'Viewer' => ['badge' => 'badge bg-light text-dark', 'permissions' => [
-            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View purchases', 'View store', 'View sprays', 'View health', 'View water', 'View biosecurity', 'View losses', 'View equipment', 'View reports',
+            'dashboard', 'View flock', 'View weekly-entry', 'View daily-entry', 'View livestock', 'View land', 'View crops', 'View diary', 'View produce', 'View orders', 'View purchases', 'View store', 'View sprays', 'View health', 'View water', 'View biosecurity', 'View losses', 'View equipment', 'View lab tests', 'View reports',
         ]],
     ];
 
