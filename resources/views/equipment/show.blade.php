@@ -51,7 +51,7 @@
                         <tbody>
                             @forelse ($logs as $l)
                                 <tr class="{{ $l->kind === 'breakdown' && ! $l->fixed ? 'table-danger' : '' }}"><td class="text-nowrap">{{ $l->logged_on->format('j M Y') }}</td><td>{{ $l->kindLabel() }}{{ $l->schedule ? ': ' . $l->schedule->task : '' }}@if ($l->kind === 'breakdown')<div class="fs-11">{{ $l->fixed ? 'fixed ' . $l->fixed_on?->format('j M') : 'not fixed yet' }}</div>@endif</td>
-                                    <td>{{ collect([$l->fuel_litres ? rtrim(rtrim(number_format($l->fuel_litres, 2), '0'), '.') . ' L' : null, $l->run_hours ? $l->run_hours . ' h run' : null, $l->description, $l->parts ? 'Parts: ' . $l->parts : null,
+                                    <td>{{ collect([$l->fuel_litres ? rtrim(rtrim(number_format($l->fuel_litres, 2), '0'), '.') . ' L' . ($l->from_fuel_stock ? ' from drums' : '') : null, $l->run_hours ? $l->run_hours . ' h run' : null, $l->description, $l->parts ? 'Parts: ' . $l->parts : null,
                                         $l->storeItem ? $l->storeItem->name . ' × ' . rtrim(rtrim(number_format($l->store_quantity, 2), '0'), '.') . ' from store' : null, $l->downtime_hours ? $l->downtime_hours . ' h down' : null, $l->done_by])->filter()->implode(' · ') }}</td>
                                     <td class="text-end">{{ $l->meter_reading !== null ? number_format($l->meter_reading, 1) : '' }}</td><td class="text-end">{{ $l->cost ? '₦' . number_format($l->cost) : '' }}</td></tr>
                             @empty
@@ -88,6 +88,7 @@
                             <div class="col-6 lk-meter lk-fuel">@if ($eq->meter === 'hours')<input type="number" step="any" min="0" max="24" name="run_hours" class="form-control form-control-sm" placeholder="or hours run today">@endif</div>
                         @endif
                         <div class="col-6 lk-fuel"><input type="number" step="any" min="0" name="fuel_litres" class="form-control form-control-sm" placeholder="Fuel litres"></div>
+                        <div class="col-12 lk-fuel"><label class="form-check fs-12"><input type="checkbox" name="from_fuel_stock" value="1" class="form-check-input"> From the farm's fuel drums (already paid for: no cost here)</label></div>
                         <div class="col-12 lk-service lk-repair lk-breakdown lk-inspection"><textarea name="description" rows="2" class="form-control form-control-sm" placeholder="What was done / the fault"></textarea></div>
                         <div class="col-12 lk-service lk-repair"><input name="parts" class="form-control form-control-sm" placeholder="Parts bought (e.g. oil filter, 5 L engine oil)"></div>
                         <div class="col-8 lk-service lk-repair"><select name="store_item_id" class="form-select form-select-sm"><option value="">Part from the store…</option>@foreach ($items as $i)<option value="{{ $i->id }}">{{ $i->name }} ({{ $i->unit }})</option>@endforeach</select></div>

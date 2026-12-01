@@ -109,7 +109,7 @@ class EquipmentController extends Controller
         $d = $request->validate([
             'kind' => ['required', Rule::in(array_keys(EquipmentLog::KINDS))], 'logged_on' => ['required', 'date', 'before_or_equal:' . DiaryRecorder::today()],
             'equipment_schedule_id' => ['nullable', 'integer'], 'meter_reading' => ['nullable', 'numeric', 'min:0'], 'meter_reset' => ['nullable', 'boolean'],
-            'run_hours' => ['nullable', 'numeric', 'min:0', 'max:24'], 'fuel_litres' => ['nullable', 'numeric', 'min:0'], 'description' => ['nullable', 'string', 'max:2000'],
+            'run_hours' => ['nullable', 'numeric', 'min:0', 'max:24'], 'fuel_litres' => ['nullable', 'numeric', 'min:0'], 'from_fuel_stock' => ['nullable', 'boolean'], 'description' => ['nullable', 'string', 'max:2000'],
             'parts' => ['nullable', 'string', 'max:255'], 'store_item_id' => ['nullable', 'exists:store_items,id'], 'store_quantity' => ['nullable', 'numeric', 'min:0'],
             'cost' => ['nullable', 'numeric', 'min:0'], 'vendor' => ['nullable', 'string', 'max:120'], 'done_by' => ['nullable', 'string', 'max:120'],
             'downtime_hours' => ['nullable', 'numeric', 'min:0'], 'fixed' => ['nullable', 'boolean'], 'being_repaired' => ['nullable', 'boolean'], 'late_reason' => ['nullable', 'string', 'max:255'],

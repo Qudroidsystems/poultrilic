@@ -192,6 +192,12 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('energy', [\App\Http\Controllers\EnergyController::class, 'index'])->name('energy.index');
+    Route::post('energy/fuel', [\App\Http\Controllers\EnergyController::class, 'storeFuel'])->name('energy.fuel.store');
+    Route::delete('energy/fuel/{purchase}', [\App\Http\Controllers\EnergyController::class, 'destroyFuel'])->name('energy.fuel.destroy');
+    Route::post('energy/power', [\App\Http\Controllers\EnergyController::class, 'storePower'])->name('energy.power.store');
+    Route::post('energy/power/{event}/back', [\App\Http\Controllers\EnergyController::class, 'endOutage'])->name('energy.power.back');
+    Route::delete('energy/power/{event}', [\App\Http\Controllers\EnergyController::class, 'destroyPower'])->name('energy.power.destroy');
     Route::get('equipment', [\App\Http\Controllers\EquipmentController::class, 'index'])->name('equipment.index');
     Route::get('equipment/create', [\App\Http\Controllers\EquipmentController::class, 'create'])->name('equipment.create');
     Route::post('equipment', [\App\Http\Controllers\EquipmentController::class, 'store'])->name('equipment.store');

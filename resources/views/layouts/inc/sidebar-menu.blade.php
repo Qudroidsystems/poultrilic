@@ -139,6 +139,9 @@
             <li class="nav-item">
                 <a class="nav-link menu-link" href="{{ route('equipment.index') }}"><i class="ri-tools-line"></i> <span>Equipment & Maintenance</span></a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link menu-link" href="{{ route('energy.index') }}"><i class="ri-flashlight-line"></i> <span>Energy & Fuel</span></a>
+            </li>
         @endcan
     @endcanany
 

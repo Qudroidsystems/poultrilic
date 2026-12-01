@@ -104,17 +104,26 @@ class EquipmentBook
         if (in_array($kind, ['breakdown', 'repair'], true) && blank($d['description'] ?? null)) {
             throw ValidationException::withMessages(['description' => $kind === 'breakdown' ? 'Describe the fault.' : 'Describe the repair.']);
         }
+        $fromStock = $kind === 'fuel' && ! empty($d['from_fuel_stock']);
+        if ($fromStock) {
+            $type = $eq->fuel_type ?: 'diesel';
+            $left = app(EnergyBook::class)->fuelStock()[$type]['on_hand'] ?? 0;
+            if ((float) $d['fuel_litres'] - $left > 0.001) {
+                throw ValidationException::withMessages(['fuel_litres' => 'Only ' . rtrim(rtrim(number_format($left, 2), '0'), '.') . ' L of ' . $type . ' is in the fuel store records. Record the fuel bought first.']);
+            }
+            $d['cost'] = null;    // charged when the drum was bought
+        }
         $schedule = ! empty($d['equipment_schedule_id']) ? $eq->schedules()->find($d['equipment_schedule_id']) : null;
         $date = $d['logged_on'];
 
-        return DB::transaction(function () use ($eq, $d, $kind, $meter, $schedule, $date, $user) {
+        return DB::transaction(function () use ($eq, $d, $kind, $meter, $schedule, $date, $user, $fromStock) {
             // Running hours without a meter: add to the reading
             if ($meter === null && ! empty($d['run_hours']) && $eq->meter !== 'none') {
                 $meter = round((float) ($eq->meter_reading ?? 0) + (float) $d['run_hours'], 1);
             }
             $log = EquipmentLog::create([
                 'equipment_id' => $eq->id, 'logged_on' => $date, 'kind' => $kind, 'equipment_schedule_id' => $schedule?->id, 'meter_reading' => $meter,
-                'run_hours' => $d['run_hours'] ?? null, 'fuel_litres' => $d['fuel_litres'] ?? null, 'description' => $d['description'] ?? null, 'parts' => $d['parts'] ?? null,
+                'run_hours' => $d['run_hours'] ?? null, 'fuel_litres' => $d['fuel_litres'] ?? null, 'from_fuel_stock' => $fromStock, 'description' => $d['description'] ?? null, 'parts' => $d['parts'] ?? null,
                 'cost' => $d['cost'] ?? null, 'done_by' => $d['done_by'] ?? null, 'downtime_hours' => $d['downtime_hours'] ?? null,
                 'fixed' => in_array($kind, ['repair', 'service'], true) && ! empty($d['fixed']), 'fixed_on' => in_array($kind, ['repair', 'service'], true) && ! empty($d['fixed']) ? $date : null,
                 'recorded_by' => $user->id,
