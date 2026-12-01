@@ -85,7 +85,7 @@ class FlockLedger
                 $feed += (float) $e->daily_feeds;
                 $sold += (int) $e->eggs_sold;
 
-                $net = (int) $e->eggs_produced - (int) $e->eggs_sold - (int) $e->broken_egg - (int) $e->bad_eggs;
+                $net = (int) $e->eggs_produced - (int) $e->eggs_sold - (int) $e->broken_egg - (int) $e->bad_eggs - (int) $e->eggs_missing;
                 $stock += $net;
 
                 $w = $e->week_entry_id;

@@ -29,6 +29,7 @@ class PermissionTableSeeder extends Seeder
         'Feed Mill' => ['Manage feed formulas', 'Mix feed'],
         'Water' => ['View water', 'Record water', 'Manage water sources'],
         'Biosecurity' => ['View biosecurity', 'Record biosecurity', 'Manage biosecurity'],
+        'Losses' => ['View losses', 'Record losses', 'Manage losses'],
         'Poultry Health' => ['View health', 'Record health', 'Manage health programmes'],
         'Crop Protection' => ['View sprays', 'Record sprays', 'Release held produce'],
         'Accounts' => ['View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods'],

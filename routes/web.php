@@ -192,6 +192,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('losses', [\App\Http\Controllers\LossController::class, 'index'])->name('losses.index');
+    Route::get('losses/expected', [\App\Http\Controllers\LossController::class, 'expected'])->name('losses.expected');
+    Route::post('losses/counts', [\App\Http\Controllers\LossController::class, 'storeCount'])->name('losses.counts.store');
+    Route::post('losses', [\App\Http\Controllers\LossController::class, 'store'])->name('losses.store');
+    Route::get('losses/{loss}', [\App\Http\Controllers\LossController::class, 'show'])->name('losses.show');
+    Route::post('losses/{loss}/close', [\App\Http\Controllers\LossController::class, 'close'])->name('losses.close');
+    Route::post('losses/{loss}/reopen', [\App\Http\Controllers\LossController::class, 'reopen'])->name('losses.reopen');
     Route::get('biosecurity', [\App\Http\Controllers\BiosecurityController::class, 'index'])->name('biosecurity.index');
     Route::get('biosecurity/records', [\App\Http\Controllers\BiosecurityController::class, 'records'])->name('biosecurity.records');
     Route::post('biosecurity/records', [\App\Http\Controllers\BiosecurityController::class, 'store'])->name('biosecurity.store');

@@ -12,7 +12,7 @@ class DailyEntry extends Model
         'week_entry_id', 'flock_id', 'day_number', 'entry_date',
         'daily_feeds', 'available_feeds', 'total_feeds_consumed',
         'daily_mortality', 'birds_stolen', 'birds_culled', 'sick_bay', 'total_mortality', 'current_birds',
-        'reported_birds_alive', 'reported_total_deaths', 'avg_weight_g', 'bad_eggs', 'egg_stock',
+        'reported_birds_alive', 'reported_total_deaths', 'avg_weight_g', 'bad_eggs', 'eggs_missing', 'egg_stock',
         'notes', 'source', 'reported_at',
         // Integer egg counts (pieces) - the source of truth for all reporting.
         'eggs_produced', 'eggs_sold', 'eggs_outstanding',
