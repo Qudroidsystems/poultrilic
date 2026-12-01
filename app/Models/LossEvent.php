@@ -15,7 +15,7 @@ class LossEvent extends Model
     public const ITEMS = ['eggs' => 'Eggs', 'birds' => 'Birds', 'feed' => 'Feed', 'produce' => 'Produce (lot)', 'store' => 'Store item', 'equipment' => 'Equipment / tools',
         'cash' => 'Cash', 'other' => 'Other'];
 
-    protected $fillable = ['farm_id', 'number', 'found_on', 'occurred_on', 'kind', 'item_type', 'item_name', 'flock_id', 'produce_lot_id', 'store_item_id', 'feed_type_id',
+    protected $fillable = ['farm_id', 'number', 'found_on', 'occurred_on', 'kind', 'item_type', 'item_name', 'flock_id', 'produce_lot_id', 'store_item_id', 'feed_type_id', 'equipment_id',
         'land_unit_id', 'quantity', 'unit', 'unit_value', 'value', 'recovered_quantity', 'recovered_value', 'description', 'suspected', 'reported_to_police',
         'police_reference', 'stock_adjusted', 'expense_id', 'status', 'action_taken', 'closed_on', 'found_by', 'recorded_by'];
 
@@ -40,6 +40,11 @@ class LossEvent extends Model
     public function feedType()
     {
         return $this->belongsTo(FeedType::class);
+    }
+
+    public function equipment()
+    {
+        return $this->belongsTo(Equipment::class);
     }
 
     public function land()

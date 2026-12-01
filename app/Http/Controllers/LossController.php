@@ -38,6 +38,7 @@ class LossController extends Controller
             'storeItems' => StoreItem::where('is_feed', false)->orderBy('name')->get(['id', 'name', 'unit']),
             'feedTypes' => FeedType::where('active', true)->orderBy('name')->get(),
             'lands' => LandUnit::orderBy('name')->get(['id', 'name']),
+            'equipmentList' => \App\Models\Equipment::whereNotIn('status', \App\Models\Equipment::GONE)->orderBy('name')->get(),
         ]);
     }
 
@@ -73,7 +74,7 @@ class LossController extends Controller
             'found_on' => ['required', 'date', 'before_or_equal:' . DiaryRecorder::today()], 'occurred_on' => ['nullable', 'date', 'before_or_equal:found_on'],
             'kind' => ['required', Rule::in(array_keys(LossEvent::KINDS))], 'item_type' => ['required', Rule::in(array_keys(LossEvent::ITEMS))],
             'item_name' => ['nullable', 'string', 'max:150'], 'flock_id' => ['nullable', 'exists:flocks,id'], 'produce_lot_id' => ['nullable', 'exists:produce_lots,id'],
-            'store_item_id' => ['nullable', 'exists:store_items,id'], 'feed_type_id' => ['nullable', 'exists:feed_types,id'], 'land_unit_id' => ['nullable', 'exists:land_units,id'],
+            'store_item_id' => ['nullable', 'exists:store_items,id'], 'feed_type_id' => ['nullable', 'exists:feed_types,id'], 'equipment_id' => ['nullable', 'exists:equipment,id'], 'land_unit_id' => ['nullable', 'exists:land_units,id'],
             'quantity' => ['required', 'numeric', 'min:0'], 'unit' => ['nullable', 'string', 'max:20'], 'unit_value' => ['nullable', 'numeric', 'min:0'],
             'description' => ['nullable', 'string', 'max:1000'], 'suspected' => ['nullable', 'string', 'max:255'], 'reported_to_police' => ['nullable', 'boolean'],
             'police_reference' => ['nullable', 'string', 'max:60'], 'action_taken' => ['nullable', 'string', 'max:1000'], 'found_by' => ['nullable', 'string', 'max:120'],
@@ -86,7 +87,7 @@ class LossController extends Controller
 
     public function show(LossEvent $loss)
     {
-        return view('losses.show', ['pagetitle' => $loss->number, 'loss' => $loss->load('flock', 'lot.product', 'storeItem', 'feedType', 'land', 'expense', 'stockCount', 'recorder')]);
+        return view('losses.show', ['pagetitle' => $loss->number, 'loss' => $loss->load('flock', 'lot.product', 'storeItem', 'feedType', 'equipment', 'land', 'expense', 'stockCount', 'recorder')]);
     }
 
     public function close(Request $request, LossEvent $loss)

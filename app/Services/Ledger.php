@@ -38,6 +38,8 @@ use Illuminate\Validation\ValidationException;
  *  - store count surplus:    Dr input store / Cr stock count gains
  *  - supplier bill:          Dr goods-received-not-billed / Cr payables, for store goods (services post as expenses)
  *  - supplier payment:       Dr payables (or advances when no bill) / Cr cash or bank
+ *  - equipment (capitalised): Dr equipment / Cr opening balances (owned before the books), the account paid from, or payables
+ *  - monthly depreciation:   Dr depreciation (enterprise of the equipment) / Cr accumulated depreciation
  */
 class Ledger
 {
@@ -45,6 +47,7 @@ class Ledger
         'sale' => Sale::class, 'sale_payment' => SalePayment::class, 'order' => Order::class, 'order_payment' => OrderPayment::class,
         'expense' => Expense::class, 'grn_line' => GoodsReceiptLine::class, 'store_move' => StoreMovement::class,
         'bill' => SupplierBill::class, 'supplier_payment' => SupplierPayment::class,
+        'equipment' => \App\Models\Equipment::class, 'depreciation' => \App\Models\EquipmentDepreciation::class,
     ];
 
     // ------------------------------------------------------------------ closing months
@@ -353,6 +356,34 @@ class Ledger
                         [$k($m->bill ? 'payables' : 'supplier_advances'), $m->amount, 0, $m->voucher_number, null, null, $m->supplier_id],
                         [LedgerAccount::forMethod($m->method)->id, 0, $m->amount, $m->method_label . ($m->reference ? ' ' . $m->reference : ''), null, null, null],
                     ]];
+
+            case 'equipment':
+                /** @var \App\Models\Equipment $m */
+                if (! $m->capitalised || $m->cost <= 0 || ! $m->bought_on) {
+                    return null;
+                }
+                $credit = match ($m->funding) {
+                    'paid' => [$m->paid_from_account_id ?: $k('cash'), null, 'Paid'],
+                    'payable' => [$k('payables'), $m->supplier_id, 'Owed to supplier'],
+                    default => [$k('opening'), null, 'Owned before the books started'],
+                };
+
+                return ['date' => $m->bought_on->toDateString(), 'description' => 'Equipment: ' . $m->label(), 'url' => route('equipment.show', $m), 'lines' => [
+                    [$k('fixed_assets'), $m->cost, 0, $m->label(), $m->enterprise, null, null],
+                    [$credit[0], 0, $m->cost, $credit[2], null, null, $credit[1]],
+                ]];
+
+            case 'depreciation':
+                /** @var \App\Models\EquipmentDepreciation $m */
+                $m->loadMissing('equipment');
+                if ($m->amount <= 0) {
+                    return null;
+                }
+
+                return ['date' => $m->month_end->toDateString(), 'description' => 'Depreciation ' . $m->month_end->format('M Y') . ' – ' . $m->equipment->label(), 'url' => route('equipment.show', $m->equipment), 'lines' => [
+                    [$k('expense_depreciation'), $m->amount, 0, $m->equipment->label(), $m->equipment->enterprise, null, null],
+                    [$k('accum_depreciation'), 0, $m->amount, $m->equipment->label(), $m->equipment->enterprise, null, null],
+                ]];
         }
 
         return null;

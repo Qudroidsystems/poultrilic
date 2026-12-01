@@ -192,6 +192,15 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('feed/mixings/{mixing}', [FeedMillController::class, 'mixing'])->name('feed.mixing');
     Route::post('feed/flocks/{flock}/ration', [FeedMillController::class, 'setRation'])->name('feed.ration');
     Route::get('feed/flocks/{flock}', [FeedMillController::class, 'efficiency'])->name('feed.efficiency');
+    Route::get('equipment', [\App\Http\Controllers\EquipmentController::class, 'index'])->name('equipment.index');
+    Route::get('equipment/create', [\App\Http\Controllers\EquipmentController::class, 'create'])->name('equipment.create');
+    Route::post('equipment', [\App\Http\Controllers\EquipmentController::class, 'store'])->name('equipment.store');
+    Route::get('equipment/{equipment}', [\App\Http\Controllers\EquipmentController::class, 'show'])->name('equipment.show');
+    Route::get('equipment/{equipment}/edit', [\App\Http\Controllers\EquipmentController::class, 'edit'])->name('equipment.edit');
+    Route::put('equipment/{equipment}', [\App\Http\Controllers\EquipmentController::class, 'update'])->name('equipment.update');
+    Route::post('equipment/{equipment}/logs', [\App\Http\Controllers\EquipmentController::class, 'storeLog'])->name('equipment.logs.store');
+    Route::post('equipment/{equipment}/schedules', [\App\Http\Controllers\EquipmentController::class, 'storeSchedule'])->name('equipment.schedules.store');
+    Route::put('equipment/schedules/{schedule}', [\App\Http\Controllers\EquipmentController::class, 'updateSchedule'])->name('equipment.schedules.update');
     Route::get('losses', [\App\Http\Controllers\LossController::class, 'index'])->name('losses.index');
     Route::get('losses/expected', [\App\Http\Controllers\LossController::class, 'expected'])->name('losses.expected');
     Route::post('losses/counts', [\App\Http\Controllers\LossController::class, 'storeCount'])->name('losses.counts.store');

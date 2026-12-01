@@ -136,16 +136,19 @@ class LossBook
         if ($type === 'store' && ! $ref['store_item_id']) {
             throw ValidationException::withMessages(['store_item_id' => 'Choose the store item.']);
         }
-        $info = in_array($type, ['eggs', 'birds', 'feed', 'produce', 'store'], true) ? $this->expected($type, $ref) : ['unit' => $d['unit'] ?? ($type === 'cash' ? '₦' : 'items'), 'value' => $type === 'cash' ? 1.0 : 0.0, 'name' => null, 'qty' => null];
+        $equipment = $type === 'equipment' && ! empty($d['equipment_id']) ? \App\Models\Equipment::find($d['equipment_id']) : null;
+        $info = in_array($type, ['eggs', 'birds', 'feed', 'produce', 'store'], true) ? $this->expected($type, $ref)
+            : ($equipment ? ['unit' => 'items', 'value' => $equipment->capitalised ? $equipment->bookValue() : $equipment->cost, 'name' => $equipment->label(), 'qty' => 1]
+            : ['unit' => $d['unit'] ?? ($type === 'cash' ? '₦' : 'items'), 'value' => $type === 'cash' ? 1.0 : 0.0, 'name' => null, 'qty' => null]);
         $unitValue = isset($d['unit_value']) && $d['unit_value'] !== '' ? (float) $d['unit_value'] : (float) $info['value'];
         $date = $d['found_on'];
         $apply = ! empty($d['adjust_stock']);
 
-        return DB::transaction(function () use ($d, $type, $qty, $ref, $info, $unitValue, $date, $apply, $user) {
+        return DB::transaction(function () use ($d, $type, $qty, $ref, $info, $unitValue, $date, $apply, $user, $equipment) {
             $loss = LossEvent::create([
                 'number' => Sequence::next('loss_events', 'number', 'LOSS', (int) substr($date, 0, 4)), 'found_on' => $date, 'occurred_on' => $d['occurred_on'] ?? null,
                 'kind' => $d['kind'], 'item_type' => $type, 'item_name' => $d['item_name'] ?? $info['name'], 'flock_id' => $ref['flock_id'], 'produce_lot_id' => $ref['produce_lot_id'],
-                'store_item_id' => $ref['store_item_id'], 'feed_type_id' => $d['feed_type_id'] ?? null, 'land_unit_id' => $d['land_unit_id'] ?? null,
+                'store_item_id' => $ref['store_item_id'], 'feed_type_id' => $d['feed_type_id'] ?? null, 'equipment_id' => $equipment?->id, 'land_unit_id' => $d['land_unit_id'] ?? $equipment?->land_unit_id,
                 'quantity' => $qty, 'unit' => $info['unit'], 'unit_value' => $unitValue, 'value' => round($qty * $unitValue, 2),
                 'description' => $d['description'] ?? null, 'suspected' => $d['suspected'] ?? null, 'reported_to_police' => ! empty($d['reported_to_police']),
                 'police_reference' => $d['police_reference'] ?? null, 'action_taken' => $d['action_taken'] ?? null, 'found_by' => $d['found_by'] ?? null, 'recorded_by' => $user->id,
@@ -177,6 +180,12 @@ class LossBook
                         $this->store->count($item, round($item->onHand() - $qty, 3), $date, $reason, $user);
                         $expense = Expense::find($this->lastCountExpense($item->id));
                         $adjusted = true;
+                        break;
+                    case 'equipment':
+                        if ($equipment) {
+                            $equipment->update(['status' => in_array($d['kind'], ['theft', 'missing'], true) ? 'stolen' : 'written_off', 'disposed_on' => $date, 'disposal_value' => 0]);
+                            $adjusted = true;
+                        }
                         break;
                     case 'cash':
                         $expense = Expense::create(['enterprise' => 'general', 'expense_date' => $date, 'category' => 'other', 'description' => 'Cash loss: ' . $reason . ($loss->description ? ' – ' . $loss->description : ''),

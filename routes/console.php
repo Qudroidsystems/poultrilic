@@ -32,3 +32,9 @@ Artisan::command('ledger:sync', function () {
 })->purpose('Post or re-check the double-entry journals for every money record');
 
 \Illuminate\Support\Facades\Schedule::command('ledger:sync')->dailyAt('02:15')->timezone(config('poultrilic.timezone', 'Africa/Lagos'));
+
+Artisan::command('equipment:depreciate {--to=}', function () {
+    $n = app(\App\Services\EquipmentBook::class)->depreciate($this->option('to'));
+    $this->info("{$n} month(s) of depreciation posted.");
+})->purpose('Post monthly straight-line depreciation for the equipment register');
+\Illuminate\Support\Facades\Schedule::command('equipment:depreciate')->monthlyOn(1, '03:10')->timezone(config('poultrilic.timezone', 'Africa/Lagos'));

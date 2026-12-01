@@ -30,6 +30,7 @@ class PermissionTableSeeder extends Seeder
         'Water' => ['View water', 'Record water', 'Manage water sources'],
         'Biosecurity' => ['View biosecurity', 'Record biosecurity', 'Manage biosecurity'],
         'Losses' => ['View losses', 'Record losses', 'Manage losses'],
+        'Equipment' => ['View equipment', 'Record maintenance', 'Manage equipment'],
         'Poultry Health' => ['View health', 'Record health', 'Manage health programmes'],
         'Crop Protection' => ['View sprays', 'Record sprays', 'Release held produce'],
         'Accounts' => ['View accounts', 'Post journals', 'Manage chart of accounts', 'Close accounting periods'],

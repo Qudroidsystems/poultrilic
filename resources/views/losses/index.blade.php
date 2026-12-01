@@ -101,6 +101,7 @@
                         <div class="col-12 los-feed"><select name="feed_type_id" class="form-select form-select-sm" disabled><option value="">Feed…</option>@foreach ($feedTypes as $t)<option value="{{ $t->id }}">{{ $t->name }}</option>@endforeach</select></div>
                         <div class="col-12 los-produce"><select name="produce_lot_id" class="form-select form-select-sm" disabled>@foreach ($lots as $l)<option value="{{ $l->id }}">{{ $l->lot_code }} · {{ $l->product->name }}{{ $l->grade ? ' ' . $l->grade : '' }}</option>@endforeach</select></div>
                         <div class="col-12 los-store"><select name="store_item_id" class="form-select form-select-sm" disabled>@foreach ($storeItems as $i)<option value="{{ $i->id }}">{{ $i->name }} ({{ $i->unit }})</option>@endforeach</select></div>
+                        <div class="col-12 los-equipment"><select name="equipment_id" class="form-select form-select-sm" disabled><option value="">From the equipment register… (or type below)</option>@foreach ($equipmentList as $e)<option value="{{ $e->id }}">{{ $e->label() }}</option>@endforeach</select></div>
                         <div class="col-12 los-equipment los-other"><input name="item_name" class="form-control form-control-sm" placeholder="Item, e.g. knapsack sprayer, generator battery" disabled></div>
                         <div class="col-4"><input type="number" step="any" min="0" name="quantity" value="{{ old('quantity') }}" class="form-control form-control-sm" placeholder="Quantity" required></div>
                         <div class="col-3 los-equipment los-other"><input name="unit" class="form-control form-control-sm" placeholder="Unit" disabled></div>
@@ -111,7 +112,7 @@
                         <div class="col-6"><label class="form-check fs-12 mt-1"><input type="checkbox" name="reported_to_police" value="1" class="form-check-input"> reported to police</label></div>
                         <div class="col-6"><input name="police_reference" class="form-control form-control-sm" placeholder="Police / report no."></div>
                         <div class="col-12"><input name="found_by" class="form-control form-control-sm" placeholder="Found by"></div>
-                        <div class="col-12 los-stock"><label class="form-check fs-12"><input type="checkbox" name="adjust_stock" value="1" class="form-check-input" checked> Take it off the records now (eggs and birds: from that day's daily record)</label></div>
+                        <div class="col-12 los-stock"><label class="form-check fs-12"><input type="checkbox" name="adjust_stock" value="1" class="form-check-input" checked> Take it off the records now (eggs and birds: from that day's daily record; equipment: marked stolen or written off)</label></div>
                         <div class="col-12 los-cash fs-11 text-muted">A cash loss is added to Expenses.</div>
                         <div class="col-12"><button class="btn btn-sm btn-danger">Record loss</button></div>
                     </form>
@@ -155,7 +156,7 @@
     if (lt) {
         const sync = () => {
             show('lossForm', 'los-', lt.value);
-            const stock = ['eggs', 'birds', 'feed', 'produce', 'store'].includes(lt.value);
+            const stock = ['eggs', 'birds', 'feed', 'produce', 'store', 'equipment'].includes(lt.value);
             document.querySelectorAll('#lossForm .los-stock').forEach(e => { e.classList.toggle('d-none', !stock); e.querySelectorAll('input').forEach(i => i.disabled = !stock); });
             document.querySelectorAll('#lossForm .los-noncash').forEach(e => { e.classList.toggle('d-none', lt.value === 'cash'); e.querySelectorAll('input').forEach(i => i.disabled = lt.value === 'cash'); });
             document.querySelectorAll('#lossForm .los-cash').forEach(e => e.classList.toggle('d-none', lt.value !== 'cash'));

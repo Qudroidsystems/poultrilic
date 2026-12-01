@@ -12,7 +12,7 @@
         <div class="col-xl-7">
             <div class="card">
                 <table class="table mb-0 fs-13">
-                    <tr><th class="w-25">Lost</th><td>{{ $l->item_type === 'cash' ? '₦' . number_format($l->quantity, 2) . ' cash' : $q($l->quantity) . ' ' . $l->unit . ' of ' . $l->label() }}{{ $l->flock ? ' · ' . $l->flock->display_name : '' }}{{ $l->lot ? ' · lot ' . $l->lot->lot_code : '' }}{{ $l->feedType ? ' · ' . $l->feedType->name : '' }}</td></tr>
+                    <tr><th class="w-25">Lost</th><td>{{ $l->item_type === 'cash' ? '₦' . number_format($l->quantity, 2) . ' cash' : $q($l->quantity) . ' ' . $l->unit . ' of ' . $l->label() }}{{ $l->flock ? ' · ' . $l->flock->display_name : '' }}{{ $l->lot ? ' · lot ' . $l->lot->lot_code : '' }}{{ $l->feedType ? ' · ' . $l->feedType->name : '' }}@if ($l->equipment) · <a href="{{ route('equipment.show', $l->equipment) }}">equipment record</a>@endif</td></tr>
                     <tr><th>Value</th><td>₦{{ number_format($l->value, 2) }} <span class="text-muted">({{ $l->item_type === 'cash' ? 'cash' : '₦' . number_format($l->unit_value, 2) . ' each' }})</span>
                         @if ($l->recovered_value > 0)<div>Recovered: {{ $q($l->recovered_quantity) }} {{ $l->unit }}, ₦{{ number_format($l->recovered_value, 2) }} → net loss <strong>₦{{ number_format($l->netValue(), 2) }}</strong></div>@endif</td></tr>
                     <tr><th>Where</th><td>{{ $l->land?->name ?? '—' }}</td></tr>
